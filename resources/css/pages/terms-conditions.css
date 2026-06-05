@@ -1,0 +1,245 @@
+main {
+  padding-top: var(--header-height);
+  color: var(--title-color);
+  background-color: var(--section-color);
+}
+
+/* Mobile fix */
+@media (max-width: 768px) {
+  main {
+    padding-top: calc(var(--header-height) - 1rem);
+  }
+}
+
+/* =============== TERMS & CONDITIONS PAGE =============== */
+/* Matches ZENSOL brand: Poppins, navy theme, teal accent */
+
+/* ── Wrapper ── */
+.terms-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 100px 80px 80px;
+    font-family: "Poppins", sans-serif;
+    color: #b9c6e3;
+}
+
+/* ── Breadcrumb ── */
+.terms-breadcrumb {
+    padding: 20px 0 0;
+    font-size: 0.82rem;
+    color: #b9c6e3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    font-family: "Poppins", sans-serif;
+}
+
+.terms-breadcrumb a {
+    color: #b9c6e3;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.terms-breadcrumb a:hover {
+    color: #1DC9A9;
+}
+
+.terms-breadcrumb .arrow {
+    color: #b9c6e3;
+    font-size: 0.9rem;
+}
+
+.terms-breadcrumb .current {
+    color: #1DC9A9;
+    font-weight: 600;
+}
+
+/* ── Page Title ── */
+.terms-wrapper h1.page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+/* ── Intro Card ── */
+.terms-intro {
+    background-color: var(--section-color);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(29, 201, 169, 0.08);
+    transition: border-color 0.3s;
+}
+
+.terms-intro:hover {
+    border-color: rgba(29, 201, 169, 0.2);
+}
+
+.terms-intro p {
+    font-size: 0.938rem;
+    line-height: 1.9;
+    color: #b9c6e3;
+    margin-bottom: 16px;
+}
+
+.terms-intro p:last-child {
+    margin-bottom: 0;
+}
+
+.terms-intro p strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.effective-date {
+    font-size: 0.875rem;
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* ── Section Headings ── */
+.terms-wrapper h2.section-heading {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 14px;
+    line-height: 1.3;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(29, 201, 169, 0.2);
+}
+
+/* ── Paragraphs ── */
+.terms-wrapper p {
+    font-size: 0.938rem;
+    line-height: 1.9;
+    color: #b9c6e3;
+    margin-bottom: 14px;
+}
+
+.terms-wrapper p strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ── Lists ── */
+.terms-wrapper ul {
+    margin: 6px 0 16px 20px;
+    list-style: disc;
+}
+
+.terms-wrapper ul li {
+    font-size: 0.938rem;
+    line-height: 1.85;
+    color: #b9c6e3;
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+.terms-wrapper ul li::marker {
+    color: #1DC9A9;
+}
+
+/* ── Contact block ── */
+.contact-info {
+    background: #112340;
+    border: 1px solid rgba(29, 201, 169, 0.18);
+    border-left: 3px solid #1DC9A9;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 10px;
+    font-size: 0.938rem;
+    line-height: 2.1;
+    color: #b9c6e3;
+}
+
+.contact-info strong {
+    color: #ffffff;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.contact-info a {
+    color: #1DC9A9;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.contact-info a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+/* ── Policy Section Cards ── */
+.policy-section {
+    background-color: var(--section-color);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(29, 201, 169, 0.08);
+    transition: border-color 0.3s;
+}
+
+.policy-section:hover {
+    border-color: rgba(29, 201, 169, 0.2);
+}
+
+/* Remove top margin from h2 inside card */
+.policy-section .section-heading {
+    margin-top: 0;
+}
+
+/* Remove bottom margin from last child inside card */
+.policy-section > *:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .terms-wrapper {
+        padding: 100px 40px 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .terms-wrapper {
+        padding: 90px 20px 56px;
+    }
+
+    .terms-wrapper h1.page-title {
+        font-size: 1.5rem;
+    }
+
+    .terms-wrapper h2.section-heading {
+        font-size: 1rem;
+    }
+
+    .terms-wrapper p,
+    .terms-wrapper ul li,
+    .terms-intro p {
+        font-size: 0.875rem;
+    }
+
+    .policy-section,
+    .terms-intro {
+        padding: 18px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .terms-wrapper h1.page-title {
+        font-size: 1.3rem;
+    }
+
+    .terms-wrapper h2.section-heading {
+        font-size: 0.95rem;
+    }
+}
+
+

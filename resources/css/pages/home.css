@@ -1,0 +1,195 @@
+/* resources/css/pages/home.css */
+
+/* --- 3D Model Placeholder Styles --- */
+
+/* Column wrapper */
+.spline-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main container */
+.spline-model-container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;          /* ✅ Back here — clips the oversized canvas edges */
+    border-radius: 16px;
+    margin: 0 auto;
+}
+
+/* Skeleton */
+.spline-skeleton {
+    position: absolute;
+    inset: 0;
+    background-color: #0E1F3A;
+    overflow: hidden;
+    border-radius: inherit;
+    transition: opacity 0.6s ease-out;
+    z-index: 1;
+}
+
+.skeleton-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.007) 40%,
+        rgba(255, 255, 255, 0.041) 50%,
+        rgba(255, 255, 255, 0.007) 60%,
+        transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.8s infinite ease-in-out;
+}
+
+@keyframes skeleton-shimmer {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Desktop default — viewer fills container 1:1 */
+spline-viewer {
+    position: absolute;
+    width: 100% !important;
+    height: 100% !important;
+    top: 0;
+    left: 0;
+    display: block !important;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    z-index: 2;
+}
+
+spline-viewer.is-loaded {
+    opacity: 1;
+}
+
+.spline-skeleton.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ====================================================
+   RESPONSIVE BREAKPOINTS
+   ==================================================== */
+
+@media (min-width: 1400px) {
+    .spline-model-container { max-width: 700px; }
+}
+
+@media (max-width: 1399.98px) {
+    .spline-model-container { max-width: 600px; }
+}
+
+@media (max-width: 1199.98px) {
+    .spline-model-container { max-width: 520px; }
+}
+
+/* Tablets — stacked under text */
+@media (max-width: 991.98px) {
+    .spline-model-container {
+        max-width: 420px;
+        aspect-ratio: 1 / 1;
+        margin-top: 2rem;
+    }
+    /* Give viewer 40% more canvas room → model renders smaller & fully visible */
+    spline-viewer {
+        width: 140% !important;
+        height: 140% !important;
+        top: -20% !important;
+        left: -20% !important;
+    }
+}
+@media (max-width: 991px) {
+  .spline-col {
+    display: none !important;
+  }
+}
+/* Large phones */
+@media (max-width: 767.98px) {
+    .spline-model-container {
+        max-width: 360px;
+        aspect-ratio: 1 / 1;
+        margin-top: 1.5rem;
+    }
+    /* 60% extra canvas space — model fits fully, appears smaller */
+    spline-viewer {
+        width: 160% !important;
+        height: 160% !important;
+        top: -30% !important;
+        left: -30% !important;
+    }
+}
+
+/* Small phones (≤ 575px) */
+@media (max-width: 575.98px) {
+    .spline-model-container {
+        max-width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+        margin-top: 1rem;
+    }
+    /* 80% extra canvas — full model on small screens */
+    spline-viewer {
+        width: 180% !important;
+        height: 180% !important;
+        top: -40% !important;
+        left: -40% !important;
+    }
+    .skeleton-shimmer { animation-duration: 1.4s; }
+}
+
+/* Tiny phones (≤ 380px) */
+@media (max-width: 380px) {
+    .spline-model-container {
+        aspect-ratio: 1 / 1;
+        border-radius: 10px;
+    }
+    spline-viewer {
+        width: 200% !important;
+        height: 200% !important;
+        top: -50% !important;
+        left: -50% !important;
+    }
+}
+
+/* Landscape phones */
+@media (max-width: 991.98px) and (orientation: landscape) {
+    .spline-model-container {
+        max-width: 300px;
+        aspect-ratio: 16 / 10;
+    }
+    spline-viewer {
+        width: 150% !important;
+        height: 150% !important;
+        top: -25% !important;
+        left: -25% !important;
+    }
+}
+
+/* High-DPI */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    spline-viewer { image-rendering: -webkit-optimize-contrast; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer { animation: none; opacity: 0.4; }
+    spline-viewer { transition: none; }
+}
+/* --- General CLS Improvements --- */
+/* Ensure rows maintain height during AOS animations */
+.hero-section, .services-tabs, #portfolio-section, #about, #stats-section, #choose-section, #reviews, #process-section, #certifications, .faq-section, .contact-cta {
+    overflow: hidden; /* Prevents overflow shifts */
+}
+
+/* Ensure images respect aspect ratios */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
