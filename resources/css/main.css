@@ -3115,16 +3115,14 @@ main {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 20px;
+    
 }
 .fp__logo {
-    width: 132px; height: 56px;
-    border-radius: 14px;
-    border: 1px solid rgba(29,201,169,.25);
-    background: rgba(29,201,169,.07);
-  
-    object-fit: contain;
+       object-fit: contain;
     flex-shrink: 0;
+    height: 76px;
+    margin-bottom: -7px;
+    margin-top: -24px;
 }
 .fp__name {
     display: block;

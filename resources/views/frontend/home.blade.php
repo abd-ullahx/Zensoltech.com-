@@ -515,7 +515,7 @@
                 <!-- Section Intro -->
                 <div class="about-header">
                     <h4 class="about-title">About <span style="color: #1DC9A9;">ZENSOL
-                            Tech</span></h4>
+                            Technologies</span></h4>
                     <p>
                         {{ $home->about_description ?? 'Default Hero Text'  }}
                     </p>
@@ -540,7 +540,7 @@
                     <!-- CLS FIX: Added aspect-ratio style -->
                     <div class="about-image" data-aos="fade-left" data-aos-duration="1200"
                         data-aos-easing="ease-out-cubic" data-aos-delay="300" style="aspect-ratio: 3/2;">
-                        <img src="{{ asset('images/umar-home.webp') }}" class="img-fluid h-auto object-fit-cover height-100" alt="About Zensol Tech" loading="lazy">
+                        <img src="{{ asset('images/umar-home.webp') }}" class="img-fluid h-auto object-fit-cover height-100" alt="About Zensol Techologies" loading="lazy">
                     </div> 
 
                 </div>

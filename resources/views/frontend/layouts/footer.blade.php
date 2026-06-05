@@ -116,7 +116,7 @@
                         <div class="fp__trust-row">
                             <img class="technosoft-logo" src="{{ asset('images/Technoo.logo.webp') }}" alt="Technosoft" loading="lazy" class="fp__trust-img">
                             <a href="https://technosofts.net" target="_blank" rel="noopener" class="fp__trust-txt">
-                                Powered by Technosoft – 7+ Years of Experience
+                                Powered by Technosofts – 7+ Years of Experience
                             </a>
                         </div>
                     </div>
@@ -126,7 +126,7 @@
                 <div class="fp__bar-line"></div>
                 <div class="fp__bar-inner">
                     <p class="fp__copy">
-                        &copy; <span id="currentYear"></span> ZENSOL Tech. All rights reserved.
+                        &copy; <span id="currentYear" style="font-size: 12px; color: #ffffff59;"></span> ZENSOL Global Technologies. All rights reserved.
                     </p>
                     <div class="fp__status">
                         <span class="fp__status-dot"></span>
