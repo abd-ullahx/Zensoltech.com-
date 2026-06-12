@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="icon" type="image/x-icon" href="{{ asset('images/zonsol-logo.png') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('images/zensol-icon.webp') }}">
 
 
     @php
@@ -38,10 +38,10 @@
 
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <meta property="og:image" content="https://zensoltech.com/images/zonsol-logo.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://zensoltech.com/images/zensol-icon.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width =60px" content="1200" />
+    <meta property="og:image:height =30px" content="630" />
 
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">

@@ -1,5 +1,5 @@
 main {
-    padding-top: var(--header-height);
+
     color: var(--title-color);
     background-color: var(--section-color);
 }

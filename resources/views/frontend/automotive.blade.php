@@ -186,103 +186,59 @@
 
         </section>
 
-        <section class="faq-section">
-
-            <h5 class="section-title">Frequently Asked Questions</h5>
-
-            <div class="faq-container">
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What is automotive software development?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Automotive software development involves building digital systems such as dealer
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => '',
+    'faqs' => [
+        [
+            'question' => 'Q: What is automotive software development?',
+            'answer' => '<p>A: Automotive software development involves building digital systems such as dealer
                             management systems (DMS), CRM platforms, and inventory tracking solutions to optimize
-                            dealership operations. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What features should a dealership management system include?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: A dealership system should include vehicle inventory tracking, CRM, sales management,
-                            financing tools, reporting dashboards, and analytics. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How much does automotive software development cost?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: The cost depends on features and complexity. Basic dealership systems cost less, while
-                            advanced AI-powered automotive platforms require higher investment. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Can you build custom dealership software solutions?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. ZENSOL provides custom automotive software development services tailored to
-                            dealership needs including CRM, inventory systems, and analytics platforms. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How long does it take to develop dealership software?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Development time depends on project scope. Basic systems may take 4–8 weeks, while
-                            advanced platforms can take several months. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Do you provide mobile apps for automotive businesses?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. We develop automotive mobile apps for dealerships, sales teams, and customers
-                            with real-time updates and tracking features. </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CTA -->
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h6>Build Your Automotive Dealership Software </h6>
-
-                <p>
-                    Partner with ZENSOL to develop powerful automotive software solutions, dealership
-                    management systems, and CRM platforms that streamline operations and boost sales.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}"  class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            dealership operations. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What features should a dealership management system include?',
+            'answer' => '<p>A: A dealership system should include vehicle inventory tracking, CRM, sales management,
+                            financing tools, reporting dashboards, and analytics. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How much does automotive software development cost?',
+            'answer' => '<p>A: The cost depends on features and complexity. Basic dealership systems cost less, while
+                            advanced AI-powered automotive platforms require higher investment. </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Can you build custom dealership software solutions?',
+            'answer' => '<p>A: Yes. ZENSOL provides custom automotive software development services tailored to
+                            dealership needs including CRM, inventory systems, and analytics platforms. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to develop dealership software?',
+            'answer' => '<p>A: Development time depends on project scope. Basic systems may take 4–8 weeks, while
+                            advanced platforms can take several months. </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you provide mobile apps for automotive businesses?',
+            'answer' => '<p>A: Yes. We develop automotive mobile apps for dealerships, sales teams, and customers
+                            with real-time updates and tracking features. </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Build Your Automotive Dealership Software',
+    'cta_subtitle' => 'Partner with ZENSOL to develop powerful automotive software solutions, dealership
+                    management systems, and CRM platforms that streamline operations and boost sales.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
         
 

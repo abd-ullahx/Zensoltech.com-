@@ -165,7 +165,7 @@
                             <img src="{{ asset('images/Pakistan-flag.webp')}}" class="flag" alt="Pakistan" loading="lazy" >
                             <div class="location-title">Pakistan Office, PK</div>
                             <p>ZENSOL Global Technologies (Private) Limited </p>
-                            <p>Suite R-7, City Square Plaza Khadim Ali Road, Sialkot 51310 </p>
+                            <p>City Square, R-7 Office Khadim Ali Rd, Sialkot, 51310, Pakistan </p>
                             <p class="phone">📞<a href="tel:+92-331-6166114">+92-331-6166114</a></p>
                             <p><a href="tel:+92 52 4269516" class="color">☎️ +92-52-4269516 </a></p>
                         </div>
@@ -188,90 +188,63 @@
         </section>
 
         <!--=============== FAQ SECTION ===============-->
-        <section class="faq-section">
-            <div class="container-fluid faq-container">
-
-                <strong class="section-title text-center">Frequently Asked <span
-                        style="color: #1DC9A9;">Questions</span></strong>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How can I contact ZENSOL for a project?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked <span
+                        style="color: #1DC9A9;">Questions</span>',
+    'subtitle' => '',
+    'faqs' => [
+        [
+            'question' => 'Q: How can I contact ZENSOL for a project?',
+            'answer' => '<p>
                                 A: You can contact ZENSOL by filling out the contact form, requesting a proposal, or
                                 scheduling a consultation for your AI development, software development, web, or
                                 mobile app project.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What services can I inquire about?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: What services can I inquire about?',
+            'answer' => '<p>
                                 A: You can inquire about AI solutions, custom software development, web development,
                                 mobile app development, cloud systems, and digital transformation services.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How quickly will I receive a response?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How quickly will I receive a response?',
+            'answer' => '<p>
                                 A: Our team typically responds within 24 hours to discuss your requirements and next
                                 steps.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you work with international clients? 
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Do you work with international clients?',
+            'answer' => '<p>
                                 A: Yes. ZENSOL Global Technologies operates as a multinational company, serving clients in 
                              Pakistan, the USA, and globally. 
-                            </p>
-                        </div>
-                    </div>
-
-                
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Can I request a custom AI solution? 
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Can I request a custom AI solution?',
+            'answer' => '<p>
                                 A: Yes. We specialize in AI-powered solutions including chatbots, automation systems, 
                                 and intelligent applications tailored to business needs. 
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Something?',
+    'cta_subtitle' => 'Our team is here to help you find the right solution for your business.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
             
           @include('frontend.layouts.chatbot')

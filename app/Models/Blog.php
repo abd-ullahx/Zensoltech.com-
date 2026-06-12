@@ -24,6 +24,7 @@ class Blog extends Model
     'related_articles',
     'image',
     'image_alt',
+    'category',
     'status'
     ];
 }

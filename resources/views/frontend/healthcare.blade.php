@@ -188,80 +188,46 @@
 
         </section>
 
-        <section class="faq-section">
-
-            <h5 class="section-title">Frequently Asked Questions</h5>
-
-            <div class="faq-container">
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What healthcare software solutions do you provide?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: We provide hospital management systems, telemedicine platforms, EHR solutions, and
-                            healthcare mobile applications tailored to your needs.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Is your healthcare software secure?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes, we build highly secure systems that protect patient data and comply with healthcare
-                            standards.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Can you develop custom healthcare applications?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes, we develop fully customized healthcare software solutions based on your business
-                            requirements.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How long does it take to build healthcare software?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Healthcare software development typically takes 6–12 weeks depending on features and
-                            complexity.</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CTA -->
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h6>Build Secure & Scalable Healthcare Software</h6>
-
-                <p>
-                    Partner with ZENSOL Tech to develop innovative healthcare solutions that improve patient care,
-                    streamline operations, and ensure data security.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => '',
+    'faqs' => [
+        [
+            'question' => 'Q: What healthcare software solutions do you provide?',
+            'answer' => '<p>A: We provide hospital management systems, telemedicine platforms, EHR solutions, and
+                            healthcare mobile applications tailored to your needs.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Is your healthcare software secure?',
+            'answer' => '<p>A: Yes, we build highly secure systems that protect patient data and comply with healthcare
+                            standards.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Can you develop custom healthcare applications?',
+            'answer' => '<p>A: Yes, we develop fully customized healthcare software solutions based on your business
+                            requirements.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to build healthcare software?',
+            'answer' => '<p>A: Healthcare software development typically takes 6–12 weeks depending on features and
+                            complexity.</p>',
+            'category' => 'pricing'
+        ],
+    ],
+    'cta_title' => 'Build Secure & Scalable Healthcare Software',
+    'cta_subtitle' => 'Partner with ZENSOL Tech to develop innovative healthcare solutions that improve patient care,
+                    streamline operations, and ensure data security.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
         
     <!-- Chat Button -->

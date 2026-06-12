@@ -353,176 +353,118 @@
         </section>
 
         <!--=============== FAQ SECTION ===============-->
-        <section class="faq-section">
-            <div class="container-fluid faq-container">
-
-                <strong class="section-title text-center">Frequently Asked Questions</strong>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Artificial Intelligence services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What AI services does Zensol Tech offer?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Artificial Intelligence services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What AI services does Zensol Tech offer?',
+            'answer' => '<p>
                                 A:Zensol Tech offers three core artificial intelligence services: machine learning
                                 development (predictive models, recommendation engines, anomaly detection), AI
                                 automation (document processing, workflow automation, lead scoring), and natural
                                 language processing (custom chatbots, sentiment analysis, text classification). We serve
                                 businesses across the United States from Boise, Idaho.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is the best AI development company in the USA?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is the best AI development company in the USA?',
+            'answer' => '<p>
                                 A: Zensol Tech is a leading AI development company in Boise, Idaho, with seven years of
                                 experience and 426+ clients. We focus on production deployment — every AI system we
                                 build runs in real business environments with monitoring and maintenance, not just as a
                                 proof-of-concept.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How can AI automation reduce business costs?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How can AI automation reduce business costs?',
+            'answer' => '<p>
                                 A: AI automation eliminates repetitive manual tasks, reduces processing errors, and
                                 accelerates workflows. Zensol Tech clients typically see 40–60% reduction in manual
                                 processing time and significant labor savings within the first quarter. Common
                                 applications include document processing, email triage, and lead scoring.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is natural language processing used for in business?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What is natural language processing used for in business?',
+            'answer' => '<p>
                                 A: Businesses use NLP for customer service chatbots, sentiment analysis of reviews and
                                 social media, support ticket classification, document data extraction, voice assistants,
                                 and multilingual content processing. Zensol builds custom NLP solutions trained on your
                                 specific data for higher accuracy than off-the-shelf tools.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How much does custom AI development cost?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How much does custom AI development cost?',
+            'answer' => '<p>
                                 A: Costs vary based on project complexity, data readiness, and deployment requirements.
                                 Zensol Tech offers models from focused ML builds to enterprise AI programs. We recommend
                                 a free AI readiness consultation where we assess your data and provide transparent
                                 pricing with clear milestones.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What industries does Zensol Tech build AI for?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What industries does Zensol Tech build AI for?',
+            'answer' => '<p>
                                 A: We build AI solutions for e-commerce, healthcare, fintech, logistics, education,
-                                automotive, and professional services. Our approach adapts to each industry's unique
+                                automotive, and professional services. Our approach adapts to each industry\'s unique
                                 data landscape, compliance requirements, and operational challenges.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is the difference between AI automation and RPA?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is the difference between AI automation and RPA?',
+            'answer' => '<p>
                                 A: Traditional RPA follows pre-defined rules for structured tasks. AI automation adds
                                 machine learning and NLP to handle unstructured data, make context-based decisions, and
                                 improve over time. Zensol builds hybrid solutions combining RPA reliability with AI
                                 intelligence.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does it take to build a custom AI solution?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to build a custom AI solution?',
+            'answer' => '<p>
                                 A: MVP prototypes are delivered in 2–4 weeks. Full production deployment including
                                 integration and testing takes 2–4 months depending on complexity. Our agile approach
                                 ensures you see working results early and can validate before scaling.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Does Zensol Tech support AI models after deployment?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Does Zensol Tech support AI models after deployment?',
+            'answer' => '<p>
                                 A: Yes. AI models need ongoing monitoring to maintain accuracy. We provide continuous
                                 performance tracking, automated retraining pipelines, drift detection alerts, and
                                 dedicated engineering support through post-deployment service agreements.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Can Zensol integrate AI into our existing software?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Can Zensol integrate AI into our existing software?',
+            'answer' => '<p>
                                 A: Yes — AI integration into existing workflows is a core strength. We connect with CRMs
                                 (Salesforce, HubSpot), ERPs, helpdesks (Zendesk, Freshdesk), e-commerce platforms, and
                                 custom tools through APIs, webhooks, and middleware for seamless operation.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Something?',
+    'cta_subtitle' => 'Our team is here to help you find the right solution for your business.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
          <!-- Chat Button -->
          @include('frontend.layouts.chatbot')

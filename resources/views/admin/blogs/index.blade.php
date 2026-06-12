@@ -30,6 +30,7 @@
                     <th>Meta Keywords</th>
                     <th>Meta Schema</th>
                     <th>Page Title</th>
+                    <th>Category</th>
                     <th>Description</th>
                     <th>Content</th>
                     <th>Related Articles</th>
@@ -61,6 +62,10 @@
 
                         <td>
                             {{ \Illuminate\Support\Str::limit($blog->title , 3) }}
+                        </td>
+
+                        <td>
+                            {{ $blog->category ?? 'N/A' }}
                         </td>
 
                         <td>{{ \Illuminate\Support\Str::limit($blog->description, 3) }}</td>

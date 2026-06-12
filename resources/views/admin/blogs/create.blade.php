@@ -89,6 +89,17 @@
             <input type="text" name="image_alt" class="form-control" value="{{ old('image_alt') }}">
         </div>
 
+        {{-- Category --}}
+        <div class="mb-3">
+            <label>Category</label>
+            <select name="category" class="form-control" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Artificial Intelligence" {{ old('category') == 'Artificial Intelligence' ? 'selected' : '' }}>Artificial Intelligence</option>
+                <option value="Digital Marketing" {{ old('category') == 'Digital Marketing' ? 'selected' : '' }}>Digital Marketing</option>
+                <option value="Software Development" {{ old('category') == 'Software Development' ? 'selected' : '' }}>Software Development</option>
+            </select>
+        </div>
+
         {{-- Status --}}
         <div class="mb-3">
             <label>Status</label>

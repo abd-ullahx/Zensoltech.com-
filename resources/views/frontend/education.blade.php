@@ -174,104 +174,60 @@
 
         </section>
 
-        <section class="faq-section">
-
-            <h5 class="section-title">Frequently Asked Questions</h5>
-
-            <div class="faq-container">
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What is e-learning software development?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: E-learning software development involves creating digital platforms such as LMS, virtual
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => '',
+    'faqs' => [
+        [
+            'question' => 'Q: What is e-learning software development?',
+            'answer' => '<p>A: E-learning software development involves creating digital platforms such as LMS, virtual
                             classrooms, and online course systems that enable remote education and interactive
-                            learning experiences.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How much does it cost to develop an e-learning platform?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: The cost of developing an e-learning platform depends on features, complexity, and
+                            learning experiences.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How much does it cost to develop an e-learning platform?',
+            'answer' => '<p>A: The cost of developing an e-learning platform depends on features, complexity, and
                             integrations. Basic platforms may start from a few thousand dollars, while advanced AI
-                            based systems require higher investment.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What features should an LMS include?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: A modern LMS should include course management, student tracking, assessments, live
-                            classes, analytics, and mobile compatibility. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Can you build AI-powered education platforms?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. ZENSOL develops AI-powered education platforms with personalized learning,
-                            automation, and smart recommendations.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How long does it take to develop education software?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Development time depends on project scope. A basic e-learning platform may take 4–8
-                            weeks, while advanced systems can take several months.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Do you provide mobile apps for education platforms?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. We develop education mobile apps for Android and iOS with seamless learning
-                            experiences and real-time updates. </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CTA -->
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h6>Build Future-Ready Education Platforms </h6>
-
-                <p>
-                    Partner with ZENSOL to develop modern e-learning platforms, LMS systems, and
-                    education mobile apps that deliver engaging learning experiences.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            based systems require higher investment.</p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What features should an LMS include?',
+            'answer' => '<p>A: A modern LMS should include course management, student tracking, assessments, live
+                            classes, analytics, and mobile compatibility. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Can you build AI-powered education platforms?',
+            'answer' => '<p>A: Yes. ZENSOL develops AI-powered education platforms with personalized learning,
+                            automation, and smart recommendations.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to develop education software?',
+            'answer' => '<p>A: Development time depends on project scope. A basic e-learning platform may take 4–8
+                            weeks, while advanced systems can take several months.</p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you provide mobile apps for education platforms?',
+            'answer' => '<p>A: Yes. We develop education mobile apps for Android and iOS with seamless learning
+                            experiences and real-time updates. </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Build Future-Ready Education Platforms',
+    'cta_subtitle' => 'Partner with ZENSOL to develop modern e-learning platforms, LMS systems, and
+                    education mobile apps that deliver engaging learning experiences.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
    <!-- Chat Button -->
        @include('frontend.layouts.chatbot')

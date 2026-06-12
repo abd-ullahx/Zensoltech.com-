@@ -135,217 +135,140 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our SEO services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is SEO and why is it important?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: SEO (Search Engine Optimization) is the process of improving your website's
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our SEO services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What is SEO and why is it important?',
+            'answer' => '<p>
+                                A: SEO (Search Engine Optimization) is the process of improving your website\'s
                                 visibility
                                 in organic search results on Google and other search engines. It is important because
                                 organic search drives over 50% of all website traffic, and users trust organic results
-                                more than paid ads. Zensol Tech's SEO services help your business appear at the top of
+                                more than paid ads. Zensol Tech\'s SEO services help your business appear at the top of
                                 search results for the keywords your customers are actively searching driving
                                 consistent, qualified traffic without paying per click.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does SEO take to show results?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does SEO take to show results?',
+            'answer' => '<p>
                                 A: Most businesses see measurable ranking improvements within 3–6 months, with
                                 significant traffic and revenue impact between months 6–12. The timeline depends on your
-                                website's current authority, industry competition, and the scope of technical fixes
+                                website\'s current authority, industry competition, and the scope of technical fixes
                                 needed. Zensol Tech provides monthly reports tracking keyword positions, organic
                                 traffic, backlink growth, and revenue attributed to organic search so you can see
                                 progress at every stage.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you guarantee rankings?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: No ethical SEO company can guarantee specific rankings because Google's algorithm
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you guarantee rankings?',
+            'answer' => '<p>
+                                A: No ethical SEO company can guarantee specific rankings because Google\'s algorithm
                                 considers hundreds of factors and updates frequently. What we guarantee is a proven,
                                 transparent process comprehensive audits, data-driven strategy, consistent execution,
                                 and measurable progress. Our clients consistently see significant ranking improvements
                                 because we focus on the fundamentals that Google rewards: technical health, quality
                                 content, and earned authority.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What makes your SEO services different?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What makes your SEO services different?',
+            'answer' => '<p>
                                 A: Three things set Zensol Tech apart. First, we use AI-powered tools for keyword
                                 research, content gap analysis, and competitive intelligence finding opportunities
                                 faster than manual methods. Second, we build content using semantic SEO and E-E-A-T
                                 principles, which aligns with how both Google and AI answer engines evaluate and cite
                                 sources. Third, we are a full-service technology company, so we fix technical SEO issues
                                 in-house no waiting for a separate dev team.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is semantic SEO?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: What is semantic SEO?',
+            'answer' => '<p>
                                 A: Semantic SEO is the practice of optimizing content around topics and meaning rather
                                 than individual keywords. Instead of targeting one phrase per page, semantic SEO builds
                                 comprehensive content clusters covering all related subtopics and search intents. This
                                 approach matches how modern search engines understand context and topical authority and
                                 how AI answer engines like ChatGPT and Perplexity select sources to cite. Zensol Tech
                                 uses semantic SEO as a core strategy for all organic campaigns.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is included in a technical SEO audit?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is included in a technical SEO audit?',
+            'answer' => '<p>
                                 A: Our technical SEO audit covers 100+ checkpoints including site crawlability,
                                 indexation status, Core Web Vitals (page speed, LCP, CLS, INP), mobile responsiveness,
                                 structured data and schema markup, XML sitemaps, robots.txt configuration, canonical
                                 tags, duplicate content, internal linking structure, HTTPS security, and JavaScript
                                 rendering issues. Every finding is prioritized by revenue impact with a clear fix
                                 roadmap.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you offer local SEO for Boise, Idaho businesses?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Do you offer local SEO for Boise, Idaho businesses?',
+            'answer' => '<p>
                                 A:Yes. We offer specialized local SEO services for businesses in Boise, Meridian, Nampa,
                                 Eagle, and the Treasure Valley area. This includes Google Business Profile optimization,
                                 local citation building and cleanup, geo-targeted content creation, local schema markup,
                                 review management strategy, and Apple Maps and Bing Places optimization to help you
                                 dominate the local map pack and organic results.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How much do SEO services cost?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How much do SEO services cost?',
+            'answer' => '<p>
                                 A:SEO pricing depends on your website size, industry competitiveness, current authority,
                                 and goals. Zensol Tech offers flexible models from one-time technical audits and content
                                 projects to comprehensive monthly retainers covering technical SEO, content, and link
                                 building. We recommend a free SEO consultation where we assess your current performance
                                 and provide a transparent pricing proposal.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Can SEO help my website get cited by AI like ChatGPT?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Can SEO help my website get cited by AI like ChatGPT?',
+            'answer' => '<p>
                                 A:Yes. AI answer engines pull information from authoritative, well-structured web
                                 content. By optimizing your website with semantic SEO, clear entity definitions,
                                 comprehensive FAQ sections, and E-E-A-T quality signals, your content becomes more
                                 likely to be selected and cited by AI tools like ChatGPT, Google AI Overviews,
                                 Perplexity, and Bing Copilot. This is called AEO (Answer Engine Optimization) and GEO
-                                (Generative Engine Optimization) — both are core to Zensol Tech's SEO approach.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Does Zensol Tech provide SEO for e-commerce websites?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                                (Generative Engine Optimization) — both are core to Zensol Tech\'s SEO approach.
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Does Zensol Tech provide SEO for e-commerce websites?',
+            'answer' => '<p>
                                 A: Yes. We provide e-commerce SEO for Shopify, WooCommerce, custom platforms, and
                                 headless commerce architectures. This includes product page optimization, category
                                 structure, faceted navigation handling, product schema markup, image optimization,
                                 internal linking strategy, and content creation for buying guides and comparison pages
                                 that drive organic purchase-intent traffic
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Have a Project in Mind?</h4>
-
-                <p>
-                    Get a free SEO audit and discover exactly where your website is losing rankings, traffic, and
-                    revenue — plus a clear roadmap to fix it.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Get Free Audit
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Have a Project in Mind?',
+    'cta_subtitle' => 'Get a free SEO audit and discover exactly where your website is losing rankings, traffic, and
+                    revenue — plus a clear roadmap to fix it.',
+    'cta_buttons' => [
+        [
+            'text' => 'Get Free Audit',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
  <!-- Chat Button -->
       @include('frontend.layouts.chatbot')

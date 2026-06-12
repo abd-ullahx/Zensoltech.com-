@@ -12,7 +12,7 @@
 
                 <div class="header-sales">
                     <a href="tel:+12088046204">
-                        <i class="ri-phone-line"></i> Sales: +1 208-804-6204
+                        <i class="ri-phone-line"></i>+1 208-804-6204
                     </a>
                 </div>
 
@@ -33,8 +33,8 @@
 
 
                 <a href="/" class="nav__logo d-flex align-items-center gap-2">
-                    <img src="{{ asset('images/logo-zensol.png') }}" alt="Zensol Logo" class="nav-logo-img" width="100" height="100">
-                <!--    <span style="font-size: 1.6rem;">ZENSOL</span>-->
+                    <img src="{{ asset('images/zensol-icon.webp') }}" alt="Zensol Logo" class="nav-logo-img" width="100" height="100">
+                    <span style="font-size: 1.8rem;">ZENSOL</span>
                 </a>
 
                 <div class="nav__toggle" id="nav-toggle">
@@ -260,21 +260,14 @@
                                     </div>
                                     <a href="{{ route('blogs.index') }}"><span class="dropdown__title">Blog</span></a>
                                     
-                                    @if(isset($navBlogs) && $navBlogs->count() > 0)
-                                        <ul class="dropdown__list">
-                                         <!--   @foreach($navBlogs as $navBlog)
-                                                <li>
-                                                    <a href="{{ route('blogs.show', $navBlog->slug) }}" class="dropdown__link">{{ $navBlog->title }}</a>
-                                                </li>
-                                            @endforeach -->
-                                            <li><a href="{{ route('blogs.index') }}" class="dropdown__link fw-bold">Digital Marketing</a></li>
-                                            <li><a href="{{ route('blogs.index') }}" class="dropdown__link fw-bold">Artificial Intelligence</a></li>
-                                            <li><a href="{{ route('blogs.index') }}" class="dropdown__link fw-bold">Software Development</a></li>
-                                            <li>
-                                                <a href="{{ route('blogs.index') }}" class="dropdown__link fw-bold">All Blogs →</a>
-                                            </li>
-                                        </ul>
-                                    @endif
+                                    <ul class="dropdown__list">
+                                        <li><a href="{{ route('blogs.index', ['category' => 'digital-marketing']) }}" class="dropdown__link fw-bold">Digital Marketing</a></li>
+                                        <li><a href="{{ route('blogs.index', ['category' => 'artificial-intelligence']) }}" class="dropdown__link fw-bold">Artificial Intelligence</a></li>
+                                        <li><a href="{{ route('blogs.index', ['category' => 'software-development']) }}" class="dropdown__link fw-bold">Software Development</a></li>
+                                        <li>
+                                            <a href="{{ route('blogs.index') }}" class="dropdown__link fw-bold">All Blogs →</a>
+                                        </li>
+                                    </ul>
                                 </div>
 
                                 <div class="dropdown__group">

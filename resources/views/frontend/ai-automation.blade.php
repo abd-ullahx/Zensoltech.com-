@@ -135,96 +135,55 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our AI Automation solutions.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is AI automation?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our AI Automation solutions.',
+    'faqs' => [
+        [
+            'question' => 'Q: What is AI automation?',
+            'answer' => '<p>
                                 A: AI automation uses artificial intelligence technologies to automate tasks, processes,
                                 and decision-making without human intervention.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How can AI automation help my business?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How can AI automation help my business?',
+            'answer' => '<p>
                                 A: AI automation improves efficiency, reduces costs, minimizes errors, and allows
                                 businesses to focus on strategic growth.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What processes can be automated with AI?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: What processes can be automated with AI?',
+            'answer' => '<p>
                                 A: AI automation improves efficiency, reduces costs, minimizes errors, and allows
                                 businesses to focus on strategic growth.
 
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Is AI automation suitable for small businesses?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Is AI automation suitable for small businesses?',
+            'answer' => '<p>
                                 A: Yes, AI automation is scalable and can be customized for businesses of all sizes to
                                 improve productivity and growth.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Ready to Automate Your Business with AI?</h4>
-
-                <p>
-                    Transform your operations with intelligent AI automation. Build smarter systems that save time,
-                    reduce costs, and improve efficiency across your business.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            </p>',
+            'category' => 'pricing'
+        ],
+    ],
+    'cta_title' => 'Ready to Automate Your Business with AI?',
+    'cta_subtitle' => 'Transform your operations with intelligent AI automation. Build smarter systems that save time,
+                    reduce costs, and improve efficiency across your business.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
         
     <!-- Chat Button -->

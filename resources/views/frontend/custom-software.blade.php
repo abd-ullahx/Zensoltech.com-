@@ -181,129 +181,75 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Custom Software Development services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            What types of custom software do you develop?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Custom Software Development services.',
+    'faqs' => [
+        [
+            'question' => 'What types of custom software do you develop?',
+            'answer' => '<p>
                                 We develop enterprise software, CRM & ERP systems, SaaS platforms, business automation
                                 tools,
                                 cloud applications, and custom solutions tailored to your business needs.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            How long does it take to develop custom software?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'How long does it take to develop custom software?',
+            'answer' => '<p>
                                 Development timelines depend on complexity. Simple software can take 4–6 weeks,
                                 while complex enterprise-grade solutions may take 3–6 months or longer.
                                 We provide a detailed project plan after understanding your requirements.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Can you integrate custom software with existing systems?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Can you integrate custom software with existing systems?',
+            'answer' => '<p>
                                 Absolutely. We provide seamless integration with existing tools, databases, and
                                 third-party services
                                 using secure APIs and custom connectors.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Do you provide software maintenance and support?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Do you provide software maintenance and support?',
+            'answer' => '<p>
                                 Yes. We offer ongoing maintenance, performance optimization, bug fixes,
                                 security updates, and feature enhancements to ensure your software runs flawlessly.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            What technologies do you use for custom software development?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'What technologies do you use for custom software development?',
+            'answer' => '<p>
                                 We work with Java, PHP, Python, Node.js, Laravel, Django, React, Angular, Vue.js,
                                 MySQL, MongoDB, cloud platforms, and other modern tools based on project requirements.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item  -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Is custom software suitable for small businesses?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Is custom software suitable for small businesses?',
+            'answer' => '<p>
                                 Absolutely. We build scalable software solutions tailored to businesses of all sizes,
                                 enabling small businesses to automate processes and improve efficiency without high
                                 costs.
-                            </p>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Ready to Build Your Custom Software?</h4>
-
-                <p>
-                    Let’s transform your business with secure, scalable, and high-performance custom software.
+                            </p>',
+            'category' => 'pricing'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Your Custom Software?',
+    'cta_subtitle' => 'Let’s transform your business with secure, scalable, and high-performance custom software.
                     From enterprise solutions to automation tools, we create software tailored to your needs
-                    that drives efficiency and growth.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                    that drives efficiency and growth.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
 
     <!-- Chat Button -->

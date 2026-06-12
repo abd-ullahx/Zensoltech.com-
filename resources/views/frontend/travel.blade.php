@@ -174,103 +174,59 @@
 
         </section>
 
-        <section class="faq-section">
-
-            <h5 class="section-title">Frequently Asked Questions</h5>
-
-            <div class="faq-container">
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What is travel software development?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Travel software development involves creating digital platforms such as booking systems,
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => '',
+    'faqs' => [
+        [
+            'question' => 'Q: What is travel software development?',
+            'answer' => '<p>A: Travel software development involves creating digital platforms such as booking systems,
                             travel marketplaces, and tourism management applications that help businesses manage
-                            operations and enhance customer experiences. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What features should a travel booking platform include?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: A travel booking system should include real-time booking, payment integration, search
-                            filters, user dashboards, and itinerary management features.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How much does it cost to develop travel software?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>The cost depends on features, integrations, and scalability. Basic booking platforms cost
-                            less, while advanced AI-powered travel systems require higher investment. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Can you build custom travel booking platforms?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. ZENSOL provides custom travel software development services including booking
-                            platforms, mobile apps, and tourism management systems. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How long does it take to develop a travel platform?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Development time depends on complexity. A basic platform may take 4–8 weeks, while
-                            advanced systems may take several months. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Do you provide mobile apps for travel businesses?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. We develop travel mobile apps for booking, itinerary management, and customer
-                            engagement. </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CTA -->
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h6>Build Your Travel Technology Platform</h6>
-
-                <p>
-                    Partner with ZENSOL to develop powerful travel booking platforms, tourism software,
-                    and mobile apps that deliver seamless experiences for travelers worldwide.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            operations and enhance customer experiences. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What features should a travel booking platform include?',
+            'answer' => '<p>A: A travel booking system should include real-time booking, payment integration, search
+                            filters, user dashboards, and itinerary management features.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How much does it cost to develop travel software?',
+            'answer' => '<p>The cost depends on features, integrations, and scalability. Basic booking platforms cost
+                            less, while advanced AI-powered travel systems require higher investment. </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Can you build custom travel booking platforms?',
+            'answer' => '<p>A: Yes. ZENSOL provides custom travel software development services including booking
+                            platforms, mobile apps, and tourism management systems. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to develop a travel platform?',
+            'answer' => '<p>A: Development time depends on complexity. A basic platform may take 4–8 weeks, while
+                            advanced systems may take several months. </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you provide mobile apps for travel businesses?',
+            'answer' => '<p>A: Yes. We develop travel mobile apps for booking, itinerary management, and customer
+                            engagement. </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Build Your Travel Technology Platform',
+    'cta_subtitle' => 'Partner with ZENSOL to develop powerful travel booking platforms, tourism software,
+                    and mobile apps that deliver seamless experiences for travelers worldwide.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
 
     <!-- Chat Button -->

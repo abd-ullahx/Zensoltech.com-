@@ -322,6 +322,10 @@
         <i class="bi bi-journal-text"></i><span>Blogs</span>
     </a>
      
+     <a class="nav-link {{ request()->routeIs('faqs.index') ? 'active' : '' }}"  href="{{ route('faqs.index') }}">
+        <i class="bi bi-question-circle"></i><span>FAQs</span>
+    </a>
+     
     </nav>
     
 

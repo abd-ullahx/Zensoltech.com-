@@ -39,6 +39,7 @@ class AdminBlogController extends Controller
             'meta_keywords' => 'nullable|string',
             'schema' => 'nullable|string',
             'title'   => 'required|string|max:255',
+            'category' => 'required|string|in:Artificial Intelligence,Digital Marketing,Software Development',
             'content' => 'required',
             'image'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'image_alt' => 'nullable|string|max:255',
@@ -52,15 +53,19 @@ class AdminBlogController extends Controller
         $blog->meta_keywords = $request->meta_keywords;
         $blog->schema = $request->schema;
         $blog->title = $request->title;
+        $blog->category = $request->category;
         $blog->slug = Str::slug($request->title);
         $blog->content = $request->content;
         $blog->description = $request->description;
         $blog->related_articles = $request->related_articles;
         $blog->image_alt = $request->image_alt;
-        //  Store image in storage/blogs
+        
+        // Store image directly in public/storage/blogs
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('blogs', 'public');
-            $blog->image = $imagePath; 
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('storage/blogs'), $filename);
+            $blog->image = 'blogs/' . $filename; 
         }
 
         $blog->save();
@@ -92,6 +97,7 @@ class AdminBlogController extends Controller
             'meta_keywords' => 'nullable|string',
             'schema' => 'nullable|string',
             'title'   => 'required|string|max:255',
+            'category' => 'required|string|in:Artificial Intelligence,Digital Marketing,Software Development',
             'content' => 'required',
             'image'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'image_alt' => 'nullable|string|max:255',
@@ -105,21 +111,27 @@ class AdminBlogController extends Controller
         $blog->meta_keywords = $request->meta_keywords;
         $blog->schema = $request->schema;
         $blog->title = $request->title;
+        $blog->category = $request->category;
         $blog->slug = Str::slug($request->title);
         $blog->content = $request->content;
         $blog->description = $request->description;
         $blog->related_articles = $request->related_articles;
         $blog->image_alt = $request->image_alt;
+
         // Image update
         if ($request->hasFile('image')) {
-
-            // delete old image
-            if ($blog->image && Storage::disk('public')->exists($blog->image)) {
-                Storage::disk('public')->delete($blog->image);
+            // delete old image from public path
+            if ($blog->image) {
+                $oldImagePath = public_path('storage/' . $blog->image);
+                if (file_exists($oldImagePath)) {
+                    @unlink($oldImagePath);
+                }
             }
 
-            $imagePath = $request->file('image')->store('blogs', 'public');
-            $blog->image = $imagePath;
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('storage/blogs'), $filename);
+            $blog->image = 'blogs/' . $filename;
         }
 
         $blog->save();
@@ -138,10 +150,12 @@ class AdminBlogController extends Controller
     {
         $blog = Blog::findOrFail($id);
 
-        // delete image if exists
-        
-        if ($blog->image && Storage::disk('public')->exists($blog->image)) {
-            Storage::disk('public')->delete($blog->image);
+        // delete image if exists from public path
+        if ($blog->image) {
+            $imagePath = public_path('storage/' . $blog->image);
+            if (file_exists($imagePath)) {
+                @unlink($imagePath);
+            }
         }
 
         $blog->delete();

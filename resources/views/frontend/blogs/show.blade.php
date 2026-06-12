@@ -44,8 +44,10 @@
 
                 <div class="blog-meta">
                     <span>{{ $blog->created_at->format('d M Y') }}</span>
-                    <span>•</span>
-                    <span> {{ $blog->title }}</span>
+                    @if($blog->category)
+                        <span>•</span>
+                        <span>{{ $blog->category }}</span>
+                    @endif
                 </div>
 
             </div>

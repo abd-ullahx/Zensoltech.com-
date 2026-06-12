@@ -156,15 +156,11 @@
                 <!-- Member 1: Javid Iqbal -->
                 <div class="team-slide">
                     <div class="team-card">
-                        <img src="{{ asset('images/') }}" alt="Javid Iqbal" loading="lazy">
+                        <img src="{{ asset('images/javid-iqbal.webp') }}" alt="Javid Iqbal" loading="lazy">
                         <div class="overlay">
-                            <span class="custom-h3">Javid Iqbal</span><br>
+                            <span class="custom-h3">Javaid Iqbal</span><br>
                             <span>Director</span>
-                            <div class="social-icons">
-                                <i class="bi bi-linkedin"></i>
-                                <i class="bi bi-twitter"></i>
-                                <i class="bi bi-envelope"></i>
-                            </div>
+                          
                         </div>
                     </div>
                 </div>
@@ -174,13 +170,9 @@
                     <div class="team-card">
                         <img src="{{ asset('images/CEO.jpeg') }}" alt="Umar Javid" loading="lazy">
                         <div class="overlay">
-                            <span class="custom-h3">Umar Javid</span><br>
+                            <span class="custom-h3">Muhammad Umar</span><br>
                             <span>Founder & CEO</span>
-                            <div class="social-icons">
-                                <i class="bi bi-linkedin"></i>
-                                <i class="bi bi-twitter"></i>
-                                <i class="bi bi-envelope"></i>
-                            </div>
+                           
                         </div>
                     </div>
                 </div>
@@ -192,11 +184,7 @@
                         <div class="overlay">
                             <span class="custom-h3">Abdul Hadi</span><br>
                             <span>Chief Technology Officer</span>
-                            <div class="social-icons">
-                                <i class="bi bi-linkedin"></i>
-                                <i class="bi bi-twitter"></i>
-                                <i class="bi bi-envelope"></i>
-                            </div>
+                           
                         </div>
                     </div>
                 </div>
@@ -206,13 +194,9 @@
                     <div class="team-card">
                         <img src="{{ asset('images/anas.webp') }}" alt="Anas Waleed" loading="lazy">
                         <div class="overlay">
-                            <span class="custom-h3">Anas Waleed</span><br>
+                            <span class="custom-h3">Anas Waheed</span><br>
                             <span>Product Manager</span>
-                            <div class="social-icons">
-                                <i class="bi bi-linkedin"></i>
-                                <i class="bi bi-twitter"></i>
-                                <i class="bi bi-envelope"></i>
-                            </div>
+                           
                         </div>
                     </div>
                 </div>
@@ -224,11 +208,7 @@
                         <div class="overlay">
                             <span class="custom-h3">Khadija Akhtar</span><br>
                             <span>Requirements Analyst</span>
-                            <div class="social-icons">
-                                <i class="bi bi-linkedin"></i>
-                                <i class="bi bi-twitter"></i>
-                                <i class="bi bi-envelope"></i>
-                            </div>
+                           
                         </div>
                     </div>
                 </div>

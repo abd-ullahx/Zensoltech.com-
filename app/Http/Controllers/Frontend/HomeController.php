@@ -14,9 +14,15 @@ class HomeController extends Controller
       public function home()
     {
         $home = Cache::remember('home_page_data', 86400, function () {
-    return Home::first();
+            return Home::first();
         });
-        return view('frontend.home', compact('home'));
-       // return view('frontend.home');
+
+        $faqs = Cache::remember('home_faqs', 86400, function () {
+            return \App\Models\Faq::where('page', 'home')
+                ->orderBy('sort_order')
+                ->get();
+        });
+
+        return view('frontend.home', compact('home', 'faqs'));
     }
 }

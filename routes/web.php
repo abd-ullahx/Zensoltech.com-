@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\AdminContactController;
 use App\Http\Controllers\Admin\AdminSeoMetaTagController;
 use App\Http\Controllers\Admin\AdminBlogController;
 use App\Http\Controllers\Admin\AdminSubscribeController;
+use App\Http\Controllers\Admin\AdminFaqController;
 
 
 // FRONTEND ROUTES
@@ -163,5 +164,8 @@ Route::middleware('auth')->prefix('admin')->group(function () {
 
     Route::delete('/subscribers/{id}', [AdminSubscribeController::class, 'destroy'])
         ->name('admin.subscribers.delete');    
+
+    Route::post('faqs/schema', [AdminFaqController::class, 'updateSchema'])->name('faqs.schema.update');
+    Route::resource('faqs', AdminFaqController::class)->except(['create', 'show', 'edit']);
 
 });

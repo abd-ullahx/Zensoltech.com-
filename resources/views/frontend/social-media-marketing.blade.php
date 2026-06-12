@@ -141,77 +141,48 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Social Media Marketing services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is Social Media Marketing and why is it important?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Social Media Marketing services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What is Social Media Marketing and why is it important?',
+            'answer' => '<p>
                                 Social media marketing (SMM) is the practice of using platforms like Facebook,
                                 Instagram, LinkedIn, TikTok, and X to promote your brand, engage your audience, and
                                 drive leads or sales. It matters because your customers are already on these platforms —
                                 over 4.9 billion people use social media worldwide — and they evaluate your brand there
-                                before ever visiting your website. Zensol Tech's SMM services connect that social
+                                before ever visiting your website. Zensol Tech\'s SMM services connect that social
                                 attention to actual revenue through data-driven strategy, targeted ads, and content that
                                 converts.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does it take to see results from SMM campaigns?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to see results from SMM campaigns?',
+            'answer' => '<p>
                                 Paid social campaigns can generate leads within the first 1–2 weeks of launch. Organic
                                 social growth takes longer — typically 2–3 months to build real momentum, with
                                 meaningful engagement and audience growth between months 3–6. The timeline depends on
                                 your industry, ad budget, content quality, and starting point. We track performance
                                 weekly and provide detailed monthly reports so progress is visible from day one.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you guarantee followers or likes?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you guarantee followers or likes?',
+            'answer' => '<p>
                                 No — and you should be cautious of any agency that does. Followers and likes are vanity
                                 metrics that do not directly generate revenue. A smaller, engaged audience that buys is
                                 worth significantly more than a large following that scrolls past. Our campaigns are
                                 built to drive cost per lead, conversion rate, and revenue attribution — the metrics
                                 your finance team actually cares about.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What makes your Social Media Marketing services different?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What makes your Social Media Marketing services different?',
+            'answer' => '<p>
                                 Three things. First, we use AI-powered tools for audience segmentation, content
                                 performance prediction, and ad spend allocation — identifying high-converting segments
                                 faster than manual methods. Second, we are a full-service technology company, not just a
@@ -219,71 +190,47 @@
                                 integration, or an automation workflow, our dev team builds it in-house. Third, our
                                 reporting ties every dollar to a result — cost per lead by platform, revenue by
                                 campaign, and customer acquisition cost. No fluff dashboards.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Which social media platforms does Zensol Tech manage?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Which social media platforms does Zensol Tech manage?',
+            'answer' => '<p>
                                 We manage campaigns on Facebook, Instagram, LinkedIn, TikTok, X (Twitter), Pinterest,
                                 and YouTube. But we do not recommend every platform for every business. We analyze where
                                 your specific audience spends time and converts, then focus budget and effort on the
                                 channels that deliver ROI. For B2B businesses, LinkedIn usually leads. For consumer and
                                 e-commerce brands, Instagram and TikTok perform best. For local service businesses in
                                 Boise, Facebook still dominates.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you create all the content or do we provide it?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Do you create all the content or do we provide it?',
+            'answer' => '<p>
                                 Our in-house creative team handles everything — copywriting, graphic design, short-form
                                 video production (Reels, TikToks, Shorts), carousel posts, Stories, and branded
                                 templates. At the start of every engagement, we develop a brand voice guide and content
                                 pillars so all content sounds like your brand, not ours. You review and approve
                                 everything before it goes live. If your team wants to co-create, we build workflows for
                                 that too.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How much do social media marketing services cost?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How much do social media marketing services cost?',
+            'answer' => '<p>
                                 Pricing depends on the number of platforms managed, content volume, ad spend budget, and
                                 campaign complexity. Zensol Tech offers monthly retainer packages that typically include
                                 strategy, content creation, community management, paid campaign management, and
                                 reporting. We recommend a free consultation call where we understand your goals and
                                 provide a transparent proposal — no hidden fees, no long-term lock-in.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Is it worth hiring an SMM agency vs doing it in-house?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Is it worth hiring an SMM agency vs doing it in-house?',
+            'answer' => '<p>
                                 It depends on your team size and expertise. If you have a dedicated social media manager
                                 with paid ads experience, in-house can work. But most businesses we work with tried
                                 in-house first and hit a ceiling — inconsistent posting, no paid strategy, no
@@ -291,70 +238,45 @@
                                 specialists, professional creative production, AI-powered tools, and accountability to
                                 real KPIs. For most SMBs, the ROI of an agency exceeds the cost of a full-time hire
                                 within the first quarter.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Can social media marketing help with SEO?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Can social media marketing help with SEO?',
+            'answer' => '<p>
                                 Yes, indirectly. Social media links are not direct Google ranking factors, but active
                                 social profiles drive referral traffic to your website, increase branded search volume,
                                 earn backlinks when content gets shared by publications, and build the brand authority
                                 signals that Google values in its E-E-A-T framework. At Zensol Tech, we align social
                                 media and SEO strategies so both channels reinforce each other — social amplifies
                                 content, content feeds social.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Does Zensol Tech offer social media marketing for Boise local businesses?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Does Zensol Tech offer social media marketing for Boise local businesses?',
+            'answer' => '<p>
                                 Yes. We work with local businesses in Boise, Meridian, Nampa, Eagle, and the broader
                                 Treasure Valley area. Our local SMM approach includes geo-targeted paid campaigns,
                                 location-based content, Google and Facebook review generation strategies,
                                 community-focused posting, and local event promotion. We understand the Boise market and
                                 tailor strategies to the way local customers discover and engage with businesses on
                                 social platforms.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Have a Social Media Campaign in Mind?</h4>
-
-                <p>
-                    Get a free consultation and discover how we can turn your social media into a consistent source of
-                    leads, engagement, and revenue. No vanity promises - just a clear plan built on data.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            </p>',
+            'category' => 'process'
+        ],
+    ],
+    'cta_title' => 'Have a Social Media Campaign in Mind?',
+    'cta_subtitle' => 'Get a free consultation and discover how we can turn your social media into a consistent source of
+                    leads, engagement, and revenue. No vanity promises - just a clear plan built on data.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
   <!-- Chat Button -->
       @include('frontend.layouts.chatbot')

@@ -16,15 +16,30 @@ class BlogController extends Controller
    /**
      * Show all blogs (Frontend)
      */
-   public function index()
+   public function index(\Illuminate\Http\Request $request)
 {
-    $page = request('page', 1);
+    $category = $request->query('category');
+    $page = $request->query('page', 1);
 
-    $blogs = Cache::remember("blogs_page_{$page}", 3600, function () {
-        return Blog::latest()->paginate(6);
+    $categoryMap = [
+        'artificial-intelligence' => 'Artificial Intelligence',
+        'digital-marketing' => 'Digital Marketing',
+        'software-development' => 'Software Development'
+    ];
+
+    $dbCategory = isset($categoryMap[$category]) ? $categoryMap[$category] : null;
+
+    $cacheKey = $dbCategory ? "blogs_category_" . str_replace(' ', '_', strtolower($dbCategory)) . "_page_{$page}" : "blogs_page_{$page}";
+
+    $blogs = Cache::remember($cacheKey, 3600, function () use ($dbCategory) {
+        $query = Blog::where('status', 1)->latest();
+        if ($dbCategory) {
+            $query->where('category', $dbCategory);
+        }
+        return $query->paginate(6);
     });
 
-    return view('frontend.blogs.index', compact('blogs'));
+    return view('frontend.blogs.index', compact('blogs', 'category', 'dbCategory'));
 }
 
     /**

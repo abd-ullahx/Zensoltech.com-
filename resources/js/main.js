@@ -99,27 +99,37 @@ const initHeaderScroll = () => {
     const header = document.querySelector('.header')
     if (!header) return
 
-    let lastScroll = 0
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset
-        if (window.innerWidth <= 1024) return
+    header.classList.remove('hide')
+    header.classList.add('show')
+}
 
-        if (currentScroll <= 0) {
-            header.classList.remove('hide')
-            header.classList.remove('show')
-            return
+const initHeroVideoScroll = () => {
+    const heroSection = document.querySelector('.hero-section')
+    const heroVideo = document.querySelector('.hero-video')
+    if (!heroSection || !heroVideo) return
+
+    const heroHeight = heroSection.offsetHeight
+    let ticking = false
+
+    const updateVideoTransform = () => {
+        const scrollY = window.pageYOffset
+        const heroTop = heroSection.offsetTop
+        const progress = Math.min(Math.max((scrollY - heroTop) / heroHeight, 0), 1)
+        const scale = 1 - progress * 0.12
+        const translateY = progress * -40
+        heroVideo.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`
+        ticking = false
+    }
+
+    const onScroll = () => {
+        if (!ticking) {
+            ticking = true
+            requestAnimationFrame(updateVideoTransform)
         }
+    }
 
-        if (currentScroll > lastScroll) {
-            header.classList.add('hide')
-            header.classList.remove('show')
-        } else {
-            header.classList.add('show')
-            header.classList.remove('hide')
-        }
-
-        lastScroll = currentScroll
-    })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    updateVideoTransform()
 }
 
 const initDynamicYear = () => {
@@ -264,6 +274,7 @@ const initPageScripts = () => {
     initProcessSteps()
     initFaqToggles()
     initHeaderScroll()
+    initHeroVideoScroll()
     initServiceTabs()
     initReviewCarousel()
     initStatsCounter()
@@ -272,19 +283,22 @@ const initPageScripts = () => {
 
     AOS.init({ once: true, duration: 1200, easing: 'ease-out-cubic' })
 
-    new Typed('#element', {
-        strings: [
-            'Modern Web Applications',
-            'AI Powered Automation',
-            'Custom Software Development',
-            'Scalable Mobile Apps',
-            'Agency in Boise, Idaho'
-        ],
-        typeSpeed: 50,
-        backSpeed: 30,
-        backDelay: 1500,
-        loop: true
-    })
+    const typedTarget = document.querySelector('#element')
+    if (typedTarget) {
+        new Typed('#element', {
+            strings: [
+                'Modern Web Applications',
+                'AI Powered Automation',
+                'Custom Software Development',
+                'Scalable Mobile Apps',
+                'Agency in Boise, Idaho'
+            ],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 1500,
+            loop: true
+        })
+    }
 
     initResizeDropdownCleanup()
 }

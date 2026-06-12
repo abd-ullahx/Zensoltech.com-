@@ -192,80 +192,46 @@
 
         </section>
 
-        <section class="faq-section">
-
-            <h5 class="section-title">Frequently Asked Questions</h5>
-
-            <div class="faq-container">
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        What e-commerce platforms do you develop?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>We develop e-commerce platforms using Shopify, WooCommerce, Magento, and custom solutions
-                            using Laravel and React.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Can you redesign my existing online store?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Yes, we can redesign and optimize your existing e-commerce store to improve user experience,
-                            performance, and conversions.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Do you integrate payment gateways?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Yes, we integrate secure payment gateways such as Stripe, PayPal, and other regional payment
-                            solutions.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        How long does it take to build an e-commerce website?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>The timeline depends on the project complexity. Most e-commerce projects take between 3 to 8
-                            weeks.</p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CTA -->
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h6>Elevate Your Professional Services</h6>
-
-                <p>
-                    Build authority-boosting software solutions and strategic systems that optimize operations,
-                    enhance client engagement, and drive measurable business growth.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => '',
+    'faqs' => [
+        [
+            'question' => 'What e-commerce platforms do you develop?',
+            'answer' => '<p>We develop e-commerce platforms using Shopify, WooCommerce, Magento, and custom solutions
+                            using Laravel and React.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Can you redesign my existing online store?',
+            'answer' => '<p>Yes, we can redesign and optimize your existing e-commerce store to improve user experience,
+                            performance, and conversions.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Do you integrate payment gateways?',
+            'answer' => '<p>Yes, we integrate secure payment gateways such as Stripe, PayPal, and other regional payment
+                            solutions.</p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'How long does it take to build an e-commerce website?',
+            'answer' => '<p>The timeline depends on the project complexity. Most e-commerce projects take between 3 to 8
+                            weeks.</p>',
+            'category' => 'pricing'
+        ],
+    ],
+    'cta_title' => 'Elevate Your Professional Services',
+    'cta_subtitle' => 'Build authority-boosting software solutions and strategic systems that optimize operations,
+                    enhance client engagement, and drive measurable business growth.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
          <!-- Chat Button -->
      @include('frontend.layouts.chatbot')

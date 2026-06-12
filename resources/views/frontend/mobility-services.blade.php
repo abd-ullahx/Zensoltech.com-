@@ -550,110 +550,76 @@
 
 
         <!--=============== FAQ SECTION ===============-->
-        <section class="faq-section">
-            <div class="container-fluid faq-container">
-
-                <strong class="section-title text-center">Frequently Asked Questions</strong>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our SEO services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What services does ZENSOL Tech offer?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our SEO services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What services does ZENSOL Tech offer?',
+            'answer' => '<p>
                                 A: We offer three core services: Digital Marketing (SEO, paid ads, social media, CRO),
                                 Custom Software Development (websites, mobile apps, SaaS, APIs), and Artificial
-                                Intelligence (automation, predictive analytics, custom AI tools). We're based in Boise,
+                                Intelligence (automation, predictive analytics, custom AI tools). We\'re based in Boise,
                                 Idaho and serve clients across the United States.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Who is behind ZENSOL Tech?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Who is behind ZENSOL Tech?',
+            'answer' => '<p>
                                 A: ZENSOL Tech was founded by Muhammad Umar Javid, a 7-year veteran in software
                                 development and digital marketing. The company is powered by TechnoSofts, a software
                                 development house with 15+ years of engineering experience and a 50+ person team.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you work with businesses outside of Boise, Idaho?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: Absolutely. While we're headquartered in Boise, Idaho, we work with businesses across
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Do you work with businesses outside of Boise, Idaho?',
+            'answer' => '<p>
+                                A: Absolutely. While we\'re headquartered in Boise, Idaho, we work with businesses across
                                 the entire United States. Our remote-first model means geography is never a limitation
-                                we've delivered results for clients in multiple states and industries.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How is ZENSOL Tech different from other digital agencies?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: Most agencies are either marketing-focused or tech-focused. We're both. Our team
+                                we\'ve delivered results for clients in multiple states and industries.
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How is ZENSOL Tech different from other digital agencies?',
+            'answer' => '<p>
+                                A: Most agencies are either marketing-focused or tech-focused. We\'re both. Our team
                                 combines software engineers, AI developers, and marketing strategists under one roof —
                                 which means your campaigns and your technology actually work together, not in silos.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long before I see results?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How long before I see results?',
+            'answer' => '<p>
                                 A: For SEO, most clients see measurable ranking improvements within 60–90 days. Paid
                                 media campaigns can generate leads within the first two weeks. Software projects are
                                 delivered on milestone-based timelines, typically 8–16 weeks depending on scope.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you work with startups or only established businesses?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: Both. We've helped early-stage startups build their first digital presence and helped
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you work with startups or only established businesses?',
+            'answer' => '<p>
+                                A: Both. We\'ve helped early-stage startups build their first digital presence and helped
                                 established businesses overhaul their entire tech and marketing stack. We scale our
                                 approach to fit your stage, your budget, and your goals.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+                            </p>',
+            'category' => 'pricing'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Something?',
+    'cta_subtitle' => 'Our team is here to help you find the right solution for your business.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
 
         <!-- ══ CONTACT SECTION ══════════════════════════════════════════ -->

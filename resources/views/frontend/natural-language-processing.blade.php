@@ -135,96 +135,55 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Learn more about how Natural Language Processing can transform your business.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is Natural Language Processing (NLP)?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Learn more about how Natural Language Processing can transform your business.',
+    'faqs' => [
+        [
+            'question' => 'Q: What is Natural Language Processing (NLP)?',
+            'answer' => '<p>
                                 A: NLP is a branch of AI that enables machines to understand, interpret, and generate
                                 human
                                 language.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How can NLP help my business?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How can NLP help my business?',
+            'answer' => '<p>
                                 A: NLP helps automate communication, improve customer support, analyze data, and gain
                                 insights from text.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What industries use NLP?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: What industries use NLP?',
+            'answer' => '<p>
                                 A: NLP is used in eCommerce, healthcare, finance, customer service, and many other
                                 industries.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you build custom NLP solutions?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Do you build custom NLP solutions?',
+            'answer' => '<p>
                                 A: Yes, we build tailored NLP solutions based on your business needs and data
                                 requirements.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Ready to Build Intelligent NLP Solutions?</h4>
-
-                <p>
-                    Transform the way your business understands and interacts with language. From chatbots to advanced
-                    analytics, our NLP solutions help you automate communication and gain deeper insights.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}"  class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Intelligent NLP Solutions?',
+    'cta_subtitle' => 'Transform the way your business understands and interacts with language. From chatbots to advanced
+                    analytics, our NLP solutions help you automate communication and gain deeper insights.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
         
  <!-- Chat Button -->

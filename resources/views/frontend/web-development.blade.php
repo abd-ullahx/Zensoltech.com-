@@ -182,115 +182,67 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Web Development services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What web development services do you offer?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Web Development services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What web development services do you offer?',
+            'answer' => '<p>
                                 A: We offer custom website development, web application development, eCommerce
                                 development,
                                 CMS solutions, frontend and backend development, and ongoing maintenance.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does it take to develop a website?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to develop a website?',
+            'answer' => '<p>
                                 A: A basic website takes 2–4 weeks, while complex web applications may take 2–6 months
                                 depending on features and functionality.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you provide responsive and mobile-friendly designs?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you provide responsive and mobile-friendly designs?',
+            'answer' => '<p>
                                 A: Yes, all our websites are fully responsive and optimized for mobile, tablet, and
                                 desktop
                                 devices.
 
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Can you maintain and update my website after development?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Can you maintain and update my website after development?',
+            'answer' => '<p>
                                 A: Yes, we provide ongoing maintenance, updates, security improvements, and performance
                                 optimization.
 
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What technologies do you use for web development?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What technologies do you use for web development?',
+            'answer' => '<p>
                                 A: We use modern technologies such as HTML5, CSS3, JavaScript, React, PHP, Laravel,
                                 Python, and Django.
-                            </p>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Ready to Build Your Dream Website?</h4>
-
-                <p>
-                    Let’s create a modern, high-performing website tailored to your business needs. From simple landing
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Your Dream Website?',
+    'cta_subtitle' => 'Let’s create a modern, high-performing website tailored to your business needs. From simple landing
                     pages to complex web applications, ZENSOL Tech helps you build digital experiences that drive
-                    growth.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                    growth.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
 
     <!-- Chat Button -->

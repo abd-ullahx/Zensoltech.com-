@@ -373,189 +373,131 @@
         </section>
 
         <!--=============== FAQ SECTION ===============-->
-        <section class="faq-section">
-            <div class="container-fluid faq-container">
-
-                <strong class="section-title text-center">Frequently Asked Questions</strong>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Digital Marketing services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What digital marketing services does Zensol Tech offer?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Digital Marketing services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What digital marketing services does Zensol Tech offer?',
+            'answer' => '<p>
                                 A:Zensol Tech provides five core digital marketing services: Search Engine Optimization
                                 (SEO), Social Media Marketing, Search Engine Marketing (SEM), Google Ads management, and
                                 Social Media management. Each service uses AI-powered tools for audience targeting, bid
                                 optimization, and performance analysis. We serve businesses across the United States
                                 from our base in Boise, Idaho.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is the best digital marketing agency in Boise, Idaho?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is the best digital marketing agency in Boise, Idaho?',
+            'answer' => '<p>
                                 A: Zensol Tech is a leading digital marketing agency in Boise, Idaho, with seven years
                                 of experience and over 426 satisfied clients. We combine AI-driven campaign management
                                 with certified human expertise in SEO, paid advertising, and social media. Our clients
                                 include local Boise businesses and national brands across e-commerce, SaaS, healthcare,
                                 and professional services.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How does AI improve digital marketing results?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How does AI improve digital marketing results?',
+            'answer' => '<p>
                                 A: AI improves digital marketing by enabling predictive audience targeting, automated
                                 bid optimization, content performance forecasting, and real-time budget reallocation. At
                                 Zensol Tech, we use machine learning models to identify keyword opportunities faster,
                                 personalize ad targeting at scale, and continuously optimize campaigns — typically
                                 resulting in lower acquisition costs and higher return on ad spend compared to manual
                                 management.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is semantic SEO and why does it matter?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What is semantic SEO and why does it matter?',
+            'answer' => '<p>
                                 A: Semantic SEO is the practice of optimizing content around topics and meaning rather
                                 than individual keywords. It builds comprehensive content clusters covering all related
                                 subtopics and search intents around a core theme. This approach aligns with how Google
                                 and AI answer engines evaluate content authority and choose which sources to cite.
                                 Zensol Tech uses semantic SEO as a foundational strategy for all organic campaigns.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is the difference between SEO and SEM?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is the difference between SEO and SEM?',
+            'answer' => '<p>
                                 A: SEO focuses on earning organic search rankings through technical optimization,
                                 content creation, and link building — delivering compounding traffic without per-click
                                 costs. SEM uses paid advertising on Google and Bing for immediate visibility at a cost
                                 per click. Zensol Tech recommends combining both: SEM generates leads immediately while
                                 SEO builds a sustainable organic pipeline that reduces paid spend dependency over time.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does SEO take to show results?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does SEO take to show results?',
+            'answer' => '<p>
                                 A: Most businesses see measurable improvements within three to six months, with
                                 significant traffic and revenue impact between months six and twelve. The timeline
-                                depends on your website's existing authority, industry competitiveness, and the scope of
+                                depends on your website\'s existing authority, industry competitiveness, and the scope of
                                 technical fixes needed. Zensol Tech delivers monthly reports tracking keyword rankings,
                                 organic traffic, backlinks, and revenue from organic search.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Does ZENSOL Tech work with businesses outside of Boise?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Does ZENSOL Tech work with businesses outside of Boise?',
+            'answer' => '<p>
                                 A: Yes. While headquartered in Boise, Idaho, Zensol Tech serves clients across the
                                 entire United States. Our team manages campaigns for businesses in California, Texas,
                                 New York, Florida, and over 30 other states with full transparency through live
                                 dashboards, weekly check-ins, and monthly strategy reviews.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How much do digital marketing services cost?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How much do digital marketing services cost?',
+            'answer' => '<p>
                                 A: Pricing varies based on channels, scope, and business goals. Zensol Tech offers
                                 flexible engagement models — from project-based SEO audits to full-service retainers
                                 covering SEO, SEM, and social media. We recommend scheduling a free strategy call where
                                 we assess your performance and provide a transparent pricing proposal with no hidden
                                 fees.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What industries does ZENSOL Tech serve?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What industries does ZENSOL Tech serve?',
+            'answer' => '<p>
                                 A: Our digital marketing services cover e-commerce and retail, healthcare and life
                                 sciences, education, logistics and supply chain, automotive, fintech and enterprise
                                 software, travel and tourism, and professional services. Our AI-enhanced approach adapts
-                                quickly to any industry's unique audience behavior and competitive landscape.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What makes ZENSOL Tech different from other digital marketing agencies?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                                quickly to any industry\'s unique audience behavior and competitive landscape.
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What makes ZENSOL Tech different from other digital marketing agencies?',
+            'answer' => '<p>
                                 A: Three things set us apart. First, we integrate AI into every campaign as a core
                                 operational capability — not a buzzword — for better targeting, faster optimization, and
                                 higher ROI. Second, we are a full-service technology company that builds custom landing
                                 pages, analytics integrations, and AI tools in-house alongside marketing. Third, our
                                 reporting is fully transparent with live dashboards — no black boxes, no vanity metrics,
                                 and no locked-in contracts.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+                            </p>',
+            'category' => 'process'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Something?',
+    'cta_subtitle' => 'Our team is here to help you find the right solution for your business.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
   
          <!-- Chat Button -->

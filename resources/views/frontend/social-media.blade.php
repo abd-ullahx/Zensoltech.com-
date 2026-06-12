@@ -159,167 +159,107 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Social Media services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is Social Media Marketing (SMM)?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Social Media services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What is Social Media Marketing (SMM)?',
+            'answer' => '<p>
                                 Social Media Marketing (SMM) is the practice of using social media platforms like
                                 Facebook, Instagram, LinkedIn, and TikTok to promote a business, build brand awareness,
                                 engage with customers, and drive sales. SMM includes both organic strategies —
                                 publishing content, growing a following, and managing community interactions — and paid
                                 social advertising. For businesses in Boise, Idaho and beyond, a strong SMM strategy is
                                 one of the most cost-effective ways to reach and convert target customers.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How much do social media marketing services cost?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How much do social media marketing services cost?',
+            'answer' => '<p>
                                 Social media marketing services typically cost between $800 and $5,000 per month
                                 depending on the number of platforms managed, content volume, ad spend management, and
                                 reporting complexity. For small businesses in Boise, Idaho, a foundational SMM package
                                 managing 2–3 platforms with weekly content and basic reporting starts around $800–$1,500
                                 per month. Zensol Tech provides a free social media audit and transparent pricing
                                 recommendation tailored to your specific goals and budget.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does it take to see results from social media marketing?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: How long does it take to see results from social media marketing?',
+            'answer' => '<p>
                                 Social media marketing typically shows measurable results within 60–90 days for organic
                                 growth strategies, and within 2–4 weeks for paid social advertising campaigns. Organic
                                 reach builds gradually as content consistency, audience trust, and platform algorithms
                                 work in your favor over time. Paid social ads deliver immediate visibility and can
                                 generate leads within days of launch. Zensol Tech sets 30, 60, and 90-day milestones so
                                 you always know what results to expect and when.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Which social media platforms should my business be on?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Which social media platforms should my business be on?',
+            'answer' => '<p>
                                 The right social media platforms for your business depend on where your target audience
                                 spends their time. LinkedIn is essential for B2B companies and professional services.
                                 Instagram and Facebook work best for B2C brands, local businesses, and visually driven
                                 products. TikTok is ideal for reaching younger demographics and building viral brand
                                 awareness. Zensol Tech conducts a platform audit for every client to identify where your
                                 specific audience is most active and most reachable before investing in any channel.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is a good social media engagement rate?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is a good social media engagement rate?',
+            'answer' => '<p>
                                 A good social media engagement rate varies by platform and industry, but generally 1–5%
                                 is considered healthy across most platforms. Instagram averages 1–3% for business
                                 accounts. LinkedIn averages 0.5–2%. Engagement rate above 5% is excellent and indicates
                                 highly relevant, resonant content. Zensol Tech tracks engagement rate as one of several
                                 key social media KPIs alongside reach, follower growth rate, click-through rate, and
                                 cost-per-lead to give you a complete performance picture.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What does SMM mean in digital marketing?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What does SMM mean in digital marketing?',
+            'answer' => '<p>
                                 SMM stands for Social Media Marketing — the use of social media platforms to promote
                                 products or services, build brand awareness, engage with customers, and generate leads
                                 or sales. SMM in digital marketing is one of five core channels alongside SEO, PPC,
                                 email marketing, and content marketing. A strong SMM strategy typically includes both
                                 organic content publishing and paid social advertising managed together for maximum
                                 reach and ROI.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you manage social media for B2B companies?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Do you manage social media for B2B companies?',
+            'answer' => '<p>
                                 Yes. Zensol Tech specializes in B2B social media marketing, particularly on LinkedIn
                                 where we help technology companies, professional service firms, and SaaS businesses
                                 build thought leadership, grow decision-maker audiences, and generate qualified leads.
                                 Our B2B SMM strategies include executive personal branding, LinkedIn content programs,
                                 LinkedIn Ads management, and integration with CRM systems to track social-sourced leads
                                 through to closed revenue.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Ready to Grow Your Brand on Social Media?</h4>
-
-                <p>
-                    Let’s build a powerful social media presence for your business.
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Grow Your Brand on Social Media?',
+    'cta_subtitle' => 'Let’s build a powerful social media presence for your business.
                     Get a free social media audit and discover how we can increase
-                    your followers, engagement, and conversions.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Get Free Audit
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                    your followers, engagement, and conversions.',
+    'cta_buttons' => [
+        [
+            'text' => 'Get Free Audit',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
 
     <!-- Chat Button -->

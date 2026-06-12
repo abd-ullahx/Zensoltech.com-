@@ -1,5 +1,5 @@
 main {
-  padding-top: var(--header-height);
+ 
   color: var(--title-color);
   background-color: var(--section-color);
 }
@@ -630,7 +630,8 @@ main {
   position: relative;
   border-radius: 25px;
   overflow: hidden;
-  height: 420px;
+  aspect-ratio: 3 / 4;
+  height: auto;
   cursor: pointer;
   transition: transform 0.4s ease;
 }
@@ -640,9 +641,9 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  transition: 0.6s ease;
+  transition: transform 0.6s ease, filter 0.6s ease;
+filter: sepia(0%) saturate(90%) brightness(1.03) contrast(1.08);
 }
-
 /* OVERLAY BASE (ALWAYS VISIBLE) */
 .team-card::after {
   content: "";
@@ -714,10 +715,9 @@ main {
   color: #1DC9A9;
 }
 
-/* HOVER EFFECTS */
 .team-card:hover img {
   transform: scale(1.08);
-  filter: brightness(0.8);
+  filter: sepia(0%) grayscale(0%) saturate(100%) brightness(1) contrast(1);
 }
 
 .team-card:hover .overlay {
@@ -737,6 +737,10 @@ main {
 }
 
 @media (max-width: 991px) {
+  .team-slide {
+    flex: 0 0 calc(50% - 12px); /* 2 cards */
+  }
+
   .team-section {
     padding: 20px 0px 10px 0px;
   }
@@ -759,7 +763,6 @@ main {
   }
 
   .team-card {
-    height: 380px;
     border-radius: 22px;
   }
 
@@ -776,7 +779,7 @@ main {
 
 @media (max-width: 767px) {
   .team-slide {
-    flex: 0 0 calc(50% - 12px); /* 2 cards */
+    flex: 0 0 calc(100% - 0px); /* 1 card */
   }
 
   .team-section {
@@ -800,10 +803,6 @@ main {
     font-size: 15px;
   }
 
-  .team-card {
-    height: 340px;
-  }
-
   .overlay {
     bottom: 20px;
     left: 15px;
@@ -824,10 +823,6 @@ main {
 }
 
 @media (max-width: 575px) {
-  .team-slide {
-    flex: 0 0 calc(100% - 0px); /* 1 card */
-  }
-
   .team-section {
     padding: 10px 0px 15px 0px;
   }
@@ -850,7 +845,6 @@ main {
   }
 
   .team-card {
-    height: 300px;
     border-radius: 20px;
   }
 
@@ -891,10 +885,6 @@ main {
     padding: 15px 0px 10px 0px;
   }
 
-  .team-card {
-    height: 300px;
-  }
-
   .overlay .custom-h3 {
     font-size: 16px;
   }
@@ -917,10 +907,6 @@ main {
 
   .team-header h2 {
     font-size: 22px;
-  }
-
-  .team-card {
-    height: 350px;
   }
 
   .social-icons {

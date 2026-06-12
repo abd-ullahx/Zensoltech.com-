@@ -22,10 +22,19 @@
         <!-- ================= HERO SECTION ================= -->
         <section class="blog-hero text-white text-center">
             <div class="container-fluid hero-container">
-                <h1 class="display-5 fw-bold"> Insights from the Journey of Designing, Engineering, and
-                    Scaling AI Systems for Real Businesses</h1>
-                <p class="lead mt-3"> Expert articles covering AI development, real-world use cases,
-                    and emerging technologies.
+                <h1 class="display-5 fw-bold">
+                    @if(isset($dbCategory))
+                        {{ $dbCategory }} Insights
+                    @else
+                        Insights from the Journey of Designing, Engineering, and Scaling AI Systems for Real Businesses
+                    @endif
+                </h1>
+                <p class="lead mt-3">
+                    @if(isset($dbCategory))
+                        Expert articles covering our latest work, solutions, and strategies in {{ $dbCategory }}.
+                    @else
+                        Expert articles covering AI development, real-world use cases, and emerging technologies.
+                    @endif
                 </p>
 
             </div>
@@ -41,6 +50,12 @@
                             
                             @if($blog->image)
                                 <img src="{{ asset('storage/' . $blog->image) }}" alt="{{ $blog->image_alt ?? $blog->title }}" loading="lazy" >
+                            @endif
+
+                            @if($blog->category)
+                                <div class="category-tag-wrapper" style="margin-top: 15px; margin-bottom: 5px;">
+                                    <span class="badge" style="background-color: #0d6efd; color: white; font-size: 0.8rem; padding: 5px 10px; border-radius: 4px;">{{ $blog->category }}</span>
+                                </div>
                             @endif
 
                             <span class="custom-h2">{{ $blog->title }}</span><br>
@@ -60,7 +75,7 @@
 
                     <div class="pagination-wrapper mt-4" >
                         
-                        {{ $blogs->links('pagination::bootstrap-5') }}
+                        {{ $blogs->appends(request()->query())->links('pagination::bootstrap-5') }}
                     </div>
             </div>
         </section>

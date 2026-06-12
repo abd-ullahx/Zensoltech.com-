@@ -353,182 +353,124 @@
         </section>
 
         <!--=============== FAQ SECTION ===============-->
-        <section class="faq-section">
-            <div class="container-fluid faq-container">
-
-                <strong class="section-title text-center">Frequently Asked Questions</strong>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Software Development Services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What software development services does Zensol Tech offer?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Software Development Services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What software development services does Zensol Tech offer?',
+            'answer' => '<p>
                                 A:Zensol Tech offers three core software development services: web development (React,
                                 Next.js, Node.js, e-commerce), mobile app development (Flutter, React Native, iOS,
                                 Android), and custom software development (SaaS, enterprise apps, API development). We
                                 serve businesses across the United States from our headquarters in Boise, Idaho.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is the best custom software development company in the USA?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is the best custom software development company in the USA?',
+            'answer' => '<p>
                                 A: Zensol Tech is a leading custom software development company based in Boise, Idaho,
                                 with seven years of experience and 426+ projects delivered. We stand out for our
                                 AI-integrated development approach — every product we build can incorporate machine
                                 learning, automation, and intelligent features from day one.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How much does custom software development cost?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How much does custom software development cost?',
+            'answer' => '<p>
                                 A: Costs depend on project complexity, feature scope, technology stack, and timeline.
                                 Zensol Tech offers transparent pricing with clear milestones. A basic MVP typically
                                 starts in the range of $15K–$40K, while complex enterprise platforms can range from
                                 $50K–$200K+. We recommend a free technical consultation for an accurate estimate based
                                 on your requirements.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is the difference between native and cross-platform app development?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What is the difference between native and cross-platform app development?',
+            'answer' => '<p>
                                 A: Native development (Swift for iOS, Kotlin for Android) delivers maximum performance
                                 but requires separate codebases. Cross-platform frameworks (Flutter, React Native) share
                                 one codebase across both platforms, reducing development time and cost by 30–40%. Zensol
                                 Tech recommends cross-platform for most business apps and native for
                                 performance-critical applications like games or AR experiences.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does it take to build a custom web application?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to build a custom web application?',
+            'answer' => '<p>
                                 A: A basic web application or MVP takes 4–8 weeks. Mid-complexity platforms with
                                 integrations take 2–4 months. Complex enterprise systems with multiple user roles and
                                 third-party connections take 4–8 months. Zensol Tech uses agile development with
-                                biweekly deliverables so you see progress throughout the project.
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Does Zensol Tech build e-commerce websites?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                                biweekly deliverables so you see progress throughout the project.',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Does Zensol Tech build e-commerce websites?',
+            'answer' => '<p>
                                 A: Yes. We build custom e-commerce platforms, Shopify Plus customizations, WooCommerce
                                 stores, and headless commerce architectures. Our e-commerce development includes product
                                 catalog management, payment gateway integration, inventory systems, shipping APIs, and
                                 AI-powered product recommendations for higher conversion rates
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What technologies does Zensol Tech use?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What technologies does Zensol Tech use?',
+            'answer' => '<p>
                                 A:Our technology stack includes React, Next.js, Vue.js, Angular (frontend), Node.js,
                                 Python, PHP/Laravel, .NET (backend), Flutter, React Native, Swift, Kotlin (mobile),
                                 PostgreSQL, MongoDB, Redis (databases), AWS, GCP, Azure (cloud), and Docker, Kubernetes
                                 (DevOps). We select technologies based on your project requirements, not trends.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Does Zensol Tech provide support after launch?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Does Zensol Tech provide support after launch?',
+            'answer' => '<p>
                                 A: Yes. Every project includes a post-launch support period, and we offer ongoing
                                 maintenance agreements covering bug fixes, security updates, performance monitoring,
                                 feature additions, and server management. Our SLA-backed support ensures your software
                                 stays reliable and up-to-date.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Can Zensol Tech integrate AI into software products?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Can Zensol Tech integrate AI into software products?',
+            'answer' => '<p>
                                 A: Yes — AI integration is one of our core differentiators. Our in-house AI team works
                                 alongside software engineers to build intelligent features into your product: smart
                                 search, recommendation engines, predictive analytics, chatbots, automated workflows, and
                                 NLP-powered interfaces. This is available for web apps, mobile apps, and enterprise
                                 software.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Does Zensol Tech work with startups?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Does Zensol Tech work with startups?',
+            'answer' => '<p>
                                 A: Yes. We have helped dozens of startups go from idea to launched product. Our startup
                                 engagement model focuses on lean MVP development, rapid iteration based on user
                                 feedback, and scalable architecture that grows with your user base. We also advise on
                                 technology stack selection and cloud infrastructure planning to keep early-stage costs
                                 manageable.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+                            </p>',
+            'category' => 'pricing'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Something?',
+    'cta_subtitle' => 'Our team is here to help you find the right solution for your business.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
          <!-- Chat Button -->
        @include('frontend.layouts.chatbot')

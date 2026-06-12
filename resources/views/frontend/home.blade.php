@@ -12,540 +12,504 @@
 @endsection
     
 
-<section class="hs">
 
-    {{-- HLS video background --}}
-    <video id="hs-video" class="hs__video" autoplay muted loop playsinline aria-hidden="true"></video>
 
-    {{-- Overlay --}}
-    <div class="hs__overlay"></div>
+<section class="hero-section">
 
-    {{-- Particle canvas (fills the right visual area) --}}
-    <canvas id="hs-canvas" class="hs__canvas" aria-hidden="true"></canvas>
+    <!-- Video Background -->
+    <video autoplay muted loop playsinline class="hero-video" aria-hidden="true">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_024928_1efd0b0d-6c02-45a8-8847-1030900c4f63.mp4" type="video/mp4">
+    </video>
 
-    {{-- Two-column grid --}}
-    <div class="hs__wrap">
+    <!-- Gradient overlays -->
+    <div class="hero-overlay-bottom" aria-hidden="true"></div>
+    <div class="hero-overlay-left"  aria-hidden="true"></div>
+    <div class="hero-glow"          aria-hidden="true"></div>
 
-        {{-- ── LEFT ── --}}
-        <div class="hs__left">
+    <!-- Animated grain texture -->
+    <canvas id="hero-grain" class="hero-grain" aria-hidden="true"></canvas>
 
-            {{-- Eyebrow badge --}}
-            <div class="hs__badge">
-                <span class="hs__badge-dot"></span>
-                AI-Driven Technology Solutions
-            </div>
 
-            
-                        <h1 class="h-title">
-                            AI-First Digital Marketing & <span style="color:#1DC9A9;" id="element"></span>
-                        </h1>
+    <!-- ── MAIN CONTENT ── -->
+    <div class="hero-body">
+        <div class="hero-container">
+            <div class="hero-row">
 
-                        <p class="h-desc">
-                            
-                            {{ $home->hero_description ?? 'Default Hero Text' }}
-                        </p>
+                <!-- Left: Headline + CTAs -->
+                <div class="hero-left">
 
-            {{-- CTA buttons --}}
-            <div class="hs__btns">
-                <a href="{{ route('portfolio') }}" class="hs-btn hs-btn--primary">
-                    See Our Work
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                        <path d="M3 7h8M7 3l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-                    </svg>
-                </a>
-                <a href="tel:+12088046204" class="hs-btn hs-btn--outline">
-                    📞 Free Strategy Call
-                </a>
-            </div>
-
-            {{-- Trust strip --}}
-            <div class="hs__trust">
-                
-             
-            </div>
-        </div> 
-            
- {{-- RIGHT column — add hs__right class and inner scaler div --}}
-<div class="hs__right">
-    <div class="hs__visual-scaler">
-        <div class="hs__visual" id="hs-visual">
-            {{-- ... all cards, hexagon, badges ... --}}
-       
-        {{-- ── RIGHT — animated visual ── --}}
-        <div class="hs__right">
-            <div class="hs__visual" id="hs-visual">
-
-                {{-- Ambient glow --}}
-                <div class="hs__glow"></div>
-
-                {{-- Central hexagon --}}
-                <div class="hs__hex-wrap">
-                    <svg class="hs__hex-svg" viewBox="0 0 180 180" overflow="visible">
-                        <defs>
-                            <radialGradient id="hOrbGrad" cx="40%" cy="35%">
-                                <stop offset="0%"   stop-color="#1DC9A9" stop-opacity="0.7"/>
-                                <stop offset="55%"  stop-color="#0fa882" stop-opacity="0.2"/>
-                                <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
-                            </radialGradient>
-                            <filter id="hGlow" x="-30%" y="-30%" width="160%" height="160%">
-                                <feGaussianBlur stdDeviation="4" result="blur"/>
-                                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                            </filter>
-                            <filter id="hSoftGlow" x="-60%" y="-60%" width="220%" height="220%">
-                                <feGaussianBlur stdDeviation="8" result="blur"/>
-                                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                            </filter>
-                        </defs>
-
-                        {{-- Outer pulse rings --}}
-                        <polygon class="hs__hex-ring hs__hex-ring--1"
-                            points="194,90 142,180.1 38,180.1 -14,90 38,-0.1 142,-0.1"
-                            fill="none" stroke="#1DC9A9" stroke-width="0.6" stroke-opacity="0.18"/>
-                        <polygon class="hs__hex-ring hs__hex-ring--2"
-                            points="212,90 151,195.4 29,195.4 -32,90 29,-15.4 151,-15.4"
-                            fill="none" stroke="#1DC9A9" stroke-width="0.6" stroke-opacity="0.12"/>
-
-                        {{-- Main hex --}}
-                        <polygon class="hs__hex-main"
-                            points="166,90 128,155.8 52,155.8 14,90 52,24.2 128,24.2"
-                            fill="url(#hOrbGrad)" stroke="#1DC9A9" stroke-width="1.4"
-                            filter="url(#hGlow)"/>
-
-                        {{-- Inner rotating dashed hex --}}
-                        <g class="hs__hex-spin-cw">
-                            <polygon
-                                points="138.2,90 109.1,137.4 50.9,137.4 21.8,90 50.9,42.6 109.1,42.6"
-                                fill="none" stroke="#1DC9A9" stroke-width="1"
-                                stroke-opacity="0.5" stroke-dasharray="6 4"/>
-                        </g>
-
-                        {{-- Core hex --}}
-                        <g class="hs__hex-spin-ccw">
-                            <polygon
-                                points="118.88,90 104.44,115.04 75.56,115.04 61.12,90 75.56,64.96 104.44,64.96"
-                                fill="#1DC9A9" fill-opacity="0.15"
-                                stroke="#1DC9A9" stroke-width="0.8"/>
-                        </g>
-
-                        {{-- Central glow dot --}}
-                        <circle cx="90" cy="90" r="10" fill="#1DC9A9" opacity="0.9" filter="url(#hSoftGlow)"/>
-                        <circle cx="90" cy="90" r="4"  fill="#fff" opacity="0.95"/>
-
-                        {{-- 6 corner dots --}}
-                        <circle class="hs__corner-dot" style="animation-delay:0s"    cx="166" cy="90"    r="3.5" fill="#1DC9A9" filter="url(#hGlow)"/>
-                        <circle class="hs__corner-dot" style="animation-delay:.33s"  cx="128" cy="155.8" r="3.5" fill="#1DC9A9" filter="url(#hGlow)"/>
-                        <circle class="hs__corner-dot" style="animation-delay:.66s"  cx="52"  cy="155.8" r="3.5" fill="#1DC9A9" filter="url(#hGlow)"/>
-                        <circle class="hs__corner-dot" style="animation-delay:.99s"  cx="14"  cy="90"    r="3.5" fill="#1DC9A9" filter="url(#hGlow)"/>
-                        <circle class="hs__corner-dot" style="animation-delay:1.32s" cx="52"  cy="24.2"  r="3.5" fill="#1DC9A9" filter="url(#hGlow)"/>
-                        <circle class="hs__corner-dot" style="animation-delay:1.65s" cx="128" cy="24.2"  r="3.5" fill="#1DC9A9" filter="url(#hGlow)"/>
-
-                        {{-- Circuit trace arms (0°/90°/180°/270°) --}}
-                        {{-- Right --}}
-                        <line class="hs__trace" x1="170" y1="90" x2="218" y2="90"
-                            stroke="#1DC9A9" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="3 5"/>
-                        <circle class="hs__trace-dot" cx="194" cy="90" r="2" fill="#1DC9A9" opacity="0.5"/>
-                        {{-- Down --}}
-                        <line class="hs__trace" style="animation-delay:.5s" x1="90" y1="170" x2="90" y2="218"
-                            stroke="#1DC9A9" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="3 5"/>
-                        <circle class="hs__trace-dot" style="animation-delay:.5s" cx="90" cy="194" r="2" fill="#1DC9A9" opacity="0.5"/>
-                        {{-- Left --}}
-                        <line class="hs__trace" style="animation-delay:1s" x1="10" y1="90" x2="-38" y2="90"
-                            stroke="#1DC9A9" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="3 5"/>
-                        <circle class="hs__trace-dot" style="animation-delay:1s" cx="-14" cy="90" r="2" fill="#1DC9A9" opacity="0.5"/>
-                        {{-- Up --}}
-                        <line class="hs__trace" style="animation-delay:1.5s" x1="90" y1="10" x2="90" y2="-38"
-                            stroke="#1DC9A9" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="3 5"/>
-                        <circle class="hs__trace-dot" style="animation-delay:1.5s" cx="90" cy="-14" r="2" fill="#1DC9A9" opacity="0.5"/>
-                    </svg>
-
-                    {{-- Hex center label --}}
-                    <div class="hs__hex-label">
-                        <span class="hs__hex-brand">Zensoltech</span>
-                        <span class="hs__hex-sub">AI CORE</span>
-                    </div>
-                </div>
-
-                {{-- ── Glass cards ── --}}
-
-                {{-- AI Accuracy — top left --}}
-                <div class="hs__card hs__card--tl" style="animation-delay:.1s">
-                    <div class="hs__card-row">
-                        <div class="hs__ring-wrap" style="width:52px;height:52px">
-                            <svg width="52" height="52" style="transform:rotate(-90deg)">
-                                <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/>
-                                <circle id="ring-ai" cx="26" cy="26" r="22" fill="none"
-                                    stroke="#1DC9A9" stroke-width="4"
-                                    stroke-dasharray="138.23"
-                                    stroke-dashoffset="138.23"
-                                    stroke-linecap="round"
-                                    style="filter:drop-shadow(0 0 4px #1DC9A9);transition:stroke-dashoffset .05s linear"/>
-                            </svg>
-                            <div class="hs__ring-val" id="ring-ai-val">0%</div>
-                        </div>
-                        <div>
-                            <div class="hs__card-lbl">AI Accuracy</div>
-                            <div class="hs__card-num">87%</div>
-                            <div class="hs__card-sub" style="color:#1DC9A9">↑ 4.2% this quarter</div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Revenue Growth — top right --}}
-                <div class="hs__card hs__card--tr" style="animation-delay:.25s">
-                    <div class="hs__card-lbl">Growth Rate</div>
-                    <div class="hs__card-num" style="margin-bottom:6px">+38.4%</div>
-                    <svg viewBox="0 0 100 32" width="100" height="32" overflow="visible">
-                        <defs>
-                            <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#1DC9A9" stop-opacity="0.3"/>
-                                <stop offset="100%" stop-color="#1DC9A9" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <polygon fill="url(#sparkGrad)"
-                            points="0,32 0,30 9.09,23.24 18.18,25.66 27.27,16.97 36.36,19.86 45.45,13.59 54.55,15.52 63.64,8.76 72.73,11.17 81.82,4.90 90.91,6.83 100,2 100,32"/>
-                        <polyline fill="none" stroke="#1DC9A9" stroke-width="1.8"
-                            stroke-linecap="round" stroke-linejoin="round"
-                            style="filter:drop-shadow(0 0 3px #1DC9A9)"
-                            points="0,30 9.09,23.24 18.18,25.66 27.27,16.97 36.36,19.86 45.45,13.59 54.55,15.52 63.64,8.76 72.73,11.17 81.82,4.90 90.91,6.83 100,2"/>
-                    </svg>
-                    <div style="display:flex;justify-content:space-between;margin-top:3px">
-                        <span class="hs__card-axis">Jan</span>
-                        <span class="hs__card-axis">Dec</span>
-                    </div>
-                </div>
-
-                {{-- Happy Clients — bottom left --}}
-                <div class="hs__card hs__card--bl" style="animation-delay:.4s">
-                    <div class="hs__card-row">
-                        <div class="hs__ring-wrap" style="width:52px;height:52px">
-                            <svg width="52" height="52" style="transform:rotate(-90deg)">
-                                <circle cx="26" cy="26" r="22" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/>
-                                <circle id="ring-cl" cx="26" cy="26" r="22" fill="none"
-                                    stroke="#6366f1" stroke-width="4"
-                                    stroke-dasharray="138.23"
-                                    stroke-dashoffset="138.23"
-                                    stroke-linecap="round"
-                                    style="filter:drop-shadow(0 0 4px #6366f1);transition:stroke-dashoffset .05s linear"/>
-                            </svg>
-                            <div class="hs__ring-val" id="ring-cl-val">0</div>
-                        </div>
-                        <div>
-                            <div class="hs__card-lbl">Happy Clients</div>
-                            <div class="hs__card-num">50+</div>
-                            <div class="hs__card-sub" style="color:#6366f1">↑ 18 this quarter</div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- SLA Uptime — bottom right --}}
-                <div class="hs__card hs__card--br" style="animation-delay:.55s">
-                    <div class="hs__card-lbl" style="margin-bottom:8px">Customer Support</div>
-                    <div class="hs__card-row" style="gap:12px">
-                        <div class="hs__ring-wrap" style="width:44px;height:44px">
-                            <svg width="44" height="44" style="transform:rotate(-90deg)">
-                                <circle cx="22" cy="22" r="18.25" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3.5"/>
-                                <circle id="ring-up" cx="22" cy="22" r="18.25" fill="none"
-                                    stroke="#f59e0b" stroke-width="3.5"
-                                    stroke-dasharray="114.67"
-                                    stroke-dashoffset="114.67"
-                                    stroke-linecap="round"
-                                    style="filter:drop-shadow(0 0 4px #f59e0b);transition:stroke-dashoffset .05s linear"/>
-                            </svg>
-                            <div class="hs__ring-val" style="font-size:7.5px" id="ring-up-val">0</div>
-                        </div>
-                        <div>
-                            <div class="hs__card-num">24/7</div>
-                            <div class="hs__bars" style="margin-top:5px">
-                                <div class="hs__bar" style="height:8px"></div>
-                                <div class="hs__bar" style="height:12px"></div>
-                                <div class="hs__bar" style="height:7px"></div>
-                                <div class="hs__bar" style="height:14px"></div>
-                                <div class="hs__bar" style="height:9px"></div>
-                                <div class="hs__bar" style="height:16px"></div>
-                                <div class="hs__bar" style="height:11px"></div>
-                                <div class="hs__bar" style="height:13px"></div>
-                                <div class="hs__bar" style="height:10px"></div>
-                                <div class="hs__bar" style="height:15px"></div>
-                                <div class="hs__bar" style="height:12px"></div>
-                                <div class="hs__bar hs__bar--amber" style="height:10px"></div>
-                            </div>
-                            <div class="hs__card-sub" style="color:#f59e0b;margin-top:3px">Zero downtime</div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Tech badge pills --}}
-                <div class="hs__badge-pill" style="top:30%;left:-2%;animation-delay:.7s">OPEN AI integration</div>
-                <div class="hs__badge-pill" style="top:52%;left:-3%;animation-delay:.9s">React · PHP · Laravel</div>
-                <div class="hs__badge-pill" style="top:20%;right:-2%;animation-delay:1.1s">Insights</div>
-                <div class="hs__badge-pill" style="top:68%;right:-1%;animation-delay:1.3s">Reliability</div>
- </div>
-    </div>
-</div>
-            </div>
-        </div>{{-- /hs__right --}}
-
-    </div>{{-- /hs__wrap --}}
-</section>
-        <!--=============== SERVICES SECTION ===============-->
-        <section id="services-tabs" class="services-tabs section">
-            <div class="container-fluid service-container">
-
-                <!-- Section Header -->
-                <div class="section-header text-center mb-5">
-                    <h2>Our Services</h2>
-                    <p>
-                        {{ $home->services_description??  'Default Hero Text' }}
-                    </p>
-                </div>
-
-                <!-- Services Layout -->
-                <div class="services-wrapper">
-
-                    <!-- LEFT SIDE (TABS) -->
-                    <div class="services-tabs-left">
-
-                        <button class="service-tab active" data-service="ai">
-                            <i class="fas fa-brain"></i>
-                            <span>Artificial Intelligence</span>
-                        </button>
-
-                        <button class="service-tab" data-service="data">
-                            <i class="ri-bar-chart-line"></i>
-                            <span>Digital Marketing</span>
-                        </button>
-
-                        <button class="service-tab" data-service="apps">
-                            <i class="ri-code-s-slash-line"></i>
-                            <span>Development</span>
-                        </button>
-
+                    <!-- Eyebrow tag -->
+                    <div class="hero-eyebrow">
+                        <span class="hero-eyebrow-dot"></span>
+                        <span class="hero-eyebrow-text">AI-Powered Marketing Agency</span>
                     </div>
 
-                    <!-- RIGHT SIDE (CONTENT) -->
-                    <div class="services-tabs-right">
+                    <!-- Staggered headline -->
+                    <h1 class="hero-h1">
+                        <span class="hero-line">
+                            <span class="hero-line-inner">AI-First</span>
+                        </span>
+                        <span class="hero-line hero-line-indent-1">
+                            <span class="hero-line-inner hero-dim">Digital Marketing &amp;</span>
+                        </span>
+                        <span class="hero-line hero-line-indent-2">
+                            <span class="hero-line-inner hero-accent">
+                                <span id="element"></span>
+                            </span>
+                        </span>
+                    </h1>
 
-                        <!-- AI CONTENT -->
-                        <div class="service-content active" id="ai">
-                            <strong class="custom-h3">Artificial Intelligence</strong>
-                            <p>
-                                {{ $home->ai_description ?? 'Default Hero Text'  }}
-                                <br>
-                                <p>Our AI services include:</p>
-                            </p>
-
-                            <ul>
-                                <a href="{{ route('machine-learning') }}">
-                                    <li>Machine Learning Solutions</li>
-                                </a>
-                                <a href="{{ route('natural-language-processing') }}">
-                                    <li>Natural Language Processing (NLP)</li>
-                                </a>
-                                <a href="{{ route('ai-automation') }}">
-                                    <li>AI Automation Systems</li>
-                                </a>
-                                <li>Predictive Analytics & Reporting </li>
-                                <li>AI Integration into Existing Software</li>
-                                <li>AI Strategy Consulting</li>
-                                <li>Custom AI Tool Development</li>
-
-
-                            </ul>
-
-                            <p>{{ $home->ai_bottom_text ?? 'Default Hero Text'  }}
-                            </p>
-
-                            <a href="{{ route('artificial-intelligence') }}" class="service-btn">
-                                View All AI Services →
-                            </a>
-                        </div>
-
-                        <!-- DATA CONTENT -->
-                        <div class="service-content" id="data">
-                            <strong class="custom-h3">Digital Marketing</strong>
-                            <p>
-                                {{ $home->marketing_description ?? 'Default Hero Text'  }}
-                            <p>We Provides You:</p>
-                            </p>
-
-                            <ul>
-                                <a href="{{ route('search-engine-optimization') }}">
-                                    <li>Search Engine Optimization (SEO)</li>
-                                </a>
-                                <li>Local SEO for Boise businesses</li>
-                                <a href="{{ route('google-ads') }}">
-                                    <li>Google Ads & Paid Media</li>
-                                </a>
-                                <a href="{{ route('social-media-marketing') }}">
-                                    <li>Social Media Marketing</li>
-                                </a>
-                                <li>Conversion Rate Optimization (CRO)</li>
-                                <li>AI-driven campaign optimization</li>
-                            </ul>
-                              
-                            <p>  {{ $home->marketing_bottom_text ?? 'Default Hero Text' }}</p>
-
-                            <a href="{{ route('digital-marketing') }}" class="service-btn">
-                                View All Marketing Services →
-                            </a>
-                        </div>
-
-                        <!-- APPLICATIONS CONTENT -->
-                        <div class="service-content" id="apps">
-                            <strong class="custom-h3">Software Development</strong>
-                            <p>
-                                {{ $home->development_description ?? 'Default Hero Text'  }}
-
-                            </p>
-
-                            <ul>
-                                <a href="{{ route('ui-ux-design') }}">
-                                    <li>UI / UX Design</li>
-                                </a>
-                                <a href="{{ route('web-development') }}">
-                                    <li>Custom Business Websites</li>
-                                </a>
-                                <li>E-Commerce Platforms</li>
-                                <li>SaaS Applications Development</li>
-                                <a href="{{ route('mobile-apps') }}">
-                                    <li>Mobile Apps (IOS & Android)</li>
-                                </a>
-                                <li>Secure Backend Systems</li>
-                                <li>API & third-party integrations</li>
-
-                            </ul>
-
-                            <p>
-                                {{ $home->development_bottom_text ?? 'Default Hero Text'  }}
-                            </p>
-
-                            <a href="{{ route('software-development') }}" class="service-btn">
-                                View All Development Services →
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!--=============== PORTFOLIO SECTION ===============-->
-        <section id="portfolio-section">
-            <div class="portfolio-header">
-                <h3>Our <span style="color: #1DC9A9;">Work</span> Speaks for Itself</h3>
-                <p >
-                    For over 1 years, we've helped businesses across multiple industries become market leaders backed by
-                    TechnoSofts' 7 years of engineering excellence.
-                </p>
-            </div>
-
-            <div id="portfolioCarousel" class="carousel slide " data-bs-ride="carousel" data-bs-interval="5000">
-
-                <div class="carousel-inner">
-
-                    <!-- Slide 1 -->
-                    <!-- CLS FIX: Added style="aspect-ratio: 100/64;" to reserve space -->
-                    <div class="carousel-item active">
-                        <div class="portfolio-card">
-                            <div class="portfolio-left">
-                                <strong class="custom-4">King Newswire</strong>
-                                <p>King Newswire is a press release platform that boosts visibility, improves search
-                                    rankings, and reaches global audiences.</p>
-                                <a href="{{ route('portfolio') }}" class="portfolio-btn">View Project</a>
-                            </div>
-                            <div class="portfolio-right" style="aspect-ratio: 100/64;">
-                                <img src="{{ asset('images/h-portfolio-1.webp') }}" class="img-fluid h-100 object-fit-cover" alt="King Newswire" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 2 -->
-                    <div class="carousel-item">
-                        <div class="portfolio-card">
-                            <div class="portfolio-left">
-                                <strong class="custom-4">Specscraft</strong>
-                                <p>SpecsCraft is an online eyewear store offering affordable, stylish glasses designed
-                                    to enhance vision and everyday comfort</p>
-                                <a href="{{ route('portfolio') }}" class="portfolio-btn">View Project</a>
-                            </div>
-                            <div class="portfolio-right" style="aspect-ratio: 100/64;">
-                                <img src="{{ asset('images/h-portfolio-2.webp') }}" class="img-fluid h-100 object-fit-cover" alt="specscraft" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 3 -->
-                    <div class="carousel-item">
-                        <div class="portfolio-card">
-                            <div class="portfolio-left">
-                                <strong class="custom-4">TASS LOCUMS</strong>
-                                <p>Tass Locums is a healthcare staffing platform connecting qualified medical
-                                    professionals with flexible job opportunities and healthcare organizations.</p>
-                                <a href="{{ route('portfolio') }}" class="portfolio-btn">View Project</a>
-                            </div>
-                            <div class="portfolio-right" style="aspect-ratio: 100/64;">
-                                <img src="{{ asset('images/h-portfolio-3.webp') }}" class="img-fluid h-100 object-fit-cover" alt="TASS LOCUMS" loading="lazy">
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Controls -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#portfolioCarousel"
-                    data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon"></span>
-                </button>
-
-                <button class="carousel-control-next" type="button" data-bs-target="#portfolioCarousel"
-                    data-bs-slide="next">
-                    <span class="carousel-control-next-icon"></span>
-                </button>
-
-            </div>
-
-
-        </section>
-
-        <!--=============== ABOUT SECTION ===============-->
-        <section id="about">
-
-            <div class="container-fluid about-container">
-
-                <!-- Section Intro -->
-                <div class="about-header">
-                    <h4 class="about-title">About <span style="color: #1DC9A9;">ZENSOL
-                            Technologies</span></h4>
-                    <p>
-                        {{ $home->about_description ?? 'Default Hero Text'  }}
-                    </p>
-                </div>
-
-                <div class="about-grid">
-
-                    <!-- Who We Are -->
-                    <div class="about-card">
-                        <span class="custom-h5">Who We Are</span>
-                        <p>
-                            {{ $home->about_content ?? 'Default Hero Text'  }}
-
-                        </p>
-
-                        <a href="{{ route('about') }}" class="about-btn">
-                            Learn More →
+                    <!-- CTA Buttons -->
+                    <div class="hero-ctas">
+                        <a href="{{ route('portfolio') }}" class="btn-ghost">
+                            See Our Work
+                            <span class="btn-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="tel:+12088046204" class="btn-primary">
+                            <span class="btn-primary-icon" aria-hidden="true">
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.43 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </span>
+                            Free Strategy Call
                         </a>
                     </div>
 
-                    <!-- Image -->
-                    <!-- CLS FIX: Added aspect-ratio style -->
-                    <div class="about-image" data-aos="fade-left" data-aos-duration="1200"
-                        data-aos-easing="ease-out-cubic" data-aos-delay="300" style="aspect-ratio: 3/2;">
-                        <img src="{{ asset('images/umar-home.webp') }}" class="img-fluid h-auto object-fit-cover height-100" alt="About Zensol Techologies" loading="lazy">
-                    </div> 
+                </div>
 
+                <!-- Right: Glassmorphic card with stats -->
+                <div class="hero-card">
+                    <p class="hero-card-label">Why choose us</p>
+                    <p class="hero-card-text">
+                         {{ $home->hero_description ?? 'Default Hero Text' }}
+                </p>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">50<span>+</span></div>
+                            <div class="hero-stat-label">Happy Clients</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">24/<span>7</span></div>
+                            <div class="hero-stat-label">Customer Support</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-num">98<span>%</span></div>
+                            <div class="hero-stat-label">Retention Rate</div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+       
+    </div>
+ 
+    <!-- ── MARQUEE BAR ── -->
+    <div class="hero-marquee-wrap">
+        <div class="hero-marquee-bar">
+            <div class="hero-marquee-fade-l" aria-hidden="true"></div>
+            <div class="hero-marquee-fade-r" aria-hidden="true"></div>
+            <div class="hero-marquee-track" aria-label="Our clients">
+                @php
+                    $clients = ['Specs Craft','EAY Sport','Orbitra','Wash House','Ardo Sports','FPC com','Super ACE','King Newswire','TASS LOCUMS','Prime Apparel','Skin Rifix','Eligible Sports'];
+                    $all = array_merge($clients, $clients); // doubled for seamless loop
+                @endphp
+                @foreach($all as $i => $client)
+                    <span class="hero-marquee-item">
+                        @if($i > 0)<span class="hero-marquee-sep" aria-hidden="true"></span>@endif
+                        {{ $client }}
+                    </span>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+</section>
+       {{-- =============== SERVICES SECTION =============== --}}
+<section id="services" class="services-modern-section">
+    <div class="hero-container">
+
+        {{-- Section Header --}}
+        <div class="services-modern-header">
+            <div class="services-modern-header-left">
+                <span class="services-modern-eyebrow">OUR CAPABILITIES</span>
+                
+                <h6 class="section-title" data-aos="zoom-in" data-aos-duration="1200" data-aos-easing="ease-out-cubic"
+                data-aos-delay="100">Services that  <span style="color: #1DC9A9;"> power</span> your growth</h6>
+
+            </div>
+            <div class="services-modern-header-right">
+                <p class="services-modern-subtitle">
+                    {{ $home->services_description ?? 'We combine cutting-edge technology, creative marketing strategies, and artificial intelligence to build software and digital campaigns that deliver measurable business results.' }}
+                </p>
+            </div>
+        </div>
+
+        {{-- Services Cards --}}
+        <div class="services-modern-list">
+
+            {{-- CARD 01 --}}
+            <div class="services-modern-card" data-service-card>
+                <div class="services-modern-card-header">
+                    <div class="services-modern-card-meta">
+                        <span class="services-modern-card-num">01</span>
+                        <span class="services-modern-card-tag">INTELLIGENCE</span>
+                    </div>
+                    <a href="{{ route('artificial-intelligence') }}" class="services-modern-view-btn">
+                        <span>View All AI Services</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="services-modern-card-body">
+                    <div class="services-modern-content">
+                        <h3 class="services-modern-card-title">Artificial Intelligence</h3>
+                        <p class="services-modern-card-desc">
+                            {{ $home->ai_description ?? 'Harness the power of machine learning, NLP, and intelligent automation to streamline operations and unlock hidden growth opportunities.' }}
+                        </p>
+                        <div class="services-modern-bullets-wrap">
+                            <span class="services-modern-bullets-title">Our AI services include:</span>
+                            <ul class="services-modern-bullets">
+                                <li><a href="{{ route('machine-learning') }}"><span class="bullet-dot"></span><span class="bullet-text">Machine Learning Solutions</span></a></li>
+                                <li><a href="{{ route('natural-language-processing') }}"><span class="bullet-dot"></span><span class="bullet-text">Natural Language Processing (NLP)</span></a></li>
+                                <li><a href="{{ route('ai-automation') }}"><span class="bullet-dot"></span><span class="bullet-text">AI Automation Systems</span></a></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">Predictive Analytics & Reporting</span></div></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">AI Integration into Existing Software</span></div></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">AI Strategy Consulting</span></div></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">Custom AI Tool Development</span></div></li>
+                            </ul>
+                        </div>
+                        <p class="services-modern-card-footer-text">
+                            {{ $home->ai_bottom_text ?? 'Empower your enterprise with scalable, tailored AI architectures built for future-proof workflows.' }}
+                        </p>
+                    </div>
+                    <div class="services-modern-images">
+                        <div class="services-modern-img-frame services-modern-img-left-1">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop" alt="AI Neural Net" loading="lazy">
+                        </div>
+                        <div class="services-modern-img-frame services-modern-img-left-2">
+                            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop" alt="Digital Matrix Code" loading="lazy">
+                        </div>
+                        <div class="services-modern-img-frame services-modern-img-right">
+                            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=600&auto=format&fit=crop" alt="AI Concept Art" loading="lazy">
+                        </div>
+                    </div>
                 </div>
             </div>
 
+            {{-- CARD 02 --}}
+            <div class="services-modern-card" data-service-card>
+                <div class="services-modern-card-header">
+                    <div class="services-modern-card-meta">
+                        <span class="services-modern-card-num">02</span>
+                        <span class="services-modern-card-tag">ACQUISITION</span>
+                    </div>
+                    <a href="{{ route('digital-marketing') }}" class="services-modern-view-btn">
+                        <span>View All Marketing Services</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="services-modern-card-body">
+                    <div class="services-modern-content">
+                        <h3 class="services-modern-card-title">Digital Marketing</h3>
+                        <p class="services-modern-card-desc">
+                            {{ $home->marketing_description ?? 'Dominate search results, optimize paid media campaigns, and capture high-intent buyers through data-driven performance marketing.' }}
+                        </p>
+                        <div class="services-modern-bullets-wrap">
+                            <span class="services-modern-bullets-title">We Provide You:</span>
+                            <ul class="services-modern-bullets">
+                                <li><a href="{{ route('search-engine-optimization') }}"><span class="bullet-dot"></span><span class="bullet-text">Search Engine Optimization (SEO)</span></a></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">Local SEO for Boise businesses</span></div></li>
+                                <li><a href="{{ route('google-ads') }}"><span class="bullet-dot"></span><span class="bullet-text">Google Ads & Paid Media</span></a></li>
+                                <li><a href="{{ route('social-media-marketing') }}"><span class="bullet-dot"></span><span class="bullet-text">Social Media Marketing</span></a></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">Conversion Rate Optimization (CRO)</span></div></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">AI-driven campaign optimization</span></div></li>
+                            </ul>
+                        </div>
+                        <p class="services-modern-card-footer-text">
+                            {{ $home->marketing_bottom_text ?? 'Achieve maximum return on ad spend (ROAS) and build long-term organic search authority.' }}
+                        </p>
+                    </div>
+                    <div class="services-modern-images">
+                        <div class="services-modern-img-frame services-modern-img-left-1">
+                            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&auto=format&fit=crop" alt="Marketing Strategy" loading="lazy">
+                        </div>
+                        <div class="services-modern-img-frame services-modern-img-left-2">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=600&auto=format&fit=crop" alt="Marketing Growth Data" loading="lazy">
+                        </div>
+                        <div class="services-modern-img-frame services-modern-img-right">
+                            <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=600&auto=format&fit=crop" alt="Analytics Dashboard" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- CARD 03 --}}
+            <div class="services-modern-card" data-service-card>
+                <div class="services-modern-card-header">
+                    <div class="services-modern-card-meta">
+                        <span class="services-modern-card-num">03</span>
+                        <span class="services-modern-card-tag">ENGINEERING</span>
+                    </div>
+                    <a href="{{ route('software-development') }}" class="services-modern-view-btn">
+                        <span>View All Development Services</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="services-modern-card-body">
+                    <div class="services-modern-content">
+                        <h3 class="services-modern-card-title">Software Development</h3>
+                        <p class="services-modern-card-desc">
+                            {{ $home->development_description ?? 'Design and develop custom web solutions, SaaS platforms, and mobile apps with clean code, secure backend architectures, and high availability.' }}
+                        </p>
+                        <div class="services-modern-bullets-wrap">
+                            <span class="services-modern-bullets-title">Our Development Services:</span>
+                            <ul class="services-modern-bullets">
+                                <li><a href="{{ route('ui-ux-design') }}"><span class="bullet-dot"></span><span class="bullet-text">UI / UX Design</span></a></li>
+                                <li><a href="{{ route('web-development') }}"><span class="bullet-dot"></span><span class="bullet-text">Custom Business Websites</span></a></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">E-Commerce Platforms</span></div></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">SaaS Applications Development</span></div></li>
+                                <li><a href="{{ route('mobile-apps') }}"><span class="bullet-dot"></span><span class="bullet-text">Mobile Apps (IOS & Android)</span></a></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">Secure Backend Systems</span></div></li>
+                                <li><div><span class="bullet-dot"></span><span class="bullet-text">API & third-party integrations</span></div></li>
+                            </ul>
+                        </div>
+                        <p class="services-modern-card-footer-text">
+                            {{ $home->development_bottom_text ?? 'Create secure backend systems, headless solutions, and high-quality frontend interfaces.' }}
+                        </p>
+                    </div>
+                    <div class="services-modern-images">
+                        <div class="services-modern-img-frame services-modern-img-left-1">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop" alt="Code IDE" loading="lazy">
+                        </div>
+                        <div class="services-modern-img-frame services-modern-img-left-2">
+                            <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600&auto=format&fit=crop" alt="UI Wireframes" loading="lazy">
+                        </div>
+                        <div class="services-modern-img-frame services-modern-img-right">
+                            <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&w=600&auto=format&fit=crop" alt="Developer Desk" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+ 
+
+    <section id="portfolio-section">
+
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0">
+    <div class="pf-glow pf-glow-1"></div>
+    <div class="pf-glow pf-glow-2"></div>
+</div>
+
+    {{-- Header --}}
+    <div class="pf-header">
+        <div class="pf-header-left">
+            <span class="pf-eyebrow">OUR PORTFOLIO</span>
+             <h6 class="section-title" data-aos="zoom-in" data-aos-duration="1200" data-aos-easing="ease-out-cubic"
+                data-aos-delay="100">Our   <span style="color: #1DC9A9;">Work</span>  Speaks for Itself</h6>
+        </div>
+        <div class="pf-header-right">
+            <p class="pf-subtitle">
+                For over 1 year, we've helped businesses across multiple industries become market
+                leaders backed by TechnoSofts' 7 years of engineering excellence.
+            </p>
+        </div>
+    </div>
+
+    {{-- Stack Container --}}
+    <div class="pf-stack-container">
+        <div class="pf-sticky">
+
+            {{-- Cards overflow wrapper --}}
+            <div class="pf-cards-wrap">
+
+                {{-- Card 1 --}}
+                <div class="pf-card" data-index="0">
+                    <div class="pf-card-shimmer"></div>
+                    <span class="pf-watermark">01</span>
+                    <div class="pf-left">
+                        <div class="pf-meta">
+                            <span class="pf-num">01</span>
+                            <span class="pf-tag">Press Release Platform</span>
+                        </div>
+                        <strong class="pf-name">King Newswire</strong>
+                        <p class="pf-desc">King Newswire is a press release platform that boosts visibility, improves search rankings, and reaches global audiences.</p>
+                        <a href="{{ route('portfolio') }}" class="pf-btn">
+                            View Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="pf-right">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="bdot bdot-r"></span>
+                                <span class="bdot bdot-y"></span>
+                                <span class="bdot bdot-g"></span>
+                                <span class="browser-url">kingnewswire.com</span>
+                            </div>
+                            <div class="browser-screen">
+                                <img src="{{ asset('images/h-portfolio-1.webp') }}" alt="King Newswire" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Card 2 --}}
+                <div class="pf-card" data-index="1">
+                    <div class="pf-card-shimmer"></div>
+                    <span class="pf-watermark">02</span>
+                    <div class="pf-left">
+                        <div class="pf-meta">
+                            <span class="pf-num">02</span>
+                            <span class="pf-tag">E-Commerce / Eyewear</span>
+                        </div>
+                        <strong class="pf-name">Specscraft</strong>
+                        <p class="pf-desc">SpecsCraft is an online eyewear store offering affordable, stylish glasses designed to enhance vision and everyday comfort.</p>
+                        <a href="{{ route('portfolio') }}" class="pf-btn">
+                            View Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="pf-right">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="bdot bdot-r"></span>
+                                <span class="bdot bdot-y"></span>
+                                <span class="bdot bdot-g"></span>
+                                <span class="browser-url">specscraft.com</span>
+                            </div>
+                            <div class="browser-screen">
+                                <img src="{{ asset('images/h-portfolio-2.webp') }}" alt="Specscraft" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Card 3 --}}
+                <div class="pf-card" data-index="2">
+                    <div class="pf-card-shimmer"></div>
+                    <span class="pf-watermark">03</span>
+                    <div class="pf-left">
+                        <div class="pf-meta">
+                            <span class="pf-num">03</span>
+                            <span class="pf-tag">Healthcare Staffing</span>
+                        </div>
+                        <strong class="pf-name">TASS LOCUMS</strong>
+                        <p class="pf-desc">Tass Locums is a healthcare staffing platform connecting qualified medical professionals with flexible job opportunities.</p>
+                        <a href="{{ route('portfolio') }}" class="pf-btn">
+                            View Project
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="pf-right">
+                        <div class="browser-frame">
+                            <div class="browser-bar">
+                                <span class="bdot bdot-r"></span>
+                                <span class="bdot bdot-y"></span>
+                                <span class="bdot bdot-g"></span>
+                                <span class="browser-url">tasslocums.com</span>
+                            </div>
+                            <div class="browser-screen">
+                                <img src="{{ asset('images/h-portfolio-3.webp') }}" alt="TASS LOCUMS" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>{{-- /.pf-cards-wrap --}}
+
+            {{-- Vertical progress indicator --}}
+            <div class="pf-progress">
+                <div class="pf-prog-item active" data-prog="0">
+                    <span class="pf-prog-num">01</span>
+                    <div class="pf-prog-track"><div class="pf-prog-fill"></div></div>
+                </div>
+                <div class="pf-prog-item" data-prog="1">
+                    <span class="pf-prog-num">02</span>
+                    <div class="pf-prog-track"><div class="pf-prog-fill"></div></div>
+                </div>
+                <div class="pf-prog-item" data-prog="2">
+                    <span class="pf-prog-num">03</span>
+                    <div class="pf-prog-track"><div class="pf-prog-fill"></div></div>
+                </div>
+            </div>
+
+        </div>{{-- /.pf-sticky --}}
+    </div>{{-- /.pf-stack-container --}}
+
+</section>
+        <!--=============== ABOUT SECTION ===============-->
+        <section id="about" class="about-modern-section">
+            <div class="hero-container">
+                <div class="about-modern-grid">
+
+                    <!-- Left Column: Content -->
+                    <div class="about-modern-content">
+                        <span class="about-modern-eyebrow">ABOUT US</span>
+                    
+                          <h6 class="section-title" data-aos="zoom-in" data-aos-duration="1200" data-aos-easing="ease-out-cubic"
+                data-aos-delay="100">About <span style="color: #1DC9A9;">ZENSOL Technologies</span> </h6>
+                        <p class="about-modern-desc">
+                            {{ $home->about_description ?? 'Default Hero Text' }}
+                        </p>
+
+                        <!-- Who We Are Value Card -->
+                        <div class="about-modern-card" data-aos="fade-up" data-aos-duration="1000">
+                            <h3 class="about-modern-card-title">Who We Are</h3>
+                            <p class="about-modern-card-text">
+                                {{ $home->about_content ?? 'Default Hero Text' }}
+                            </p>
+                        </div>
+
+                        <!-- Pill CTA Button -->
+                        <a href="{{ route('about') }}" class="about-modern-btn">
+                            <span>Explore Our Story</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Right Column: Visual Composition -->
+                    <div class="about-modern-visuals" data-aos="fade-left" data-aos-duration="1200">
+                        <!-- Primary Image Frame -->
+                        <div class="about-modern-image-wrap">
+                            <img src="{{ asset('images/umar-home.webp') }}" alt="About Zensol Technologies" loading="lazy">
+                        </div>
+
+                        <!-- Floating Glassmorphic Card -->
+                        <div class="about-glass-stats">
+                            <div class="about-glass-badge">
+                                <span class="about-glass-pulse"></span>
+                                <span class="about-glass-badge-text">TECHNOSOFT'S ENGINEERING</span>
+                            </div>
+                            <h4 class="about-glass-title">7+ Years Experience</h4>
+                            <p class="about-glass-text">
+                                Backed by a dedicated team of 50+ expert developers and engineering leaders.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </section>
 
         <!--=============== Stats SECTION ===============-->
@@ -586,7 +550,9 @@
 
                 <!-- Section Intro -->
                 <div class="choose-header">
-                    <h5 class="choose-title">Why Choose <span style="color: #1DC9A9;"> ZENSOL Tech </span></h5>
+                  
+                    <h6 class="section-title" data-aos="zoom-in" data-aos-duration="1200" data-aos-easing="ease-out-cubic"
+                data-aos-delay="100">Why Choose <span style="color: #1DC9A9;">ZENSOL Technologies</span> </h6>
                     <p>
                          {{ $home->why_choose_description?? 'Default Hero Text'  }}
                     </p>
@@ -762,7 +728,8 @@
             <div class="container-fluid process-container">
 
                 <div class="process-header">
-                    <strong>Here's Exactly How We Deliver <span style="color: #1DC9A9; ;">Results!</span></strong>
+                    <h6 class="section-title" data-aos="zoom-in" data-aos-duration="1200" data-aos-easing="ease-out-cubic"
+                data-aos-delay="100">Here's Exactly How We Deliver <span style="color: #1DC9A9;">Results!</span></h6>
                     <p>{{ $home->process_description ?? 'Default Hero Text'  }}
                     </p>
                 </div>
@@ -818,7 +785,10 @@
         <section id="certifications">
 
             <div class="cert-header">
-                <strong>Our Certificates</strong>
+               
+                 <h6 class="section-title" data-aos="zoom-in" data-aos-duration="1200" data-aos-easing="ease-out-cubic"
+                data-aos-delay="100">Our <span style="color: #1DC9A9;"> Certificates</span></h6>
+
                 <p>
                     {{ $home->certificates_text ?? 'Default Hero Text'  }}
                 </p>
@@ -873,273 +843,200 @@
         </section>
 
         <!--=============== FAQ SECTION ===============-->
-        <section class="faq-section">
-            <div class="container-fluid faq-container">
-
-                <strong class="section-title text-center">Frequently Asked Questions</strong>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our SEO services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What services does ZENSOL Tech offer?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: We offer three core services: Digital Marketing (SEO, paid ads, social media, CRO),
-                                Custom Software Development (websites, mobile apps, SaaS, APIs), and Artificial
-                                Intelligence (automation, predictive analytics, custom AI tools). We're based in Boise,
-                                Idaho and serve clients across the United States.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Who is behind ZENSOL Tech?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: ZENSOL Tech was founded by Muhammad Umar Javid, a 7-year veteran in software
-                                development and digital marketing. The company is powered by TechnoSofts, a software
-                                development house with 15+ years of engineering experience and a 50+ person team.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you work with businesses outside of Boise, Idaho?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: Absolutely. While we're headquartered in Boise, Idaho, we work with businesses across
-                                the entire United States. Our remote-first model means geography is never a limitation
-                                we've delivered results for clients in multiple states and industries.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How is ZENSOL Tech different from other digital agencies?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: Most agencies are either marketing-focused or tech-focused. We're both. Our team
-                                combines software engineers, AI developers, and marketing strategists under one roof —
-                                which means your campaigns and your technology actually work together, not in silos.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long before I see results?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: For SEO, most clients see measurable ranking improvements within 60–90 days. Paid
-                                media campaigns can generate leads within the first two weeks. Software projects are
-                                delivered on milestone-based timelines, typically 8–16 weeks depending on scope.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you work with startups or only established businesses?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
-                                A: Both. We've helped early-stage startups build their first digital presence and helped
-                                established businesses overhaul their entire tech and marketing stack. We scale our
-                                approach to fit your stage, your budget, and your goals.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!--=============== CTA SECTION ===============-->
-        <section class="contact-cta">
-            <div class="cta-container">
-
-                <strong>Ready to Build Something?</strong>
-
-                <p data-aos="fade-up" data-aos-duration="1200" data-aos-easing="ease-out-cubic" data-aos-delay="300">
-                     {{ $home->cta_text ?? 'Default Hero Text'  }}
-                </p>
-
-                <div class="cta-buttons" data-aos="fade-up" data-aos-duration="1200" data-aos-easing="ease-out-cubic"
-                    data-aos-delay="500">
-                    <a href="{{ route('contact') }}" class="btn primary" style="color:#ffffff;">
-                        Let’s Work Together
-                    </a>
-
-                </div>
-            </div>
-        </section>
+        @include('frontend.components.faq-cta', [
+            'title' => 'Frequently Asked Questions',
+            'subtitle' => 'Everything you need to know about working with ZENSOL Tech.',
+            'faqs' => $faqs,
+            'cta_title' => 'Ready to Build Something?',
+            'cta_subtitle' => $home->cta_text ?? 'Default Hero Text',
+            'cta_buttons' => [
+                [
+                    'text' => 'Lets Work Together',
+                    'link' => route('contact'),
+                    'type' => 'primary',
+                ],
+            ]
+        ])
 
     @push('scripts')
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
-<script>
-(function () {
+    <script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    const cards = document.querySelectorAll('[data-service-card]');
+    if (!cards.length) return;
+
+    // Card 1 always visible on load
+    cards[0].classList.add('is-visible');
+
+    // Trigger next card when previous card's bottom reaches this many px
+    // ABOVE the viewport bottom. Increase for earlier trigger.
+    const TRIGGER_OFFSET = 200;
+
+    function checkCards() {
+        cards.forEach(function (card, idx) {
+            if (idx === 0) return;
+
+            const prevCard   = cards[idx - 1];
+            const prevBottom = prevCard.getBoundingClientRect().bottom;
+
+            // Fire when prev card's bottom is within TRIGGER_OFFSET px of viewport bottom
+            if (prevBottom <= window.innerHeight + TRIGGER_OFFSET) {
+                card.classList.add('is-visible');
+            }
+        });
+    }
+
+    var rafId = null;
+    window.addEventListener('scroll', function () {
+        if (rafId) return;
+        rafId = requestAnimationFrame(function () {
+            checkCards();
+            rafId = null;
+        });
+    }, { passive: true });
+
+    // Run on load in case cards are already in view
+    checkCards();
+
+});
+    </script>
+
+    <script>
+        (function () {
     'use strict';
 
-    var C = '#1DC9A9';
+    var container = document.querySelector('.pf-stack-container');
+    var sticky    = document.querySelector('.pf-sticky');
+    var cards     = document.querySelectorAll('.pf-card');
+    var progItems = document.querySelectorAll('.pf-prog-item');
 
-    /* ─── HLS Video ─── */
-    var HLS_SRC = 'https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8';
-    var video = document.getElementById('hs-video');
-    if (video) {
-        if (typeof Hls !== 'undefined' && Hls.isSupported()) {
-            var hls = new Hls({ startLevel: -1, autoStartLoad: true });
-            hls.loadSource(HLS_SRC);
-            hls.attachMedia(video);
-        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-            video.src = HLS_SRC;
-        }
+    if (!container || cards.length < 2) return;
+
+    var MOBILE_BP = 768;
+    var isMobile  = window.innerWidth <= MOBILE_BP;
+    var rafId     = null;
+    var lastActive = 0;
+
+    /* Easing ─────────────────────────────────── */
+    function easeOutQuint(t) {
+        return 1 - Math.pow(1 - t, 5);
     }
 
-    /* ─── Typing animation ─── */
-    var words = ['Development', 'Solutions', 'Strategy', 'Growth', 'Branding'];
-    var typedEl = document.getElementById('hs-typed');
-    var wIdx = 0, cIdx = 0, deleting = false;
-
-    function tick() {
-        var word = words[wIdx];
-        typedEl.textContent = word.slice(0, cIdx);
-        if (!deleting && cIdx < word.length)      { cIdx++; setTimeout(tick, 85); }
-        else if (!deleting && cIdx === word.length){ deleting = true; setTimeout(tick, 1900); }
-        else if (deleting && cIdx > 0)             { cIdx--; setTimeout(tick, 42); }
-        else { deleting = false; wIdx = (wIdx + 1) % words.length; setTimeout(tick, 85); }
+    function clamp(v, lo, hi) {
+        return v < lo ? lo : v > hi ? hi : v;
     }
-    if (typedEl) setTimeout(tick, 600);
 
-    /* ─── Particle canvas ─── */
-    var canvas = document.getElementById('hs-canvas');
-    if (canvas) {
-        var ctx = canvas.getContext('2d');
-        var W, H, particles = [], rafId;
-        var N = 52, MAX_DIST = 110;
+    /* Progress indicator ─────────────────────── */
+    function setActive(index) {
+        if (index === lastActive) return;
+        lastActive = index;
+        progItems.forEach(function (item, i) {
+            item.classList.toggle('active', i === index);
+        });
+    }
 
-        function resize() {
-            W = canvas.width  = canvas.offsetWidth;
-            H = canvas.height = canvas.offsetHeight;
-            particles = [];
-            for (var i = 0; i < N; i++) {
-                particles.push({
-                    x:  Math.random() * W,
-                    y:  Math.random() * H,
-                    vx: (Math.random() - 0.5) * 0.45,
-                    vy: (Math.random() - 0.5) * 0.45,
-                    r:  Math.random() * 2 + 1,
-                    a:  Math.random() * 0.6 + 0.2
-                });
+    /* Reset for mobile ───────────────────────── */
+    function resetMobile() {
+        cards.forEach(function (card) {
+            card.style.transform = '';
+            card.style.opacity   = '';
+            card.style.zIndex    = '';
+        });
+        setActive(0);
+    }
+
+    /* Main animation loop ────────────────────── */
+    function update() {
+        if (isMobile) return;
+
+        var rect       = container.getBoundingClientRect();
+        var winH       = window.innerHeight;
+        var scrollable = container.offsetHeight - winH;
+        if (scrollable <= 0) return;
+
+        var p = clamp(-rect.top / scrollable, 0, 1);
+
+        var c1 = cards[0];
+        var c2 = cards[1];
+        var c3 = cards[2] || null;
+
+        /* ── Card 1 ──────────────────────────── */
+        c1.style.zIndex = '1';
+        if (p <= 0.15) {
+            c1.style.transform = 'translateX(0) scale(1)';
+            c1.style.opacity   = '1';
+        } else {
+            var t1 = easeOutQuint(clamp((p - 0.15) / 0.35, 0, 1));
+            c1.style.transform = 'translateX(' + (-t1 * 3) + '%) scale(' + (1 - t1 * 0.07) + ')';
+            c1.style.opacity   = String(1 - t1 * 0.35);
+        }
+
+        /* ── Card 2 ──────────────────────────── */
+        c2.style.zIndex = '2';
+        if (p < 0.15) {
+            c2.style.transform = 'translateX(106%) scale(0.95)';
+            c2.style.opacity   = '1';
+        } else if (p < 0.50) {
+            var t2 = easeOutQuint(clamp((p - 0.15) / 0.35, 0, 1));
+            c2.style.transform = 'translateX(' + ((1 - t2) * 106) + '%) scale(' + (0.95 + t2 * 0.05) + ')';
+            c2.style.opacity   = '1';
+        } else if (p < 0.65) {
+            c2.style.transform = 'translateX(0) scale(1)';
+            c2.style.opacity   = '1';
+        } else {
+            var t2b = easeOutQuint(clamp((p - 0.65) / 0.35, 0, 1));
+            c2.style.transform = 'translateX(' + (-t2b * 3) + '%) scale(' + (1 - t2b * 0.07) + ')';
+            c2.style.opacity   = String(1 - t2b * 0.35);
+        }
+
+        /* ── Card 3 ──────────────────────────── */
+        if (c3) {
+            c3.style.zIndex = '3';
+            if (p < 0.65) {
+                c3.style.transform = 'translateX(106%) scale(0.95)';
+                c3.style.opacity   = '1';
+            } else {
+                var t3 = easeOutQuint(clamp((p - 0.65) / 0.35, 0, 1));
+                c3.style.transform = 'translateX(' + ((1 - t3) * 106) + '%) scale(' + (0.95 + t3 * 0.05) + ')';
+                c3.style.opacity   = '1';
             }
         }
 
-        function drawParticles() {
-            ctx.clearRect(0, 0, W, H);
-            var p, q, dx, dy, d, alpha;
-
-            for (var i = 0; i < particles.length; i++) {
-                p = particles[i];
-                p.x += p.vx; p.y += p.vy;
-                if (p.x < 0 || p.x > W) p.vx *= -1;
-                if (p.y < 0 || p.y > H) p.vy *= -1;
-            }
-
-            for (var i = 0; i < particles.length; i++) {
-                for (var j = i + 1; j < particles.length; j++) {
-                    p = particles[i]; q = particles[j];
-                    dx = p.x - q.x; dy = p.y - q.y;
-                    d = Math.sqrt(dx*dx + dy*dy);
-                    if (d < MAX_DIST) {
-                        alpha = (1 - d / MAX_DIST) * 0.35;
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(q.x, q.y);
-                        ctx.strokeStyle = 'rgba(29,201,169,' + alpha + ')';
-                        ctx.lineWidth = 0.7;
-                        ctx.stroke();
-                    }
-                }
-            }
-
-            for (var i = 0; i < particles.length; i++) {
-                p = particles[i];
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(29,201,169,' + p.a + ')';
-                ctx.shadowBlur = 6;
-                ctx.shadowColor = C;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-            }
-
-            rafId = requestAnimationFrame(drawParticles);
-        }
-
-        resize();
-        window.addEventListener('resize', function() { cancelAnimationFrame(rafId); resize(); drawParticles(); });
-        drawParticles();
+        /* ── Update progress indicator ────────── */
+        setActive(p < 0.4 ? 0 : p < 0.775 ? 1 : 2);
     }
 
-    /* ─── Animated SVG progress rings ─── */
-    function animateRing(circleId, labelId, circumference, targetPct, label, duration) {
-        duration = duration || 1600;
-        var circle = document.getElementById(circleId);
-        var labelEl = document.getElementById(labelId);
-        if (!circle) return;
-        var target = circumference * (1 - targetPct / 100);
-        var start = null;
+    /* Event listeners ────────────────────────── */
+    window.addEventListener('scroll', function () {
+        if (rafId) return;
+        rafId = requestAnimationFrame(function () {
+            update();
+            rafId = null;
+        });
+    }, { passive: true });
 
-        function step(ts) {
-            if (!start) start = ts;
-            var p = Math.min((ts - start) / duration, 1);
-            var ease = 1 - Math.pow(1 - p, 3);
-            var offset = circumference - ease * (circumference - target);
-            circle.setAttribute('stroke-dashoffset', offset);
-            if (labelEl) {
-                var cur = Math.round(ease * targetPct);
-                labelEl.textContent = label.replace('{v}', cur);
-            }
-            if (p < 1) requestAnimationFrame(step);
+    window.addEventListener('resize', function () {
+        var wasMobile = isMobile;
+        isMobile = window.innerWidth <= MOBILE_BP;
+        if (isMobile && !wasMobile) {
+            resetMobile();
+        } else if (!isMobile) {
+            update();
         }
-        requestAnimationFrame(step);
-    }
+    });
 
-    /* Ring circumferences:
-       r=22 → circ = 2π×22 ≈ 138.23
-       r=18.25 → circ = 2π×18.25 ≈ 114.67  */
-    animateRing('ring-ai', 'ring-ai-val', 138.23, 87,   '{v}%', 1600);
-    animateRing('ring-cl', 'ring-cl-val', 138.23, 94,   '{v}',  1800);
-    animateRing('ring-up', 'ring-up-val', 114.67, 99.9, '{v}',  1400);
-
+    /* Init ───────────────────────────────────── */
+    if (!isMobile) update();
 }());
-</script>
+        </script>
 
-    @endpush
+    
+
+    
+
+@endpush
+ 
     
 
 

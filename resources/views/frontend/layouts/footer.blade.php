@@ -21,8 +21,8 @@
                 {{-- Col 1 — Brand --}}
                 <div class="fp__col fp__col--brand">
                     <div class="fp__brand-row">
-                        <img src="{{ asset('images/logo-zensol.png') }}" alt="Zensol Tech" class="fp__logo" width="132" height="56" loading="lazy">
-                       
+                        <img src="{{ asset('images/zensol-icon.webp') }}" alt="Zensol Tech" class="fp__logo" width="132" height="56" loading="lazy">
+                         <span class="fp__brand-name" style="font-size: 1.8rem;">ZENSOL</span>
                     </div>
                     <p class="fp__about">
                         ZENSOL GLOBAL TECHNOLOGIES is a multinational USA-based digital marketing and software development agency helping US businesses grow through AI-powered strategies and custom technology solutions.
@@ -114,7 +114,7 @@
                     <div class="fp__trust">
                         <span class="fp__trust-label">Identity &amp; Trust</span>
                         <div class="fp__trust-row">
-                            <img class="technosoft-logo" src="{{ asset('images/Technoo.logo.webp') }}" alt="Technosoft" loading="lazy" class="fp__trust-img">
+                            <img class="technosoft-logo" src="{{ asset('images/technologo.png') }}" alt="Technosoft" loading="lazy" class="fp__trust-img">
                             <a href="https://technosofts.net" target="_blank" rel="noopener" class="fp__trust-txt">
                                 Powered by Technosofts – 7+ Years of Experience
                             </a>

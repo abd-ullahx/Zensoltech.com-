@@ -176,103 +176,59 @@
 
         </section>
 
-        <section class="faq-section">
-
-            <h5 class="section-title">Frequently Asked Questions</h5>
-
-            <div class="faq-container">
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What is logistics software development?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Logistics software development involves building digital systems such as fleet
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => '',
+    'faqs' => [
+        [
+            'question' => 'Q: What is logistics software development?',
+            'answer' => '<p>A: Logistics software development involves building digital systems such as fleet
                             management, warehouse management, and supply chain tracking platforms to optimize
-                            logistics operations.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: What features should logistics management software include?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: A logistics system should include fleet tracking, route optimization, inventory
-                            management, real-time analytics, and reporting dashboards. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How much does logistics software development cost?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>The cost depends on features, integrations, and scalability. Basic systems cost less, while
-                            advanced AI-powered logistics platforms require higher investment.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Can you build AI-powered supply chain solutions?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. Zensol develops AI-powered supply chain software with predictive analytics,
-                            automation, and real-time decision-making capabilities. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: How long does it take to develop logistics software?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Development time depends on complexity. A basic logistics system may take 4–8 weeks,
-                            while advanced platforms may take several months. </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        Q: Do you provide mobile apps for logistics systems?
-                        <span class="icon">+</span>
-                    </button>
-                    <div class="faq-answer">
-                        <p>A: Yes. We develop logistics mobile apps for drivers, managers, and customers with real
-                            time tracking and notifications. </p>
-                    </div>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- CTA -->
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h6>Build Your Logistics & Supply Chain Platform </h6>
-
-                <p>
-                    Partner with ZENSOL to develop powerful logistics management software, supply chain
-                    solutions, and AI-driven platforms that optimize operations and improve efficiency.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                            logistics operations.</p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What features should logistics management software include?',
+            'answer' => '<p>A: A logistics system should include fleet tracking, route optimization, inventory
+                            management, real-time analytics, and reporting dashboards. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How much does logistics software development cost?',
+            'answer' => '<p>The cost depends on features, integrations, and scalability. Basic systems cost less, while
+                            advanced AI-powered logistics platforms require higher investment.</p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Can you build AI-powered supply chain solutions?',
+            'answer' => '<p>A: Yes. Zensol develops AI-powered supply chain software with predictive analytics,
+                            automation, and real-time decision-making capabilities. </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to develop logistics software?',
+            'answer' => '<p>A: Development time depends on complexity. A basic logistics system may take 4–8 weeks,
+                            while advanced platforms may take several months. </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you provide mobile apps for logistics systems?',
+            'answer' => '<p>A: Yes. We develop logistics mobile apps for drivers, managers, and customers with real
+                            time tracking and notifications. </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Build Your Logistics & Supply Chain Platform',
+    'cta_subtitle' => 'Partner with ZENSOL to develop powerful logistics management software, supply chain
+                    solutions, and AI-driven platforms that optimize operations and improve efficiency.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
   <!-- Chat Button -->
       @include('frontend.layouts.chatbot')

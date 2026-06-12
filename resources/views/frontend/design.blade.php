@@ -508,117 +508,67 @@
         </section>
 
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our UI/UX Design services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is UI/UX design?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our UI/UX Design services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What is UI/UX design?',
+            'answer' => '<p>
                                 A: UI/UX design combines visual interface design and user experience strategy to create
                                 intuitive and engaging digital products. It ensures that users can easily navigate and
                                 interact with your website or application.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Why is UI/UX design important for my business?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>A: UI/UX design directly impacts user engagement, conversion rates, and customer
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Why is UI/UX design important for my business?',
+            'answer' => '<p>A: UI/UX design directly impacts user engagement, conversion rates, and customer
                                 satisfaction. A well-designed interface helps retain users, reduce bounce rates, and
                                 increase revenue.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you create wireframes and prototypes?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Do you create wireframes and prototypes?',
+            'answer' => '<p>
                                 A: Yes, we create both low-fidelity wireframes and high-fidelity interactive prototypes
                                 to visualize your product before development and ensure better results.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Can you redesign an existing website or app?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Can you redesign an existing website or app?',
+            'answer' => '<p>
                                 A: Yes, we provide redesign services by analyzing your current UI/UX, identifying
                                 issues,
                                 and improving usability and performance.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What tools do you use for UI/UX design?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What tools do you use for UI/UX design?',
+            'answer' => '<p>
                                 A: We use tools like Figma, Adobe XD, Sketch, Photoshop, and Framer to create modern and
                                 scalable UI/UX designs.
-                            </p>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </section>
-
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Have an Idea? Let’s Build It Together</h4>
-
-                <p>
-                    Great design is more than visuals. We create intuitive, engaging, and conversion-focused user
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Have an Idea? Let’s Build It Together',
+    'cta_subtitle' => 'Great design is more than visuals. We create intuitive, engaging, and conversion-focused user
                     experiences that help your business stand out.
 
                     Whether you need a website design, mobile app UI, or a complete product redesign — Zensol Tech
-                    delivers results that drive growth.
-
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                    delivers results that drive growth.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
 
     </main>

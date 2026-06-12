@@ -245,7 +245,7 @@
                             <img src="{{ asset('images/Pakistan-flag.webp')}}" class="flag" alt="Pakistan" loading="lazy" >
                             <div class="location-title">Pakistan Office, PK</div>
                             <p>ZENSOL Global Technologies (Private) Limited </p>
-                            <p>Suite R-7, City Square Plaza Khadim Ali Road, Sialkot 51310 </p>
+                            <p>City Square, R-7 Office Khadim Ali Rd, Sialkot, 51310, Pakistan</p>
                             <p class="phone">📞<a href="tel:+92-331-6166114">+92-331-6166114</a></p>
                             <p><a href="tel:+92 52 4269516" class="color">☎️ +92-52-4269516 </a></p>
                         </div>
@@ -285,97 +285,63 @@
         </section>
 
         <!--=============== FAQ SECTION ===============-->
-        <section class="faq-section">
-            <div class="container-fluid faq-container">
-
-                <strong class="section-title text-center">Frequently Asked Questions</strong>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you guarantee visa approvals for international events?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our services.',
+    'faqs' => [
+        [
+            'question' => 'Q: Do you guarantee visa approvals for international events?',
+            'answer' => '<p>
                                 A: No. We provide advisory and documentation support only. Final visa decisions are made by relevant government authorities. We cannot and do not guarantee any visa approval outcomes.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What makes your service different from travel agencies?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: What makes your service different from travel agencies?',
+            'answer' => '<p>
                                 A: We focus specifically on business event participation with professional documentation and strategic advisory - not general tourism or travel booking. Our expertise lies in international business coordination and compliance-aware documentation support.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Which countries and events do you support?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Which countries and events do you support?',
+            'answer' => '<p>
                                 A: We primarily support participation in events across USA and other major technology and business hubs worldwide. Our multinational presence enables comprehensive global coordination.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does the documentation preparation take?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does the documentation preparation take?',
+            'answer' => '<p>
                                 A: Typically 5-10 business days depending on complexity and completeness of information provided. We work efficiently while maintaining high quality standards.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you handle flight and hotel bookings?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Do you handle flight and hotel bookings?',
+            'answer' => '<p>
                                 A: We provide coordination support and can assist with travel planning, but you maintain control over final bookings. We focus on the documentation and advisory aspects of your international participation.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What if my visa application is rejected?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What if my visa application is rejected?',
+            'answer' => '<p>
                                 A: We provide honest assessment and advisory. While we prepare professional documentation, final decisions rest with authorities. We offer re-application guidance and support if needed.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Something?',
+    'cta_subtitle' => 'Our team is here to help you find the right solution for your business.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
         <!-- ══ CONTACT SECTION ══════════════════════════════════════════ -->
         <section class="contact-section">

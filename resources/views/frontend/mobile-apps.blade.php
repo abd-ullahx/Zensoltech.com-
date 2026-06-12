@@ -176,124 +176,71 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Mobile App Development services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What mobile app development services do you offer?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Mobile App Development services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What mobile app development services do you offer?',
+            'answer' => '<p>
                                 A: Zensol Tech provides complete mobile app development services including iOS, Android,
                                 and cross-platform app development, UI/UX design, testing, deployment, and maintenance.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does it take to develop a mobile app?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: How long does it take to develop a mobile app?',
+            'answer' => '<p>
                                 A: A simple app takes 8–14 weeks, while complex apps may take 4–6 months or more
                                 depending on features and integrations.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Will my app work on all devices?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: Will my app work on all devices?',
+            'answer' => '<p>
                                 A: Yes, we build apps compatible with multiple devices, screen sizes, and operating
                                 systems to ensure maximum reach and performance.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you provide app maintenance and updates?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Do you provide app maintenance and updates?',
+            'answer' => '<p>
                                 A: Yes, we offer continuous maintenance, updates, bug fixes, and performance
                                 optimization after launch.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What technologies do you use for mobile app development?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What technologies do you use for mobile app development?',
+            'answer' => '<p>
                                 A: Mobile app development costs range from $15,000 to $100,000+ depending on complexity,
                                 features, and platform.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Should I build a native or cross-platform app?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: Should I build a native or cross-platform app?',
+            'answer' => '<p>
                                 A: Native apps offer better performance, while cross-platform apps reduce cost and
                                 development time. We help you choose the best option based on your goals.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Ready to Build Your Mobile App?</h4>
-
-                <p>
-                    Join businesses across Boise, Idaho and the USA that trust Zensol Tech to build powerful mobile
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Build Your Mobile App?',
+    'cta_subtitle' => 'Join businesses across Boise, Idaho and the USA that trust Zensol Tech to build powerful mobile
                     applications. Whether you need an iOS app, Android app, or cross-platform solution — we turn your
-                    idea into a successful product.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                    idea into a successful product.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
          <!-- Chat Button -->
        @include('frontend.layouts.chatbot')

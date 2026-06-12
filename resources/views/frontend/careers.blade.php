@@ -186,8 +186,13 @@
         <section class="services-section"  id="process">
             <div class="container">
                 <div class="text-center svc-header">
-                    <span class="svc-eyebrow">Application Process</span>
-                    <strong class="svc-title">How to Apply via ZenTeams</strong>
+                    
+                     <div class="text-center wwd-header">
+                    <span class="wwd-eyebrow">Application Process</span>
+                    <h5 class="wwd-title">How to Apply via ZenTeams</h5>
+                    
+                </div>
+
                     <p class="wwd-desc" style="margin-top: 1rem;">
                       We use ZenTeams — our own HR platform — to manage all applications. Simple, fast, transparent.
                     </p> 
@@ -223,8 +228,12 @@
         <section class="services-section" >
             <div class="container">
                 <div class="text-center svc-header">
-                    <span class="svc-eyebrow">POWERED BY ZENSOL</span>
-                    <strong class="svc-title">Apply Smarter with ZenTeams Platform</strong>
+                    
+                     <div class="text-center wwd-header">
+                    <span class="wwd-eyebrow">POWERED BY ZENSOL</span>
+                    <h5 class="wwd-title">Apply Smarter with ZenTeams Platform</h5>
+                    
+                </div>
                     <p class="wwd-desc" style="margin-top: 1rem;">
                       ZenTeams is Zensol Tech's own workforce management and recruitment platform. When you apply for any role, you'll be redirected to ZenTeams where your entire hiring journey is managed transparently.
                     </p> 
@@ -265,8 +274,12 @@
         <section class="services-section" >
             <div class="container">
                 <div class="text-center svc-header">
-                    <span class="svc-eyebrow">Our Values</span>
-                    <strong class="svc-title">What we stand for</strong>
+                    
+                      <div class="text-center wwd-header">
+                    <span class="wwd-eyebrow">Our Values</span>
+                    <h5 class="wwd-title">What we stand for</h5>
+                    
+                </div>
                     <p class="wwd-desc" style="margin-top: 1rem;">
                       These aren't posters on a wall — they're how we actually operate every day.
                     </p> 
@@ -304,8 +317,12 @@
 
                 <!-- Header -->
                 <div class="text-center contact-header">
-                    <span class="contact-eyebrow">Ready to Join?</span>
-                    <strong class="contact-title">Your next chapter starts at Zensol Tech</strong>
+                   
+                    <div class="text-center wwd-header">
+                    <span class="wwd-eyebrow">Ready to Join?</span>
+                    <h5 class="wwd-title">Your next chapter starts at Zensol Tech</h5>
+                    
+                </div>
                     <p class="contact-desc">Browse open roles and apply directly through ZenTeams — our own hiring platform.
                     </p>
                 </div>

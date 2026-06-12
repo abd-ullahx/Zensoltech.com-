@@ -146,144 +146,84 @@
             </div>
         </section>
 
-        <section class="faq-section">
-            <div class="container">
-
-                <h3 class="section-title text-center">Frequently Asked Questions</h3>
-                <p class="section-subtitle text-center">
-                    Everything you need to know about our Machine Learning services.
-                </p>
-
-                <div class="faq-container mt-5">
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is Machine Learning and how can it help my business?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+        @include('frontend.components.faq-cta', [
+    'title' => 'Frequently Asked Questions',
+    'subtitle' => 'Everything you need to know about our Machine Learning services.',
+    'faqs' => [
+        [
+            'question' => 'Q: What is Machine Learning and how can it help my business?',
+            'answer' => '<p>
                                 A: Machine learning is a type of artificial intelligence that enables systems to learn
                                 from data and make predictions or decisions automatically. It helps businesses improve
                                 efficiency, automate processes, predict customer behavior, detect fraud, and generate
                                 actionable insights that drive growth.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How long does it take to build a machine learning model?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: How long does it take to build a machine learning model?',
+            'answer' => '<p>
                                 A: A basic machine learning model can take 4–8 weeks, while complex solutions like
                                 recommendation engines or deep learning systems may take 3–5 months depending on data
                                 availability and complexity.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: How much data is required for machine learning?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'pricing'
+        ],
+        [
+            'question' => 'Q: How much data is required for machine learning?',
+            'answer' => '<p>
                                 A: The data requirement depends on the use case. Simple models may need a few thousand
                                 records, while advanced deep learning models require large datasets. We evaluate your
                                 data and recommend the best approach.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: Do you provide machine learning solutions for all business sizes?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'process'
+        ],
+        [
+            'question' => 'Q: Do you provide machine learning solutions for all business sizes?',
+            'answer' => '<p>
                                 A: Yes, we work with startups, SMEs, and enterprises. Our solutions are scalable and
                                 customized based on your business needs and data maturity
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What is the difference between machine learning and AI automation?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What is the difference between machine learning and AI automation?',
+            'answer' => '<p>
                                 A: Machine learning is the technology that learns from data, while AI automation uses
-                                machine learning to automate business processes and decision-making.
-                        </div>
-                    </div>
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What are custom chatbot development services?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                                machine learning to automate business processes and decision-making.',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What are custom chatbot development services?',
+            'answer' => '<p>
                                 A: Custom chatbot development services involve building AI-powered chatbots tailored to
                                 your business. These chatbots automate customer support, lead generation, and user
                                 interactions using advanced NLP models.
-                            </p>
-                        </div>
-                    </div>
-
-
-                    <!-- Item -->
-                    <div class="faq-item">
-                        <button class="faq-question">
-                            Q: What industries do you serve?
-                            <span>+</span>
-                        </button>
-                        <div class="faq-answer">
-                            <p>
+                            </p>',
+            'category' => 'services'
+        ],
+        [
+            'question' => 'Q: What industries do you serve?',
+            'answer' => '<p>
                                 A: We serve industries including eCommerce, healthcare, fintech, logistics, SaaS, and
                                 more across Boise, Idaho and the USA.
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <section class="seo-contact-cta">
-            <div class="cta-container">
-
-                <h4>Ready to Transform Your Business with Machine Learning?</h4>
-
-                <p>
-                    Unlock the full potential of your data with advanced machine learning solutions. Join hundreds of
+                            </p>',
+            'category' => 'services'
+        ],
+    ],
+    'cta_title' => 'Ready to Transform Your Business with Machine Learning?',
+    'cta_subtitle' => 'Unlock the full potential of your data with advanced machine learning solutions. Join hundreds of
                     businesses across Boise, Idaho and the USA that trust ZENSOL Tech to automate processes, predict
                     outcomes, and scale faster.
-                    Our experts will analyze your data and provide a custom machine learning roadmap — completely free.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="{{ route('contact') }}" class="btn primary">
-                        🚀 Contact Us Now
-                    </a>
-
-                </div>
-
-            </div>
-        </section>
+                    Our experts will analyze your data and provide a custom machine learning roadmap — completely free.',
+    'cta_buttons' => [
+        [
+            'text' => 'Contact Us Now',
+            'link' => route('contact'),
+            'type' => 'primary',
+        ],
+    ]
+])
 
          
    
