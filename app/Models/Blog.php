@@ -25,6 +25,14 @@ class Blog extends Model
     'image',
     'image_alt',
     'category',
-    'status'
+    'status',
+    'faqs',
+    'faq_schema_enabled',
+    'faq_custom_schema',
+    ];
+
+    protected $casts = [
+        'faqs' => 'array',
+        'faq_schema_enabled' => 'boolean',
     ];
 }

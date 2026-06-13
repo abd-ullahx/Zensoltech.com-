@@ -22,8 +22,16 @@ const initMenuToggle = () => {
     if (!toggle || !nav) return
 
     toggle.addEventListener('click', () => {
-        nav.classList.toggle('show-menu')
+        const isOpen = nav.classList.toggle('show-menu')
         toggle.classList.toggle('show-icon')
+
+        if (isOpen) {
+            document.documentElement.classList.add('menu-open')
+            document.body.classList.add('menu-open')
+        } else {
+            document.documentElement.classList.remove('menu-open')
+            document.body.classList.remove('menu-open')
+        }
     })
 }
 
@@ -227,6 +235,13 @@ const initResizeDropdownCleanup = () => {
         if (!mediaQuery.matches) return
         dropdownContainers.forEach((el) => el.removeAttribute('style'))
         dropdownItems.forEach((item) => item.classList.remove('show-dropdown'))
+
+        const toggle = document.getElementById('nav-toggle')
+        const nav = document.getElementById('nav-menu')
+        if (nav) nav.classList.remove('show-menu')
+        if (toggle) toggle.classList.remove('show-icon')
+        document.documentElement.classList.remove('menu-open')
+        document.body.classList.remove('menu-open')
     }
 
     window.addEventListener('resize', removeStyle)

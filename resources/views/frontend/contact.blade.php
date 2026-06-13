@@ -27,12 +27,12 @@
         <!-- ================= HERO SECTION ================= -->
         <section class="contact-hero text-white text-center">
             <div class="container-fluid hero-container">
-                <h1 class="display-5 fw-bold">Let’s Build Scalable Software & AI Solutions</h1>
-                <p class="lead mt-3">We help startups and enterprises transform ideas into powerful digital products.
-                </p>
-                <div class="mt-4">
+                <span class="contact-eyebrow">READY FOR GROWTH</span>
+                <h1 class="display-5 fw-bold contact-hero-title">Let’s Build <span class="highlight-text">Scalable Software</span> &amp; <span class="highlight-text-accent">AI Solutions</span></h1>
+                <p class="lead mt-3 contact-hero-desc">We help startups and enterprises transform ambitious ideas into high-performance digital products.</p>
+                <div class="mt-4 hero-cta-buttons">
                     <a href="#contactForm" class="apply-btn me-3">Proposal</a>
-                    <a href="tel:+12088046204" class="apply-btn-2 ">Consultation</a>
+                    <a href="tel:+12088046204" class="apply-btn-2">Consultation</a>
                 </div>
             </div>
         </section>
@@ -44,27 +44,54 @@
 
                 <!-- LEFT CONTENT -->
                 <div class="contact-info">
-                    <h2>Connect With ZENSOL</h2>
+                    <div class="contact-info-header">
+                        <span class="info-eyebrow">GET IN TOUCH</span>
+                        <h2 class="info-title">Connect with <span class="text-gradient">ZENSOL</span></h2>
+                    </div>
 
-                    <h3>
-                        Looking to Start a Project?
-                    </h3>
+                    <h3 class="info-subtitle">Looking to Start a Project?</h3>
 
-                    <p>
-                        We help businesses build AI-powered applications, scalable software systems, and
-                        high-performance digital platforms tailored to their goals.
-                        <br> Fill out the form to:
+                    <p class="info-desc">
+                        We partner with forward-thinking businesses to construct production-ready AI applications, secure cloud backend systems, and responsive layouts tailored to your exact business objectives.
                     </p>
 
-                    <p>
-                        Request custom software development <br>
-                        Discuss AI automation solutions<br>
-                        Get consultation for web or mobile app development <br>
-                        Explore digital transformation strategies
-                    </p>
+                    <div class="info-benefits-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <span>Request custom software development</span>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <span>Discuss AI automation solutions</span>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <span>Get consultation for web or mobile app development</span>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </div>
+                            <span>Explore digital transformation strategies</span>
+                        </div>
+                    </div>
 
-                    <a href="tel:+12088046204" class="apply-btn">
-                        Contact us
+                    <a href="tel:+12088046204" class="apply-btn btn-call-now">
+                        Call Us Now
                     </a>
                 </div>
 
@@ -73,51 +100,143 @@
 
                         <!-- Success Alert -->
                         @if(session('success'))
-                            <div  class="form-alert" id="success-alert">
+                            <div class="form-alert" id="success-alert">
                                 {{ session('success') }}
                             </div>
                         @endif
 
                         <!-- Error Alert (Validation Errors) -->
-                            @if($errors->any())
-                                <div class="form-alert error" id="error-alert">
-                                    <ul>
-                                        @foreach($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            @endif
+                        @if($errors->any())
+                            <div class="form-alert error" id="error-alert">
+                                <ul>
+                                    @foreach($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
 
 
                     <form id="contactForm" method="POST" action="{{ route('contact.store') }}">
                         @csrf
 
                         <div class="input-group">
-                            <input type="text"  name="name" placeholder=" " required>
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </span>
+                            <input type="text" name="name" placeholder=" " required>
                             <label>Your Name</label>
                         </div>
 
                         <div class="input-group">
-                            <input type="text"  name="company" placeholder=" " required>
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                    <line x1="9" y1="22" x2="9" y2="16"></line>
+                                    <line x1="15" y1="22" x2="15" y2="16"></line>
+                                    <line x1="9" y1="16" x2="15" y2="16"></line>
+                                    <path d="M8 6h.01"></path>
+                                    <path d="M16 6h.01"></path>
+                                </svg>
+                            </span>
+                            <input type="text" name="company" placeholder=" " required>
                             <label>Company Name</label>
                         </div>
-                             
-                        <div class="input-group phone-group">
-  
-    <input type="tel" name="phone" id="phone" placeholder=" " required>
-
-         <!-- Hidden input (THIS goes to controller) -->
-    <input type="hidden" name="phone" id="full_phone">
-    
-</div>
 
                         <div class="input-group">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
                             <input type="email" name="email" placeholder=" " required>
                             <label>Email Address</label>
                         </div>
+                             
+                        <div class="input-group phone-group">
+                            <input type="tel" name="phone" id="phone" placeholder=" " required>
+                            <label for="phone" class="phone-label">Phone Number</label>
+                            <!-- Hidden input (THIS goes to controller) -->
+                            <input type="hidden" name="phone" id="full_phone">
+                        </div>
+
+                        <div class="input-group country-select-group">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </span>
+                            <div class="custom-select" id="countryDropdown">
+                                <div class="custom-select-trigger" id="countryTrigger">
+                                    <span class="selected-flag-container">
+                                        <img src="https://flagcdn.com/w20/us.png" alt="US flag" class="flag-icon-img">
+                                    </span>
+                                    <span class="selected-country-text">United States (+1)</span>
+                                    <span class="dropdown-chevron">
+                                        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="6 9 12 15 18 9"></polyline>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="custom-options" id="countryOptions">
+                                    <div class="custom-option selected" data-value="US" data-dial-code="+1" data-flag="https://flagcdn.com/w20/us.png">
+                                        <img src="https://flagcdn.com/w20/us.png" alt="US flag">
+                                        <span>United States (+1)</span>
+                                    </div>
+                                    <div class="custom-option" data-value="PK" data-dial-code="+92" data-flag="https://flagcdn.com/w20/pk.png">
+                                        <img src="https://flagcdn.com/w20/pk.png" alt="PK flag">
+                                        <span>Pakistan (+92)</span>
+                                    </div>
+                                    <div class="custom-option" data-value="GB" data-dial-code="+44" data-flag="https://flagcdn.com/w20/gb.png">
+                                        <img src="https://flagcdn.com/w20/gb.png" alt="GB flag">
+                                        <span>United Kingdom (+44)</span>
+                                    </div>
+                                    <div class="custom-option" data-value="CA" data-dial-code="+1" data-flag="https://flagcdn.com/w20/ca.png">
+                                        <img src="https://flagcdn.com/w20/ca.png" alt="CA flag">
+                                        <span>Canada (+1)</span>
+                                    </div>
+                                    <div class="custom-option" data-value="AU" data-dial-code="+61" data-flag="https://flagcdn.com/w20/au.png">
+                                        <img src="https://flagcdn.com/w20/au.png" alt="AU flag">
+                                        <span>Australia (+61)</span>
+                                    </div>
+                                    <div class="custom-option" data-value="AE" data-dial-code="+971" data-flag="https://flagcdn.com/w20/ae.png">
+                                        <img src="https://flagcdn.com/w20/ae.png" alt="AE flag">
+                                        <span>United Arab Emirates (+971)</span>
+                                    </div>
+                                    <div class="custom-option" data-value="SA" data-dial-code="+966" data-flag="https://flagcdn.com/w20/sa.png">
+                                        <img src="https://flagcdn.com/w20/sa.png" alt="SA flag">
+                                        <span>Saudi Arabia (+966)</span>
+                                    </div>
+                                    <div class="custom-option" data-value="DE" data-dial-code="+49" data-flag="https://flagcdn.com/w20/de.png">
+                                        <img src="https://flagcdn.com/w20/de.png" alt="DE flag">
+                                        <span>Germany (+49)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="hidden" name="country" id="selectedCountryInput" value="US">
+                            <label class="select-label active">Country</label>
+                        </div>
 
                         <div class="input-group">
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="4" y1="21" x2="4" y2="14"></line>
+                                    <line x1="4" y1="10" x2="4" y2="3"></line>
+                                    <line x1="12" y1="21" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12" y2="3"></line>
+                                    <line x1="20" y1="21" x2="20" y2="16"></line>
+                                    <line x1="20" y1="12" x2="20" y2="3"></line>
+                                    <line x1="1" y1="14" x2="7" y2="14"></line>
+                                    <line x1="9" y1="8" x2="15" y2="8"></line>
+                                    <line x1="17" y1="16" x2="23" y2="16"></line>
+                                </svg>
+                            </span>
                             <select name="service" required>
                                 <option value="" disabled selected hidden></option>
                                 <option>Web Development</option>
@@ -131,7 +250,12 @@
                         </div>
 
                         <div class="input-group">
-                            <textarea  name="message" rows="4"  placeholder=" " required></textarea>
+                            <span class="input-icon" style="top: 14px;">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </span>
+                            <textarea name="message" rows="4" placeholder=" " required></textarea>
                             <label>Your Message</label>
                         </div>
 
@@ -321,6 +445,66 @@
                 dropdown.style.zIndex = "99999";
             }
         });
+
+        // Custom Country Selector Toggle and Selection
+        const countryTrigger = document.getElementById('countryTrigger');
+        const countryOptions = document.getElementById('countryOptions');
+        const countryDropdown = document.getElementById('countryDropdown');
+        const selectedCountryInput = document.getElementById('selectedCountryInput');
+
+        if (countryTrigger && countryOptions && countryDropdown) {
+            countryTrigger.addEventListener('click', (e) => {
+                countryDropdown.classList.toggle('open');
+                e.stopPropagation();
+            });
+
+            document.addEventListener('click', () => {
+                countryDropdown.classList.remove('open');
+            });
+
+            const options = countryOptions.querySelectorAll('.custom-option');
+            options.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    options.forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+
+                    const flagSrc = opt.dataset.flag;
+                    const countryName = opt.querySelector('span').textContent;
+
+                    countryTrigger.querySelector('.flag-icon-img').src = flagSrc;
+                    countryTrigger.querySelector('.selected-country-text').textContent = countryName;
+
+                    // update hidden input
+                    selectedCountryInput.value = opt.dataset.value; 
+
+                    // Sync intl-tel-input
+                    if (typeof iti !== 'undefined') {
+                        iti.setCountry(opt.dataset.value.toLowerCase());
+                    }
+
+                    countryDropdown.classList.remove('open');
+                });
+            });
+
+            // Listen to country change event in intlTelInput to keep the country selector in sync!
+            phoneInput.addEventListener("countrychange", function() {
+                const countryData = iti.getSelectedCountryData();
+                if (countryData && countryData.iso2) {
+                    const targetOption = countryOptions.querySelector(`.custom-option[data-value="${countryData.iso2.toUpperCase()}"]`);
+                    if (targetOption) {
+                        options.forEach(o => o.classList.remove('selected'));
+                        targetOption.classList.add('selected');
+
+                        const flagSrc = targetOption.dataset.flag;
+                        const countryName = targetOption.querySelector('span').textContent;
+
+                        countryTrigger.querySelector('.flag-icon-img').src = flagSrc;
+                        countryTrigger.querySelector('.selected-country-text').textContent = countryName;
+                        selectedCountryInput.value = targetOption.dataset.value;
+                    }
+                }
+            });
+        }
 
         const form = document.querySelector("#contactForm");
 

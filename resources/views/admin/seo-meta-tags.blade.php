@@ -61,7 +61,7 @@
                             <button class="btn btn-warning btn-sm"
                                     data-bs-toggle="modal"
                                     data-bs-target="#editModal"
-                                    onclick='setEditData(@json($meta))'>
+                                    onclick="setEditData({{ json_encode($meta) }})">
                                 Edit
                             </button>
 

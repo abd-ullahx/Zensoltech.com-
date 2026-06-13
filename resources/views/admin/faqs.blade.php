@@ -39,8 +39,15 @@
         {{-- TAB 1: MANAGE FAQs --}}
         <div class="tab-pane fade show active" id="manage" role="tabpanel" aria-labelledby="manage-tab">
             {{-- HEADER --}}
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                 <input type="text" id="faqSearch" class="form-control w-50" placeholder="Search FAQs...">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                 <input type="text" id="faqSearch" class="form-control" style="max-width:300px" placeholder="Search FAQs...">
+
+                <select id="faqPageFilter" class="form-select" style="max-width:280px">
+                    <option value="">All Pages</option>
+                    @foreach($pages as $slug => $name)
+                        <option value="{{ $slug }}">{{ $name }}</option>
+                    @endforeach
+                </select>
 
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
                     + Add New FAQ
@@ -77,7 +84,7 @@
                                     <button class="btn btn-warning btn-sm"
                                             data-bs-toggle="modal"
                                             data-bs-target="#editModal"
-                                            onclick='setEditData(@json($faq))'>
+                                            onclick="setEditData({{ json_encode($faq) }})">
                                         Edit
                                     </button>
 
@@ -152,7 +159,7 @@
                                             <button class="btn btn-primary btn-sm" 
                                                     data-bs-toggle="modal" 
                                                     data-bs-target="#schemaSettingsModal"
-                                                    onclick='setSchemaSettingsData("{{ $slug }}", "{{ $name }}", {{ $isEnabled ? 1 : 0 }}, @json($config?->custom_schema ?? ""))'>
+                                                    onclick="setSchemaSettingsData('{{ addslashes($slug) }}', '{{ addslashes($name) }}', {{ $isEnabled ? 1 : 0 }}, {{ json_encode($config?->custom_schema ?? '') }})">
                                                 Configure
                                             </button>
                                             
@@ -191,29 +198,13 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">Page</label>
-                        <select name="page" class="form-select" required>
-                            <option value="home">home</option>
-                            <option value="digital-marketing">digital-marketing</option>
-                            <option value="artificial-intelligence">artificial-intelligence</option>
-                            <option value="software-development">software-development</option>
-                            <option value="ai-automation">ai-automation</option>
-                            <option value="machine-learning">machine-learning</option>
-                            <option value="natural-language-processing">natural-language-processing</option>
-                            <option value="web-development">web-development</option>
-                            <option value="mobile-apps">mobile-apps</option>
-                            <option value="custom-software">custom-software</option>
-                            <option value="ui-ux-design">ui-ux-design</option>
-                            <option value="mobility-services">mobility-services</option>
-                            <option value="automotive">automotive</option>
-                            <option value="business-mobility">business-mobility</option>
-                            <option value="ecommerce-web-development">ecommerce-web-development</option>
-                            <option value="healthcare">healthcare</option>
-                            <option value="education-software-development">education-software-development</option>
-                            <option value="supply-chain-software-solutions">supply-chain-software-solutions</option>
-                            <option value="fintech-app-development">fintech-app-development</option>
-                            <option value="travel">travel</option>
-                            <option value="professional-services-digital-solutions">professional-services-digital-solutions</option>
-                        </select>
+                        <input type="text" name="page" class="form-control" list="create-page-list" placeholder="Type or select a page..." required>
+                        <datalist id="create-page-list">
+                            @foreach($pages as $slug => $name)
+                                <option value="{{ $slug }}">{{ $name }}</option>
+                            @endforeach
+                        </datalist>
+                        <small class="form-text text-muted">Select from the list or type a custom page slug.</small>
                     </div>
 
                     <div class="mb-3">
@@ -269,29 +260,13 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">Page</label>
-                        <select name="page" id="edit_page" class="form-select" required>
-                            <option value="home">home</option>
-                            <option value="digital-marketing">digital-marketing</option>
-                            <option value="artificial-intelligence">artificial-intelligence</option>
-                            <option value="software-development">software-development</option>
-                            <option value="ai-automation">ai-automation</option>
-                            <option value="machine-learning">machine-learning</option>
-                            <option value="natural-language-processing">natural-language-processing</option>
-                            <option value="web-development">web-development</option>
-                            <option value="mobile-apps">mobile-apps</option>
-                            <option value="custom-software">custom-software</option>
-                            <option value="ui-ux-design">ui-ux-design</option>
-                            <option value="mobility-services">mobility-services</option>
-                            <option value="automotive">automotive</option>
-                            <option value="business-mobility">business-mobility</option>
-                            <option value="ecommerce-web-development">ecommerce-web-development</option>
-                            <option value="healthcare">healthcare</option>
-                            <option value="education-software-development">education-software-development</option>
-                            <option value="supply-chain-software-solutions">supply-chain-software-solutions</option>
-                            <option value="fintech-app-development">fintech-app-development</option>
-                            <option value="travel">travel</option>
-                            <option value="professional-services-digital-solutions">professional-services-digital-solutions</option>
-                        </select>
+                        <input type="text" name="page" id="edit_page" class="form-control" list="edit-page-list" placeholder="Type or select a page..." required>
+                        <datalist id="edit-page-list">
+                            @foreach($pages as $slug => $name)
+                                <option value="{{ $slug }}">{{ $name }}</option>
+                            @endforeach
+                        </datalist>
+                        <small class="form-text text-muted">Select from the list or type a custom page slug.</small>
                     </div>
 
                     <div class="mb-3">
@@ -404,6 +379,19 @@
 const pageFaqs = @json($faqs->groupBy('page'));
 const pageSchemaConfigs = @json($schemaConfigs);
 
+function slugify(text) {
+    if (!text) return '';
+    return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-')           // Replace spaces with -
+        .replace(/[^\w\-\/]+/g, '')     // Remove all non-word chars except - and /
+        .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+        .replace(/^-+/, '')             // Trim - from start of text
+        .replace(/-+$/, '');            // Trim - from end of text
+}
+
 function setEditData(faq) {
     let url = "{{ route('faqs.update', ':id') }}";
     url = url.replace(':id', faq.id);
@@ -442,8 +430,13 @@ function previewSchemaMarkup(slug) {
     } else if (customSchema && customSchema.trim() !== '') {
         previewText = customSchema;
     } else {
-        // Auto-generate based on page FAQs
-        const faqs = pageFaqs[slug] || [];
+        // Auto-generate based on page FAQs (using normalized keys)
+        const normalizedPageFaqs = {};
+        for (const key in pageFaqs) {
+            normalizedPageFaqs[slugify(key)] = pageFaqs[key];
+        }
+        const faqs = normalizedPageFaqs[slugify(slug)] || [];
+        
         if (faqs.length === 0) {
             previewText = '<!-- No FAQs exist for this page. Please add FAQs to auto-generate the schema. -->';
         } else {
@@ -500,13 +493,45 @@ setTimeout(() => {
 }, 3000);
 
 document.getElementById("faqSearch").addEventListener("keyup", function () {
-    let value = this.value.toLowerCase();
+    filterFaqTable();
+});
+
+document.getElementById("faqPageFilter").addEventListener("change", function () {
+    filterFaqTable();
+});
+
+function filterFaqTable() {
+    let searchValue = document.getElementById('faqSearch').value.toLowerCase();
+    let pageFilter = document.getElementById('faqPageFilter').value;
     let rows = document.querySelectorAll("#manage table tbody tr");
+
+    // Also pre-fill the create page modal input with the active page filter
+    let createPageInput = document.querySelector('input[name="page"]');
+    if (createPageInput) {
+        createPageInput.value = pageFilter;
+    }
 
     rows.forEach(row => {
         let text = row.textContent.toLowerCase();
-        row.style.display = text.includes(value) ? "" : "none";
+        let pageCell = row.querySelector('td:first-child');
+        let pageText = pageCell ? pageCell.textContent.trim() : '';
+
+        let matchSearch = !searchValue || text.includes(searchValue);
+        let matchPage = !pageFilter || slugify(pageText) === slugify(pageFilter);
+
+        row.style.display = (matchSearch && matchPage) ? '' : 'none';
     });
+}
+
+// Trigger initial filter on load if query param or default filter exists
+document.addEventListener("DOMContentLoaded", function() {
+    // Read from URL query param if present
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlPage = urlParams.get('page');
+    if (urlPage) {
+        document.getElementById('faqPageFilter').value = urlPage;
+    }
+    filterFaqTable();
 });
 </script>
 

@@ -34,7 +34,7 @@
 
                 <a href="/" class="nav__logo d-flex align-items-center gap-2">
                     <img src="{{ asset('images/zensol-icon.webp') }}" alt="Zensol Logo" class="nav-logo-img" width="100" height="100">
-                    <span style="font-size: 1.8rem;">ZENSOL</span>
+                    <span class="nav-logo-text">ZENSOL</span>
                 </a>
 
                 <div class="nav__toggle" id="nav-toggle">

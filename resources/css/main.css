@@ -2976,33 +2976,32 @@ main {
     object-fit: contain;
     flex-shrink: 0;
     width: auto;
-    height: 48px;
+    height: 42px;
     display: block;
+    transition: height 0.3s ease;
 }
 
 .fp__brand-name {
-
     font-weight: 900;
-        height: 60px;
-    padding-top: 18px;
     color: #ffffff;
     letter-spacing: 2px;
     line-height: 1;
     white-space: nowrap;
+    font-size: 1.6rem;
+    transition: font-size 0.3s ease;
 }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
-    .fp__logo { height: 40px; }
-    .fp__brand-name { font-size: 20px;
-       letter-spacing: 1.5px; }
-       .fp__brand-row { margin-top: 26px; }
+    .fp__logo { height: 34px; }
+    .fp__brand-name { font-size: 1.3rem; letter-spacing: 1.5px; }
+    .fp__brand-row { margin-top: 26px; }
 }
 
 @media (max-width: 480px) {
-    .fp__brand-row { gap: 8px;  margin-top: 26px; }
-    .fp__logo { height: 36px; }
-    .fp__brand-name { font-size: 18px; letter-spacing: 1px; }
+    .fp__brand-row { gap: 8px; margin-top: 26px; }
+    .fp__logo { height: 28px; }
+    .fp__brand-name { font-size: 1.15rem; letter-spacing: 1px; }
 }
 .fp__tagline-chip {
     display: inline-block;
@@ -3757,6 +3756,7 @@ h6.section-title {
 .svc-eyebrow,
 .wwd-eyebrow,
 .contact-eyebrow,
+.hero-marquee-eyebrow,
 .faq-eyebrow {
     display: inline-flex !important;
     align-items: center !important;
@@ -3767,7 +3767,7 @@ h6.section-title {
     letter-spacing: 0.22em !important;
     color: #1DC9A9 !important;
     text-transform: uppercase !important;
-    margin-bottom: 22px !important;
+    margin-bottom: 12px !important;
     padding: 8px 22px !important;
     border: 1px solid rgba(29, 201, 169, 0.2) !important;
     border-radius: 50px !important;
@@ -3785,6 +3785,7 @@ h6.section-title {
 .svc-eyebrow::before,
 .wwd-eyebrow::before,
 .contact-eyebrow::before,
+.hero-marquee-eyebrow::before,
 .faq-eyebrow::before {
     content: '' !important;
     width: 6px !important;

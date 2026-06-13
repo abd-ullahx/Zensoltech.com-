@@ -8,6 +8,7 @@ use App\Models\Blog;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Cache;
+use App\Services\SitemapService;
 
 class AdminBlogController extends Controller
 {
@@ -44,7 +45,12 @@ class AdminBlogController extends Controller
             'image'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'image_alt' => 'nullable|string|max:255',
             'description' => 'nullable|string|max:100',
-            'related_articles' => 'nullable|string'
+            'related_articles' => 'nullable|string',
+            'faqs' => 'nullable|array',
+            'faqs.*.question' => 'nullable|string',
+            'faqs.*.answer' => 'nullable|string',
+            'faq_schema_enabled' => 'nullable|boolean',
+            'faq_custom_schema' => 'nullable|string',
         ]);
 
         $blog = new Blog();
@@ -59,6 +65,21 @@ class AdminBlogController extends Controller
         $blog->description = $request->description;
         $blog->related_articles = $request->related_articles;
         $blog->image_alt = $request->image_alt;
+        $blog->faq_schema_enabled = $request->has('faq_schema_enabled') ? 1 : 0;
+        $blog->faq_custom_schema = $request->faq_custom_schema;
+
+        $faqs = [];
+        if ($request->has('faqs')) {
+            foreach ($request->faqs as $faq) {
+                if (!empty($faq['question']) && !empty($faq['answer'])) {
+                    $faqs[] = [
+                        'question' => $faq['question'],
+                        'answer' => $faq['answer']
+                    ];
+                }
+            }
+        }
+        $blog->faqs = $faqs;
         
         // Store image directly in public/storage/blogs
         if ($request->hasFile('image')) {
@@ -72,6 +93,9 @@ class AdminBlogController extends Controller
 
         // Evict cache to display changes immediately
         Cache::flush();
+
+        // Regenerate sitemap
+        SitemapService::generate();
 
         return redirect()->route('admin.blogs.index')
             ->with('success', 'Blog created successfully!');
@@ -102,7 +126,12 @@ class AdminBlogController extends Controller
             'image'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'image_alt' => 'nullable|string|max:255',
             'description' => 'nullable|string|max:100',
-            'related_articles' => 'nullable|string'
+            'related_articles' => 'nullable|string',
+            'faqs' => 'nullable|array',
+            'faqs.*.question' => 'nullable|string',
+            'faqs.*.answer' => 'nullable|string',
+            'faq_schema_enabled' => 'nullable|boolean',
+            'faq_custom_schema' => 'nullable|string',
         ]);
 
         $blog = Blog::findOrFail($id);
@@ -117,6 +146,21 @@ class AdminBlogController extends Controller
         $blog->description = $request->description;
         $blog->related_articles = $request->related_articles;
         $blog->image_alt = $request->image_alt;
+        $blog->faq_schema_enabled = $request->has('faq_schema_enabled') ? 1 : 0;
+        $blog->faq_custom_schema = $request->faq_custom_schema;
+
+        $faqs = [];
+        if ($request->has('faqs')) {
+            foreach ($request->faqs as $faq) {
+                if (!empty($faq['question']) && !empty($faq['answer'])) {
+                    $faqs[] = [
+                        'question' => $faq['question'],
+                        'answer' => $faq['answer']
+                    ];
+                }
+            }
+        }
+        $blog->faqs = $faqs;
 
         // Image update
         if ($request->hasFile('image')) {
@@ -138,6 +182,9 @@ class AdminBlogController extends Controller
 
         // Evict cache to display changes immediately
         Cache::flush();
+
+        // Regenerate sitemap
+        SitemapService::generate();
 
         return redirect()->route('admin.blogs.index')
             ->with('success', 'Blog updated successfully!');
@@ -162,6 +209,9 @@ class AdminBlogController extends Controller
 
         // Evict cache to display changes immediately
         Cache::flush();
+
+        // Regenerate sitemap
+        SitemapService::generate();
 
         return redirect()->route('admin.blogs.index')
             ->with('success', 'Blog deleted successfully!');

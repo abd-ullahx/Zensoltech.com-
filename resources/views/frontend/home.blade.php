@@ -41,7 +41,7 @@
                     <!-- Eyebrow tag -->
                     <div class="hero-eyebrow">
                         <span class="hero-eyebrow-dot"></span>
-                        <span class="hero-eyebrow-text">AI-Powered Marketing Agency</span>
+                        <span class="hero-eyebrow-text">AI-First Digital Agency</span>
                     </div>
 
                     <!-- Staggered headline -->
@@ -104,15 +104,18 @@
         </div>
        
     </div>
- 
+
     <!-- ── MARQUEE BAR ── -->
     <div class="hero-marquee-wrap">
+        <div class="hero-container hero-marquee-header">
+            <span class="hero-marquee-eyebrow">OUR Partners</span>
+        </div>
         <div class="hero-marquee-bar">
             <div class="hero-marquee-fade-l" aria-hidden="true"></div>
             <div class="hero-marquee-fade-r" aria-hidden="true"></div>
             <div class="hero-marquee-track" aria-label="Our clients">
                 @php
-                    $clients = ['Specs Craft','EAY Sport','Orbitra','Wash House','Ardo Sports','FPC com','Super ACE','King Newswire','TASS LOCUMS','Prime Apparel','Skin Rifix','Eligible Sports'];
+                    $clients = ['SpecsCraft','EAY Sport','Orbitra','WashHouse','ArdoSports','FDCcom','SuperACE','King Newswire','TASS LOCUMS','Prime Apparel','SkinRifix','Eligible Sports'];
                     $all = array_merge($clients, $clients); // doubled for seamless loop
                 @endphp
                 @foreach($all as $i => $client)
@@ -862,43 +865,58 @@
 
     <script>
   document.addEventListener('DOMContentLoaded', function () {
-
     const cards = document.querySelectorAll('[data-service-card]');
     if (!cards.length) return;
 
-    // Card 1 always visible on load
-    cards[0].classList.add('is-visible');
+    // Use IntersectionObserver to animate each card sequentially as it enters the viewport
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -10% 0px', // Trigger when card is 10% within the viewport bottom
+        threshold: 0.05
+    };
 
-    // Trigger next card when previous card's bottom reaches this many px
-    // ABOVE the viewport bottom. Increase for earlier trigger.
-    const TRIGGER_OFFSET = 200;
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
 
-    function checkCards() {
-        cards.forEach(function (card, idx) {
-            if (idx === 0) return;
+    cards.forEach(card => {
+        observer.observe(card);
+    });
 
-            const prevCard   = cards[idx - 1];
-            const prevBottom = prevCard.getBoundingClientRect().bottom;
-
-            // Fire when prev card's bottom is within TRIGGER_OFFSET px of viewport bottom
-            if (prevBottom <= window.innerHeight + TRIGGER_OFFSET) {
-                card.classList.add('is-visible');
+    // Dynamically adjust sticky top on mobile/tablet so tall cards reveal their bottom images before sticking
+    function adjustStickyTops() {
+        const isMobile = window.innerWidth <= 768;
+        cards.forEach((card, idx) => {
+            if (isMobile) {
+                const cardH = card.offsetHeight;
+                const winH = window.innerHeight;
+                // Default top offset on mobile matches CSS (80px + idx * 30px)
+                const defaultTop = 80 + idx * 30;
+                // Target top allows the card to scroll up until its bottom is fully visible (with 20px padding)
+                const targetTop = winH - cardH - 20;
+                // Choose the smaller top so that it scrolls further up if it's too tall
+                const finalTop = Math.min(defaultTop, targetTop);
+                card.style.top = finalTop + 'px';
+            } else {
+                card.style.top = ''; // Reset inline style to let desktop CSS handle it
             }
         });
     }
 
-    var rafId = null;
-    window.addEventListener('scroll', function () {
-        if (rafId) return;
-        rafId = requestAnimationFrame(function () {
-            checkCards();
-            rafId = null;
-        });
-    }, { passive: true });
-
-    // Run on load in case cards are already in view
-    checkCards();
-
+    var lastWidth = window.innerWidth;
+    adjustStickyTops();
+    window.addEventListener('resize', function() {
+        if (window.innerWidth !== lastWidth) {
+            lastWidth = window.innerWidth;
+            adjustStickyTops();
+        }
+    });
+    window.addEventListener('load', adjustStickyTops);
 });
     </script>
 
@@ -913,10 +931,12 @@
 
     if (!container || cards.length < 2) return;
 
-    var MOBILE_BP = 768;
-    var isMobile  = window.innerWidth <= MOBILE_BP;
-    var rafId     = null;
+    var targetP = 0;
+    var currentP = 0;
+    var isAnimating = false;
     var lastActive = 0;
+    var autoPlayInterval = null;
+    var currentMobileIndex = 0;
 
     /* Easing ─────────────────────────────────── */
     function easeOutQuint(t) {
@@ -936,27 +956,8 @@
         });
     }
 
-    /* Reset for mobile ───────────────────────── */
-    function resetMobile() {
-        cards.forEach(function (card) {
-            card.style.transform = '';
-            card.style.opacity   = '';
-            card.style.zIndex    = '';
-        });
-        setActive(0);
-    }
-
-    /* Main animation loop ────────────────────── */
-    function update() {
-        if (isMobile) return;
-
-        var rect       = container.getBoundingClientRect();
-        var winH       = window.innerHeight;
-        var scrollable = container.offsetHeight - winH;
-        if (scrollable <= 0) return;
-
-        var p = clamp(-rect.top / scrollable, 0, 1);
-
+    /* Apply styles based on progress 'p' ────── */
+    function draw(p) {
         var c1 = cards[0];
         var c2 = cards[1];
         var c3 = cards[2] || null;
@@ -1007,36 +1008,98 @@
         setActive(p < 0.4 ? 0 : p < 0.775 ? 1 : 2);
     }
 
-    /* Event listeners ────────────────────────── */
-    window.addEventListener('scroll', function () {
-        if (rafId) return;
-        rafId = requestAnimationFrame(function () {
-            update();
-            rafId = null;
-        });
-    }, { passive: true });
+    /* Animation loop ─────────────────────────── */
+    function animate() {
+        var isMobile = window.innerWidth <= 768;
+        var lerpFactor = isMobile ? 0.06 : 0.12;
+        
+        currentP += (targetP - currentP) * lerpFactor;
 
-    window.addEventListener('resize', function () {
-        var wasMobile = isMobile;
-        isMobile = window.innerWidth <= MOBILE_BP;
-        if (isMobile && !wasMobile) {
-            resetMobile();
-        } else if (!isMobile) {
+        // If difference is extremely small, snap to target and stop loop
+        if (Math.abs(targetP - currentP) < 0.0001) {
+            currentP = targetP;
+            draw(currentP);
+            isAnimating = false;
+            return;
+        }
+
+        draw(currentP);
+        requestAnimationFrame(animate);
+    }
+
+    function update() {
+        var isMobile = window.innerWidth <= 768;
+        if (isMobile) return;
+
+        var rect       = container.getBoundingClientRect();
+        var winH       = window.innerHeight;
+        var scrollable = container.offsetHeight - winH;
+        if (scrollable <= 0) return;
+
+        targetP = clamp(-rect.top / scrollable, 0, 1);
+
+        if (!isAnimating) {
+            isAnimating = true;
+            requestAnimationFrame(animate);
+        }
+    }
+
+    /* Mobile autoplay controls ────────────────── */
+    function startAutoPlay() {
+        if (autoPlayInterval) return;
+        autoPlayInterval = setInterval(function () {
+            currentMobileIndex = (currentMobileIndex + 1) % cards.length;
+            if (currentMobileIndex === 0) {
+                targetP = 0;
+            } else if (currentMobileIndex === 1) {
+                targetP = 0.58;
+            } else {
+                targetP = 1;
+            }
+            if (!isAnimating) {
+                isAnimating = true;
+                requestAnimationFrame(animate);
+            }
+        }, 2500);
+    }
+
+    function stopAutoPlay() {
+        if (autoPlayInterval) {
+            clearInterval(autoPlayInterval);
+            autoPlayInterval = null;
+        }
+    }
+
+    function handleResponsive() {
+        var isMobile = window.innerWidth <= 768;
+        if (isMobile) {
+            stopAutoPlay();
+            window.removeEventListener('scroll', update);
+            startAutoPlay();
+        } else {
+            stopAutoPlay();
+            window.removeEventListener('scroll', update);
+            window.addEventListener('scroll', update, { passive: true });
             update();
+        }
+    }
+
+    /* Event listeners ────────────────────────── */
+    var lastWidth = window.innerWidth;
+    window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastWidth) {
+            lastWidth = window.innerWidth;
+            handleResponsive();
         }
     });
 
     /* Init ───────────────────────────────────── */
-    if (!isMobile) update();
+    draw(currentP);
+    handleResponsive();
 }());
         </script>
 
-    
-
-    
-
 @endpush
- 
     
 
 

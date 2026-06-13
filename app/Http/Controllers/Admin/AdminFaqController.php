@@ -38,7 +38,19 @@ class AdminFaqController extends Controller
             'fintech-app-development' => 'Fintech App Development',
             'travel' => 'Travel',
             'professional-services-digital-solutions' => 'Professional Services Digital Solutions',
+            'search-engine-optimization' => 'Search Engine Optimization',
+            'social-media-marketing' => 'Social Media Marketing',
+            'search-engine-marketing' => 'Search Engine Marketing',
+            'google-ads' => 'Google Ads',
+            'social-media' => 'Social Media',
+            'contact' => 'Contact Page',
         ];
+
+        // Dynamically append all blog posts
+        $blogs = \App\Models\Blog::orderBy('title')->get();
+        foreach ($blogs as $blog) {
+            $pages['blog/' . $blog->slug] = 'Blog: ' . \Illuminate\Support\Str::limit($blog->title, 50);
+        }
 
         return view('admin.faqs', compact('faqs', 'schemaConfigs', 'pages'));
     }
@@ -75,6 +87,17 @@ class AdminFaqController extends Controller
             'sort_order' => 'required|integer',
         ]);
 
+        // Normalize page slug (preserve slashes for blogs)
+        $page = trim($validated['page']);
+        if (str_contains($page, '/')) {
+            $segments = explode('/', $page);
+            $sluggedSegments = array_map(fn($seg) => \Illuminate\Support\Str::slug($seg), $segments);
+            $page = implode('/', $sluggedSegments);
+        } else {
+            $page = \Illuminate\Support\Str::slug($page);
+        }
+        $validated['page'] = $page;
+
         $faq = Faq::create($validated);
 
         // Clear caches
@@ -98,6 +121,17 @@ class AdminFaqController extends Controller
 
         // Old page for cache clearing
         $oldPage = $faq->page;
+
+        // Normalize page slug (preserve slashes for blogs)
+        $page = trim($validated['page']);
+        if (str_contains($page, '/')) {
+            $segments = explode('/', $page);
+            $sluggedSegments = array_map(fn($seg) => \Illuminate\Support\Str::slug($seg), $segments);
+            $page = implode('/', $sluggedSegments);
+        } else {
+            $page = \Illuminate\Support\Str::slug($page);
+        }
+        $validated['page'] = $page;
 
         $faq->update($validated);
 

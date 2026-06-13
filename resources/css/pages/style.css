@@ -66,6 +66,12 @@ body {
   /* overflow-x: clip; */
 }
 
+html.menu-open,
+body.menu-open {
+  overflow: hidden;
+  height: 100%;
+}
+
 ul {
   list-style: none;
 }
@@ -223,7 +229,13 @@ a {
   height: 50px;
   width: auto;
   background: none;
+  transition: height 0.3s ease;
+}
 
+.nav-logo-text {
+  font-size: 1.8rem;
+  font-weight: var(--font-semi-bold);
+  transition: font-size 0.3s ease;
 }
 
 .nav__logo {
@@ -233,6 +245,24 @@ a {
   color: var(--title-color);
   font-weight: var(--font-semi-bold);
   transition: color 0.3s;
+}
+
+/* Responsive logo for mobile views */
+@media screen and (max-width: 768px) {
+  .nav-logo-img {
+    height: 38px;
+  }
+  .nav-logo-text {
+    font-size: 1.4rem;
+  }
+}
+@media screen and (max-width: 480px) {
+  .nav-logo-img {
+    height: 32px;
+  }
+  .nav-logo-text {
+    font-size: 1.25rem;
+  }
 }
 
 .nav__logo i {
@@ -275,7 +305,7 @@ a {
     width: 100%;
     height: calc(100vh - 3.5rem);
     overflow: auto;
-    padding-block: 1.5rem 1rem;
+    padding-block: 1.5rem 8rem; /* Generous bottom padding to prevent mobile browser toolbar clipping */
     pointer-events: none;
     opacity: 0;
     transition: top 0.4s, opacity 0.3s;
@@ -302,6 +332,60 @@ a {
     /* safety reset */
   }
 
+  /* Dropdown adjustments for hamburger menu */
+  .dropdown__container {
+    width: 100%;
+    padding: 0;
+    /* remove extra space */
+  }
+
+  .dropdown__content {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 0.5rem 0;
+  }
+
+  .industries-grid {
+    padding: 0.5rem 0;
+    /* reduce space */
+    gap: 0.75rem;
+    /* tighter grid */
+  }
+
+  .industry-item {
+    margin: 0;
+    /* remove extra gaps */
+  }
+
+  .dropdown__group {
+    padding-left: 1rem;
+    row-gap: 0.25rem;
+    margin: 0;
+  }
+
+  .dropdown__icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dropdown__icon i {
+    font-size: 1.2rem;
+  }
+
+  .nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    /* controlled spacing */
+  }
+
+  .dropdown__group:first-child {
+    margin-top: 0;
+  }
+
+  .dropdown__group:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .nav__link {
@@ -1028,69 +1112,9 @@ a {
     padding: 0.5rem 1rem;
   }
 
-  /* Dropdown adjustments */
-  .dropdown__container {
-    width: 100%;
-    padding: 0;
-    /* remove extra space */
-    /* top: 3.5rem; 
-    padding: 1rem; */
-  }
-
-  .dropdown__content {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-
-    padding: 0.5rem 0;
-  }
-
-  .industries-grid {
-    padding: 0.5rem 0;
-    /* reduce space */
-    gap: 0.75rem;
-    /* tighter grid */
-  }
-
-  .industry-item {
-    margin: 0;
-    /* remove extra gaps */
-  }
-
-  .dropdown__group {
-    padding-left: 1rem;
-    row-gap: 0.25rem;
-
-    margin: 0;
-  }
-
-  .dropdown__icon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .dropdown__icon i {
-    font-size: 1.2rem;
-  }
-
   /* ==== New For small Spacing  adjustment  */
   .nav__menu {
-    padding-block: 0.5rem;
-    /* reduced */
-  }
-
-  .nav__list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    /* controlled spacing */
-  }
-
-  .dropdown__group:first-child {
-    margin-top: 0;
-  }
-
-  .dropdown__group:last-child {
-    margin-bottom: 0;
+    padding-top: 0.5rem; /* Keep top spacing reduced but inherit 8rem bottom padding */
   }
 }
 
