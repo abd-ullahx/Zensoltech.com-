@@ -195,7 +195,20 @@ Search Engine Optimization
   align-items: center;
   justify-content: center;
   position: relative;
+  /* NOTE: No perspective here — moved to .img-wrapper so floating stats
+     are NOT inside a 3D-transformed stacking context (iOS Safari fix) */
+  isolation: isolate;
+}
+
+/* Inner wrapper carries the 3D perspective so the image still tilts,
+   but the floating stats remain in the flat hero-visual context */
+.img-wrapper {
+  position: relative;
+  width: 100%;
   perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-visual::before {
@@ -249,8 +262,6 @@ Search Engine Optimization
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
               box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   background: rgba(255, 255, 255, 0.01);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
 }
 
 .hero-visual:hover .dashboard-img {
@@ -260,13 +271,13 @@ Search Engine Optimization
     0 0 60px rgba(29, 201, 169, 0.35);
 }
 
-/* Floating Stats */
+/* Floating Stats — positioned relative to .hero-visual (flat context)
+   NOT inside the 3D-transformed .img-wrapper — fixes iOS Safari clipping */
 .floating-stat {
   position: absolute;
-  background: rgba(8, 19, 36, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 19, 36, 0.75);
+  /* Use solid fallback for iOS — backdrop-filter inside 3D context breaks on iOS */
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
   padding: 12px 20px;
   border-radius: 16px;
@@ -278,7 +289,11 @@ Search Engine Optimization
               opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   font-size: 0.95rem;
   pointer-events: none;
-  z-index: 5;
+  z-index: 10;
+  will-change: transform, opacity;
+  /* Apply backdrop-filter only on non-iOS for safety */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 /* Positions */

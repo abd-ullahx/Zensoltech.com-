@@ -233,9 +233,13 @@ a {
 }
 
 .nav-logo-text {
-  font-size: 1.8rem;
-  font-weight: var(--font-semi-bold);
-  transition: font-size 0.3s ease;
+     color: #ffffff;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: Montserrat, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 28px;
 }
 
 .nav__logo {

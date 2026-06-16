@@ -58,7 +58,7 @@
                             </span>
                         </span>
                     </h1>
-
+                   
                     <!-- CTA Buttons -->
                     <div class="hero-ctas">
                         <a href="{{ route('portfolio') }}" class="btn-ghost">
@@ -75,27 +75,51 @@
                             Free Strategy Call
                         </a>
                     </div>
-
                 </div>
 
                 <!-- Right: Glassmorphic card with stats -->
-                <div class="hero-card">
-                    <p class="hero-card-label">Why choose us</p>
-                    <p class="hero-card-text">
-                         {{ $home->hero_description ?? 'Default Hero Text' }}
-                </p>
-                    <div class="hero-stats">
-                        <div class="hero-stat">
-                            <div class="hero-stat-num">50<span>+</span></div>
-                            <div class="hero-stat-label">Happy Clients</div>
-                        </div>
-                        <div class="hero-stat">
-                            <div class="hero-stat-num">24/<span>7</span></div>
-                            <div class="hero-stat-label">Customer Support</div>
-                        </div>
-                        <div class="hero-stat">
-                            <div class="hero-stat-num">98<span>%</span></div>
-                            <div class="hero-stat-label">Retention Rate</div>
+                <div class="hero-card-wrapper">
+                    <div class="hero-card-social-row">
+                        <a href="https://www.facebook.com/share/1B1U6tGvtx/" class="hero-card-social-link" aria-label="Facebook" target="_blank" rel="noopener" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                            <span class="hero-card-social-tooltip">Facebook</span>
+                        </a>
+                        <a href="https://www.instagram.com/zensoltech?igsh=MTduaHJ0Y2xzbWFyZA==" class="hero-card-social-link" aria-label="Instagram" target="_blank" rel="noopener" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                            <span class="hero-card-social-tooltip">Instagram</span>
+                        </a>
+                        <a href="https://www.linkedin.com/company/zensoltech/" class="hero-card-social-link" aria-label="LinkedIn" target="_blank" rel="noopener" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span class="hero-card-social-tooltip">LinkedIn</span>
+                        </a>
+                        <a href="https://www.youtube.com/@ZensolTechnologiesLimited" class="hero-card-social-link" aria-label="YouTube" target="_blank" rel="noopener" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                            <span class="hero-card-social-tooltip">YouTube</span>
+                        </a>
+                        <a href="https://www.tiktok.com/@zensolglobaltechnologies" class="hero-card-social-link" aria-label="TikTok" target="_blank" rel="noopener" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                            <span class="hero-card-social-tooltip">TikTok</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-card">
+                        <p class="hero-card-label">Why choose us</p>
+                        <p class="hero-card-text">
+                             {{ $home->hero_description ?? 'Default Hero Text' }}
+                        </p>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <div class="hero-stat-num">50<span>+</span></div>
+                                <div class="hero-stat-label">Happy Clients</div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-num">24/<span>7</span></div>
+                                <div class="hero-stat-label">Customer Support</div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-num">98<span>%</span></div>
+                                <div class="hero-stat-label">Retention Rate</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -495,7 +519,7 @@
                     <div class="about-modern-visuals" data-aos="fade-left" data-aos-duration="1200">
                         <!-- Primary Image Frame -->
                         <div class="about-modern-image-wrap">
-                            <img src="{{ asset('images/umar-home.webp') }}" alt="About Zensol Technologies" loading="lazy">
+                            <img src="{{ asset('images/umar-about.webp') }}" alt="About Zensol Technologies" loading="lazy">
                         </div>
 
                         <!-- Floating Glassmorphic Card -->

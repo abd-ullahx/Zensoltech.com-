@@ -50,10 +50,12 @@
                 <!-- RIGHT HERO VISUAL -->
                 <div class="hero-visual">
 
-                    <!-- Static Image -->
-                    <img src="{{ asset('images/Custom Software dev.png') }}"  alt="Custom Software Development" class="dashboard-img"  >
+                    <!-- Image Wrapper (carries 3D tilt — isolated from floating stats for iOS Safari fix) -->
+                    <div class="img-wrapper">
+                        <img src="{{ asset('images/Custom Software dev.png') }}"  alt="Custom Software Development" class="dashboard-img">
+                    </div>
 
-                    <!-- Floating Stats -->
+                    <!-- Floating Stats (positioned on flat hero-visual, not inside 3D wrapper) -->
                     <div class="floating-stat stat-1">⚙️ Tailored Software</div>
                     <div class="floating-stat stat-2">📊 Business Automation</div>
                     <div class="floating-stat stat-3">🚀 Scalable Systems</div>
@@ -269,15 +271,17 @@
     <script>
 
 
-        document.addEventListener("DOMContentLoaded", () => {
+        // iOS Safari fix: use both DOMContentLoaded and window.load as fallback
+        function initHeroVisual() {
             const heroVisual = document.querySelector(".hero-visual");
-            if (heroVisual) {
-                // small delay for smooth effect
+            if (heroVisual && !heroVisual.classList.contains("loaded")) {
                 setTimeout(() => {
                     heroVisual.classList.add("loaded");
                 }, 200);
             }
-        });
+        }
+        document.addEventListener("DOMContentLoaded", initHeroVisual);
+        window.addEventListener("load", initHeroVisual);
 
 
 

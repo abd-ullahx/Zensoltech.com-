@@ -2322,7 +2322,7 @@ main {
 
 .faq-section {
     position: relative;
-    padding: 120px 24px;
+    padding: 20px 24px;
     
     overflow: hidden;
 }
@@ -2982,13 +2982,13 @@ main {
 }
 
 .fp__brand-name {
-    font-weight: 900;
     color: #ffffff;
-    letter-spacing: 2px;
-    line-height: 1;
-    white-space: nowrap;
-    font-size: 1.6rem;
-    transition: font-size 0.3s ease;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: Montserrat, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 28px;
 }
 
 /* ── Responsive ── */
