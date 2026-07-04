@@ -177,7 +177,7 @@
                     </div>
                 </div>
 
-                <!-- Member 3: Abdul Hadi -->
+                <!-- Member 3: Abdul Hadi 
                 <div class="team-slide">
                     <div class="team-card">
                         <img src="{{ asset('images/CTO.jpg') }}" alt="Abdul Hadi" loading="lazy">
@@ -188,11 +188,11 @@
                         </div>
                     </div>
                 </div>
-
+-->
                 <!-- Member 4: Anas Waleed -->
                 <div class="team-slide">
                     <div class="team-card">
-                        <img src="{{ asset('images/anas.webp') }}" alt="Anas Waleed" loading="lazy">
+                        <img src="{{ asset('images/ANAS.png') }}" alt="Anas Waleed" loading="lazy">
                         <div class="overlay">
                             <span class="custom-h3">Anas Waheed</span><br>
                             <span>Product Manager</span>
@@ -201,7 +201,7 @@
                     </div>
                 </div>
 
-                <!-- Member 5: Khadija Akhtar -->
+                <!-- Member 5: Khadija Akhtar 
                 <div class="team-slide">
                     <div class="team-card">
                         <img src="{{ asset('images/khadija-akhtar-640x640.jpg') }}" alt="Khadija Akhtar" loading="lazy">
@@ -211,7 +211,7 @@
                            
                         </div>
                     </div>
-                </div>
+                </div>-->
 
             </div>
         </div>
