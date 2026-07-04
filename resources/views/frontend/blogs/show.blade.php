@@ -1,3 +1,35 @@
+@php
+    $dbFaqs = \App\Models\Faq::where('page', 'blog/' . $blog->slug)->orderBy('sort_order')->get()->toArray();
+    $blogFaqs = is_array($blog->faqs) ? $blog->faqs : [];
+    
+    // Normalize keys to support both objects/arrays
+    $allFaqs = [];
+    foreach ($blogFaqs as $faq) {
+        $allFaqs[] = [
+            'question' => $faq['question'] ?? '',
+            'answer' => $faq['answer'] ?? ''
+        ];
+    }
+    foreach ($dbFaqs as $faq) {
+        // Prevent exact duplicates if any
+        $q = $faq['question'] ?? '';
+        $a = $faq['answer'] ?? '';
+        
+        $exists = false;
+        foreach ($allFaqs as $existing) {
+            if ($existing['question'] === $q) {
+                $exists = true;
+                break;
+            }
+        }
+        if (!$exists) {
+            $allFaqs[] = [
+                'question' => $q,
+                'answer' => $a
+            ];
+        }
+    }
+@endphp
 @extends('frontend.layouts.app')
 
 @section('page_vite')
@@ -30,7 +62,7 @@
     @endif  
 
     {{-- FAQ Schema: Unified logic --}}
-    @if(!empty($blog->faqs) && ($blog->faq_schema_enabled ?? true))
+    @if(!empty($allFaqs) && ($blog->faq_schema_enabled ?? true))
         @if(!empty($blog->faq_custom_schema))
             {{-- Custom override --}}
             @if(stripos($blog->faq_custom_schema, '<script') !== false)
@@ -48,20 +80,28 @@
                     '@type' => 'FAQPage',
                     'mainEntity' => []
                 ];
-                foreach($blog->faqs as $faq) {
-                    $faqSchema['mainEntity'][] = [
-                        '@type' => 'Question',
-                        'name' => $faq['question'],
-                        'acceptedAnswer' => [
-                            '@type' => 'Answer',
-                            'text' => strip_tags($faq['answer'])
-                        ]
-                    ];
+                foreach($allFaqs as $faq) {
+                    $qClean = preg_replace('/^Q:\s*/i', '', $faq['question']);
+                    $aClean = preg_replace('/^(<p[^>]*>)?\s*A:\s*/i', '$1', $faq['answer']);
+                    $aCleanText = trim(strip_tags($aClean));
+                    
+                    if (!empty($qClean) && !empty($aCleanText)) {
+                        $faqSchema['mainEntity'][] = [
+                            '@type' => 'Question',
+                            'name' => $qClean,
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => $aCleanText
+                            ]
+                        ];
+                    }
                 }
             @endphp
-            <script type="application/ld+json">
-                {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
-            </script>
+            @if(count($faqSchema['mainEntity']) > 0)
+                <script type="application/ld+json">
+                    {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+                </script>
+            @endif
         @endif
     @endif
 
@@ -143,36 +183,77 @@
             <article class="blog-main-content blog-rich-content" id="blog-article">
                 {!! $blog->content !!}
 
-                {{-- ═══════ FAQ SECTION ═══════ --}}
-                @if(!empty($blog->faqs))
-                    <div class="blog-faqs-wrap mt-5" id="section-faqs">
-                        <h2>Frequently Asked Questions</h2>
-                        <div class="faq-list">
-                            @foreach($blog->faqs as $index => $faq)
-                                <div class="faq-item">
-                                    <button class="faq-question" aria-expanded="false">
-                                        <span class="faq-question-text">
-                                            <span class="faq-number">{{ sprintf("%02d", $index + 1) }}</span>
-                                            {{ $faq['question'] }}
-                                        </span>
-                                        <span class="faq-icon-wrap">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                                <polyline points="6 9 12 15 18 9"></polyline>
-                                            </svg>
-                                        </span>
-                                    </button>
-                                    <div class="faq-answer">
-                                        <div class="faq-answer-inner">
-                                            <p>{!! nl2br(e($faq['answer'])) !!}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
             </article>
 
+        </div>
+    </section>
+
+    {{-- ═══════ FAQ SECTION ═══════ --}}
+    @if(!empty($allFaqs))
+        <section class="blog-faqs-section">
+            <div class="blog-faqs-wrap" id="section-faqs">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    @foreach($allFaqs as $index => $faq)
+                        @php
+                            $qClean = preg_replace('/^Q:\s*/i', '', $faq['question']);
+                            $aClean = preg_replace('/^(<p[^>]*>)?\s*A:\s*/i', '$1', $faq['answer']);
+                        @endphp
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false">
+                                <span class="faq-question-text">
+                                    <span class="faq-number">{{ sprintf("%02d", $index + 1) }}</span>
+                                    {{ $qClean }}
+                                </span>
+                                <span class="faq-icon-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    {!! $aClean !!}
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ═══════ CTA SECTION ═══════ --}}
+    <section class="faq-section" style="padding-top: 0; padding-bottom: 60px;">
+        <div class="faq-container">
+            <div class="faq-cta" style="margin-top: 0; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(8, 19, 36, 0.4); backdrop-filter: blur(10px); border-radius: 20px;">
+                <div class="faq-cta-layout">
+                    <div class="faq-cta-content">
+                        <div class="faq-cta-icon" style="background: rgba(29, 201, 169, 0.1); border-color: rgba(29, 201, 169, 0.2);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#1DC9A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                        <p class="faq-cta-text" style="color: #ffffff;">Still have questions?</p>
+                        <p class="faq-cta-sub" style="color: #94a3b8;">Our team is here to help you find the right solution for your business.</p>
+                        <div class="faq-cta-buttons">
+                            <a href="/contact" class="faq-cta-btn faq-cta-btn-primary" style="background: linear-gradient(135deg, #1DC9A9 0%, #17a88d 100%); color: #040814 !important; font-weight: 700;">
+                                Contact Sales
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                            <a href="tel:+12088046204" class="faq-cta-btn faq-cta-btn-secondary" style="border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.03); color: #ffffff !important;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.43 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                                Call Us Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -202,10 +283,17 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 
-    // ── TOC Generation ──
     const article = document.getElementById('blog-article');
     const tocNav = document.getElementById('blog-toc-nav');
-    const headings = article.querySelectorAll('h2, h3');
+    
+    let headings = [];
+    if (article) {
+        headings = Array.from(article.querySelectorAll('h2, h3'));
+    }
+    const faqHeading = document.querySelector('.blog-faqs-wrap h2');
+    if (faqHeading) {
+        headings.push(faqHeading);
+    }
 
     if (headings.length > 0 && tocNav) {
         const tocList = document.createElement('ul');

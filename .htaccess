@@ -1,7 +1,20 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Redirect all requests to the public/ folder
+    # Redirect /blog?category=xyz to /blog/category/xyz
+    RewriteCond %{QUERY_STRING} (?:^|&)category=([^&]+) [NC]
+    RewriteRule ^blog/?$ /blog/category/%1? [R=301,L,NE]
+
+    # Redirect www to non-www and /public/ URLs to clean URLs in one step
+    # Rule 1: Redirect any request to /public/ (or /public) to the clean non-www URL
+    RewriteCond %{REQUEST_URI} ^/public(?:/|$) [NC]
+    RewriteRule ^public(?:/(.*))?$ https://zensoltech.com/$1 [R=301,L,NE]
+
+    # Rule 2: Redirect www to non-www for all other requests
+    RewriteCond %{HTTP_HOST} ^www\.zensoltech\.com$ [NC]
+    RewriteRule ^(.*)$ https://zensoltech.com/$1 [R=301,L,NE]
+
+    # Redirect all requests to the public/ folder internally
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L,QSA]
 </IfModule>

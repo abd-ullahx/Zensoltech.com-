@@ -40,6 +40,7 @@ class AdminBlogController extends Controller
             'meta_keywords' => 'nullable|string',
             'schema' => 'nullable|string',
             'title'   => 'required|string|max:255',
+            'slug'    => 'nullable|string|max:255|unique:blogs,slug',
             'category' => 'required|string|in:Artificial Intelligence,Digital Marketing,Software Development',
             'content' => 'required',
             'image'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -60,7 +61,7 @@ class AdminBlogController extends Controller
         $blog->schema = $request->schema;
         $blog->title = $request->title;
         $blog->category = $request->category;
-        $blog->slug = Str::slug($request->title);
+        $blog->slug = $request->slug ? Str::slug($request->slug) : Str::slug($request->title);
         $blog->content = $request->content;
         $blog->description = $request->description;
         $blog->related_articles = $request->related_articles;
@@ -74,7 +75,8 @@ class AdminBlogController extends Controller
                 if (!empty($faq['question']) && !empty($faq['answer'])) {
                     $faqs[] = [
                         'question' => $faq['question'],
-                        'answer' => $faq['answer']
+                        'answer' => $faq['answer'],
+                        'category' => $faq['category'] ?? 'services'
                     ];
                 }
             }
@@ -121,6 +123,7 @@ class AdminBlogController extends Controller
             'meta_keywords' => 'nullable|string',
             'schema' => 'nullable|string',
             'title'   => 'required|string|max:255',
+            'slug'    => 'required|string|max:255|unique:blogs,slug,' . $id,
             'category' => 'required|string|in:Artificial Intelligence,Digital Marketing,Software Development',
             'content' => 'required',
             'image'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
@@ -141,7 +144,7 @@ class AdminBlogController extends Controller
         $blog->schema = $request->schema;
         $blog->title = $request->title;
         $blog->category = $request->category;
-        $blog->slug = Str::slug($request->title);
+        $blog->slug = Str::slug($request->slug);
         $blog->content = $request->content;
         $blog->description = $request->description;
         $blog->related_articles = $request->related_articles;
@@ -155,7 +158,8 @@ class AdminBlogController extends Controller
                 if (!empty($faq['question']) && !empty($faq['answer'])) {
                     $faqs[] = [
                         'question' => $faq['question'],
-                        'answer' => $faq['answer']
+                        'answer' => $faq['answer'],
+                        'category' => $faq['category'] ?? 'services'
                     ];
                 }
             }

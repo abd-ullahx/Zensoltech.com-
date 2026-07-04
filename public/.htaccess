@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Redirect /blog?category=xyz to /blog/category/xyz
+    RewriteCond %{QUERY_STRING} (?:^|&)category=([^&]+) [NC]
+    RewriteRule ^blog/?$ /blog/category/%1? [R=301,L,NE]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

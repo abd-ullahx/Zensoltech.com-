@@ -16,9 +16,13 @@ class BlogController extends Controller
    /**
      * Show all blogs (Frontend)
      */
-   public function index(\Illuminate\Http\Request $request)
+    public function index(\Illuminate\Http\Request $request, $category = null)
 {
-    $category = $request->query('category');
+    if ($request->filled('category')) {
+        $queryParams = $request->except('category');
+        return redirect()->route('blogs.category', array_merge(['category' => $request->query('category')], $queryParams), 301);
+    }
+
     $page = $request->query('page', 1);
 
     $categoryMap = [

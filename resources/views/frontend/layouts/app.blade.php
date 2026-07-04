@@ -23,7 +23,7 @@
     @if($title->meta_description)
     <meta name="description" content="{{ $title->meta_description }}">
     @endif
-
+    <meta name="google-site-verification" content="B6VQWqOhn8_WcL1GAXHLJEDphA047vAcYvi1F6rtUTs"/>
     @if($title->meta_keywords)
     <meta name="keywords" content="{{ $title->meta_keywords }}">
     @endif

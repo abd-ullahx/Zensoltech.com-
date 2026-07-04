@@ -261,9 +261,9 @@
                                     <a href="{{ route('blogs.index') }}"><span class="dropdown__title">Blog</span></a>
                                     
                                     <ul class="dropdown__list">
-                                        <li><a href="{{ route('blogs.index', ['category' => 'digital-marketing']) }}" class="dropdown__link fw-bold">Digital Marketing</a></li>
-                                        <li><a href="{{ route('blogs.index', ['category' => 'artificial-intelligence']) }}" class="dropdown__link fw-bold">Artificial Intelligence</a></li>
-                                        <li><a href="{{ route('blogs.index', ['category' => 'software-development']) }}" class="dropdown__link fw-bold">Software Development</a></li>
+                                        <li><a href="{{ route('blogs.category', ['category' => 'digital-marketing']) }}" class="dropdown__link fw-bold">Digital Marketing</a></li>
+                                        <li><a href="{{ route('blogs.category', ['category' => 'artificial-intelligence']) }}" class="dropdown__link fw-bold">Artificial Intelligence</a></li>
+                                        <li><a href="{{ route('blogs.category', ['category' => 'software-development']) }}" class="dropdown__link fw-bold">Software Development</a></li>
                                         <li>
                                             <a href="{{ route('blogs.index') }}" class="dropdown__link fw-bold">All Blogs →</a>
                                         </li>

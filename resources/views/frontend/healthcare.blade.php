@@ -107,41 +107,41 @@
             <div class="services-grid">
 
                 <div class="service-card">
-                    <a href="web-development.html">
+                   
                         <i class="fa-solid fa-hospital"></i><br>
                         <span class="custom-h4">Hospital Management Systems</span>
                         <p>We build complete hospital management software to streamline operations, patient records,
                             billing, and administration.</p>
-                    </a>
+                
                 </div>
 
                 <div class="service-card">
-                    <a href="mobile-apps.html">
+                   
                         <i class="fa-solid fa-video"></i><br>
                         <span class="custom-h4">Telemedicine Apps</span>
                         <p>Secure telemedicine applications that connect doctors and patients for remote consultations
                             and
                             digital healthcare services.</p>
 
-                    </a>
+                    
                 </div>
 
                 <div class="service-card">
-                    <a href="machine-learning.html">
+                    
                         <i class="fa-solid fa-notes-medical"></i><br>
                         <span class="custom-h4">Electronic Health Records</span>
                         <p>Scalable EHR systems that ensure secure and efficient management of patient medical records.
                         </p>
-                    </a>
+                  
                 </div>
 
                 <div class="service-card">
-                    <a href="mobile-apps.html">
+                  
                         <i class="fa-solid fa-mobile-screen"></i><br>
                         <span class="custom-h4">Healthcare Mobile Apps</span>
                         <p>Custom mobile healthcare applications designed to improve patient engagement and healthcare
                             accessibility.</p>
-                    </a>
+                 
                 </div>
 
             </div>

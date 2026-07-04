@@ -68,12 +68,35 @@ Route::view('/careers', 'frontend.careers')->name('careers');
 Route::get('/blog', [BlogController::class, 'index'])
     ->name('blogs.index');
 
+Route::get('/blog/category/{category}', [BlogController::class, 'index'])
+    ->name('blogs.category');
+
 Route::get('/blog/{slug}', [BlogController::class, 'show'])
     ->name('blogs.show');
 
     // Newsletter subscribe
 Route::post('/blog', [BlogController::class, 'store'])
     ->name('subscribe.store');    
+
+// Fallback route to serve uploaded storage files (crucial for cPanel hosting where symlinks might be broken/disabled)
+Route::get('/storage/{path}', function ($path) {
+    if (str_contains($path, '..')) {
+        abort(404);
+    }
+    
+    $filePath = 'public/' . $path;
+    
+    if (!Illuminate\Support\Facades\Storage::exists($filePath)) {
+        abort(404);
+    }
+    
+    $file = Illuminate\Support\Facades\Storage::get($filePath);
+    $type = Illuminate\Support\Facades\Storage::mimeType($filePath);
+    
+    return response($file, 200)
+        ->header('Content-Type', $type)
+        ->header('Cache-Control', 'public, max-age=31536000');
+})->where('path', '.*')->name('storage.fallback');
 
 
 /*

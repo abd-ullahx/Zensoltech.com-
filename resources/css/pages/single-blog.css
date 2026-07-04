@@ -250,18 +250,55 @@ main {
 }
 
 .blog-rich-content h2 {
-  font-size: clamp(1.6rem, 3.2vw, 2rem);
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  color: #ffffff;
+  position: relative;
+  padding-left: 20px;
+  border-bottom: none;
+  margin-top: 4.5rem;
+  margin-bottom: 1.8rem;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 100px;
 }
 
-.blog-rich-content h3 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
-.blog-rich-content h4 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
+.blog-rich-content h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #1DC9A9, #3b82f6);
+}
+
+.blog-rich-content h3 {
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-top: 3rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 100px;
+}
+
+.blog-rich-content h4 {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 100px;
+}
 
 .blog-rich-content p {
   margin-top: 0;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.8rem;
   line-height: 1.85;
+  font-size: 17px;
+  color: #cbd5e1;
 }
 
 .blog-rich-content strong, 
@@ -322,37 +359,104 @@ main {
   margin: 3.5rem 0;
 }
 
+/* ==========================================================================
+   PREMIUM GLASSMORPHIC TABLE STYLING
+   ========================================================================== */
 .blog-rich-content table {
   width: 100%;
-  margin: 2.5rem 0;
-  border-collapse: collapse;
+  margin: 3rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+  background: transparent;
+  backdrop-filter: none;
 }
 
 .blog-rich-content th,
 .blog-rich-content td {
-  padding: 14px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
   text-align: left;
+  line-height: 1.6;
+  font-size: 15.5px;
+  transition: background-color 0.2s, color 0.2s;
+  color: #cbd5e1;
 }
 
+.blog-rich-content th:last-child,
+.blog-rich-content td:last-child {
+  border-right: none;
+}
+
+.blog-rich-content tr:last-child td {
+  border-bottom: none;
+}
+
+/* Default th styles */
 .blog-rich-content th {
-  background: rgba(255, 255, 255, 0.04);
-  color: #ffffff;
-  font-weight: 600;
+  background: transparent !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0.06em;
 }
 
-.blog-rich-content tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.015);
+.blog-rich-content tr:nth-child(even) td {
+  background: transparent;
+}
+
+.blog-rich-content table,
+.blog-rich-content table tr,
+.blog-rich-content table td,
+.blog-rich-content table th,
+.blog-rich-content table tbody,
+.blog-rich-content table thead {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.blog-rich-content th *,
+.blog-rich-content td * {
+  color: #cbd5e1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.blog-rich-content th * {
+  color: #ffffff !important;
 }
 
 /* ── FAQ Wrapper in Blog Page ── */
-.blog-faqs-wrap {
+/* ── FAQ Wrapper in Blog Page ── */
+.blog-faqs-section {
+  display: flex;
+  justify-content: center;
+  padding: 60px 5% 40px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 40px;
+}
+
+.blog-faqs-wrap {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 .blog-faqs-wrap h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.02em;
   border-bottom: none;
+  padding-left: 0;
 }
 
 /* ── Back Button ── */

@@ -27,7 +27,12 @@
 
     if ($isEnabled) {
         if ($schemaConfig && !empty($schemaConfig->custom_schema)) {
-            $faqSchemaJson = $schemaConfig->custom_schema;
+            $customSchema = $schemaConfig->custom_schema;
+            if (stripos($customSchema, '<script') !== false) {
+                $faqSchemaJson = $customSchema;
+            } else {
+                $faqSchemaJson = '<script type="application/ld+json">' . "\n" . $customSchema . "\n" . '</script>';
+            }
         } elseif (isset($faqs) && count($faqs) > 0) {
             // Auto-generate FAQPage schema JSON-LD ensuring 100% relevance to the rendered content
             $questions = [];

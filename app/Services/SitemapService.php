@@ -66,17 +66,6 @@ class SitemapService
             $xml .= "</url>\n";
         }
 
-        // Blog category filter pages
-        $categorySlugs = ['digital-marketing', 'artificial-intelligence', 'software-development'];
-        foreach ($categorySlugs as $catSlug) {
-            $loc = $baseUrl . '/blog?category=' . $catSlug;
-            $xml .= "<url>\n";
-            $xml .= "<loc>{$loc}</loc>\n";
-            $xml .= "<lastmod>{$now}</lastmod>\n";
-            $xml .= "<priority>0.70</priority>\n";
-            $xml .= "</url>\n";
-        }
-
         // Published blog posts
         $blogs = Blog::where('status', 1)->orderBy('created_at', 'desc')->get();
         foreach ($blogs as $blog) {

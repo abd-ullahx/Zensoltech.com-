@@ -50,6 +50,28 @@ class AdminFaqController extends Controller
         $blogs = \App\Models\Blog::orderBy('title')->get();
         foreach ($blogs as $blog) {
             $pages['blog/' . $blog->slug] = 'Blog: ' . \Illuminate\Support\Str::limit($blog->title, 50);
+            
+            // Merge blog post FAQs into $faqs
+            if (!empty($blog->faqs) && is_array($blog->faqs)) {
+                foreach ($blog->faqs as $index => $faqData) {
+                    $pseudoFaq = new Faq([
+                        'page' => 'blog/' . $blog->slug,
+                        'category' => 'services',
+                        'question' => $faqData['question'] ?? '',
+                        'answer' => $faqData['answer'] ?? '',
+                        'sort_order' => $index,
+                    ]);
+                    $pseudoFaq->id = 'blog-' . $blog->id . '-' . $index; // Keep unique string key for identification
+                    $faqs->push($pseudoFaq);
+                }
+            }
+            
+            // Merge blog schema config into $schemaConfigs
+            $schemaConfigs->put('blog/' . $blog->slug, (object)[
+                'page' => 'blog/' . $blog->slug,
+                'is_enabled' => $blog->faq_schema_enabled ?? true,
+                'custom_schema' => $blog->faq_custom_schema,
+            ]);
         }
 
         return view('admin.faqs', compact('faqs', 'schemaConfigs', 'pages'));
@@ -63,8 +85,21 @@ class AdminFaqController extends Controller
             'custom_schema' => 'nullable|string',
         ]);
 
+        $page = $validated['page'];
+
+        if (str_starts_with($page, 'blog/')) {
+            $slug = substr($page, 5);
+            $blog = \App\Models\Blog::where('slug', $slug)->first();
+            if ($blog) {
+                $blog->faq_schema_enabled = $validated['is_enabled'];
+                $blog->faq_custom_schema = $validated['custom_schema'];
+                $blog->save();
+                Cache::forget("blog_slug_{$slug}");
+            }
+        }
+
         $schema = \App\Models\FaqSchema::updateOrCreate(
-            ['page' => $validated['page']],
+            ['page' => $page],
             [
                 'is_enabled' => $validated['is_enabled'],
                 'custom_schema' => $validated['custom_schema'],
@@ -73,6 +108,7 @@ class AdminFaqController extends Controller
 
         // Clear cache
         Cache::forget('faq_schema_' . $schema->page);
+        Cache::flush();
 
         return back()->with('success', 'FAQ Schema settings updated successfully.');
     }

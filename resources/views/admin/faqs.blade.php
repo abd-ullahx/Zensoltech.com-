@@ -159,14 +159,19 @@
                                             <button class="btn btn-primary btn-sm" 
                                                     data-bs-toggle="modal" 
                                                     data-bs-target="#schemaSettingsModal"
-                                                    onclick="setSchemaSettingsData('{{ addslashes($slug) }}', '{{ addslashes($name) }}', {{ $isEnabled ? 1 : 0 }}, {{ json_encode($config?->custom_schema ?? '') }})">
+                                                    data-page="{{ $slug }}"
+                                                    data-name="{{ $name }}"
+                                                    data-enabled="{{ $isEnabled ? 1 : 0 }}"
+                                                    data-custom="{{ $config?->custom_schema ?? '' }}"
+                                                    onclick="setSchemaSettingsData(this)">
                                                 Configure
                                             </button>
                                             
                                             <button class="btn btn-outline-info btn-sm"
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#schemaPreviewModal"
-                                                    onclick='previewSchemaMarkup("{{ $slug }}")'>
+                                                    data-page="{{ $slug }}"
+                                                    onclick='previewSchemaMarkup(this)'>
                                                 Preview JSON-LD
                                             </button>
                                         </div>
@@ -405,7 +410,12 @@ function setEditData(faq) {
     document.getElementById('edit_sort_order').value = faq.sort_order ?? 0;
 }
 
-function setSchemaSettingsData(page, name, isEnabled, customSchema) {
+function setSchemaSettingsData(element) {
+    const page = element.getAttribute('data-page');
+    const name = element.getAttribute('data-name');
+    const isEnabled = element.getAttribute('data-enabled') === '1';
+    const customSchema = element.getAttribute('data-custom');
+
     document.getElementById('schema_settings_page').value = page;
     document.getElementById('schema_page_title').textContent = name;
     
@@ -418,7 +428,8 @@ function setSchemaSettingsData(page, name, isEnabled, customSchema) {
     document.getElementById('schema_settings_custom').value = customSchema || '';
 }
 
-function previewSchemaMarkup(slug) {
+function previewSchemaMarkup(element) {
+    const slug = element.getAttribute('data-page');
     const config = pageSchemaConfigs[slug];
     const isEnabled = config ? config.is_enabled : true;
     const customSchema = config ? config.custom_schema : '';
@@ -452,18 +463,18 @@ function previewSchemaMarkup(slug) {
                 const aCleanText = tempDiv.textContent || tempDiv.innerText || '';
                 
                 questions.push({
-                    "@@type": "Question",
+                    ["@" + "type"]: "Question",
                     "name": qClean,
                     "acceptedAnswer": {
-                        "@@type": "Answer",
+                        ["@" + "type"]: "Answer",
                         "text": aCleanText.trim()
                     }
                 });
             });
             
             const jsonSchema = {
-                "@@context": "https://schema.org",
-                "@@type": "FAQPage",
+                ["@" + "context"]: "https://schema.org",
+                ["@" + "type"]: "FAQPage",
                 "mainEntity": questions
             };
             

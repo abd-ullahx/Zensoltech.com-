@@ -62,6 +62,13 @@
                    value="{{ $blog->title }}" required>
         </div>
 
+        {{-- Slug --}}
+        <div class="mb-3">
+            <label>URL / Slug</label>
+            <input type="text" name="slug" class="form-control" value="{{ old('slug', $blog->slug) }}" required>
+            <small class="form-text text-muted">Set a manual URL slug (e.g. custom-healthcare-software-vs-off-the-shelf-software).</small>
+        </div>
+
         {{-- Content --}}
         <div class="mb-3">
             <label>Content</label>
@@ -134,6 +141,14 @@
                             <button type="button" class="btn btn-danger btn-sm remove-faq-btn" onclick="removeFaq({{ $index }})" style="{{ count($blog->faqs) > 1 ? '' : 'display:none;' }}">Remove</button>
                         </div>
                         <div class="mb-2">
+                            <label class="form-label text-muted small mb-1">Category</label>
+                            <select name="faqs[{{ $index }}][category]" class="form-select">
+                                <option value="services" {{ ($faq['category'] ?? 'services') === 'services' ? 'selected' : '' }}>services</option>
+                                <option value="process" {{ ($faq['category'] ?? 'services') === 'process' ? 'selected' : '' }}>process</option>
+                                <option value="pricing" {{ ($faq['category'] ?? 'services') === 'pricing' ? 'selected' : '' }}>pricing</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
                             <input type="text" name="faqs[{{ $index }}][question]" class="form-control" placeholder="Question" value="{{ $faq['question'] }}">
                         </div>
                         <div>
@@ -146,6 +161,14 @@
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <label class="font-weight-bold text-secondary">FAQ #1</label>
                         <button type="button" class="btn btn-danger btn-sm remove-faq-btn" onclick="removeFaq(0)" style="display:none;">Remove</button>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label text-muted small mb-1">Category</label>
+                        <select name="faqs[0][category]" class="form-select">
+                            <option value="services">services</option>
+                            <option value="process">process</option>
+                            <option value="pricing">pricing</option>
+                        </select>
                     </div>
                     <div class="mb-2">
                         <input type="text" name="faqs[0][question]" class="form-control" placeholder="Question">
@@ -196,9 +219,35 @@
 <script src="https://cdn.ckeditor.com/ckeditor5/41.1.0/classic/ckeditor.js"></script>
 
 <script>
+class MyUploadAdapter {
+    constructor(loader) {
+        this.loader = loader;
+    }
+    upload() {
+        return this.loader.file
+            .then(file => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    resolve({ default: reader.result });
+                };
+                reader.onerror = error => reject(error);
+                reader.readAsDataURL(file);
+            }));
+    }
+    abort() {}
+}
+
+function MyCustomUploadAdapterPlugin(editor) {
+    editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
+        return new MyUploadAdapter(loader);
+    };
+}
+
 document.querySelectorAll('.rich-editor').forEach((el) => {
     ClassicEditor
-        .create(el)
+        .create(el, {
+            extraPlugins: [MyCustomUploadAdapterPlugin]
+        })
         .catch(error => {
             console.error(error);
         });
@@ -214,6 +263,14 @@ document.getElementById('add-faq-btn').addEventListener('click', function() {
         <div class="d-flex justify-content-between align-items-center mb-2">
             <label class="font-weight-bold text-secondary">FAQ #${faqCount + 1}</label>
             <button type="button" class="btn btn-danger btn-sm remove-faq-btn" onclick="removeFaq(${faqCount})">Remove</button>
+        </div>
+        <div class="mb-2">
+            <label class="form-label text-muted small mb-1">Category</label>
+            <select name="faqs[${faqCount}][category]" class="form-select">
+                <option value="services">services</option>
+                <option value="process">process</option>
+                <option value="pricing">pricing</option>
+            </select>
         </div>
         <div class="mb-2">
             <input type="text" name="faqs[${faqCount}][question]" class="form-control" placeholder="Question">
@@ -242,6 +299,7 @@ function reindexFaqs() {
         item.id = `faq-${index}`;
         item.querySelector('label').textContent = `FAQ #${index + 1}`;
         item.querySelector('.remove-faq-btn').setAttribute('onclick', `removeFaq(${index})`);
+        item.querySelector('select').name = `faqs[${index}][category]`;
         item.querySelector('input').name = `faqs[${index}][question]`;
         item.querySelector('textarea').name = `faqs[${index}][answer]`;
         faqCount = index + 1;
